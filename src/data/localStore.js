@@ -710,6 +710,8 @@ class LocalStore {
   }
 
   resetarParaDemonstracao() {
+    const iaFeedbacksAtual = this.dados?.iaFeedbacks;
+    const iaPreferenciasAtual = this.dados?.iaPreferencias;
     this.dados = {
       livros: LIVROS_INICIAIS,
       estoque: obterEstoquePadrao(),
@@ -717,7 +719,9 @@ class LocalStore {
       pedidos: obterPedidosPadrao(),
       trocas: [],
       notificacoes: [],
-      institucional: DADOS_INSTITUCIONAIS_LIVRARIA
+      institucional: DADOS_INSTITUCIONAIS_LIVRARIA,
+      ...(iaFeedbacksAtual ? { iaFeedbacks: iaFeedbacksAtual } : {}),
+      ...(iaPreferenciasAtual ? { iaPreferencias: iaPreferenciasAtual } : {})
     };
     this.salvar();
     return { ok: true, mensagem: 'Base local reinicializada para demonstracao com sucesso.' };

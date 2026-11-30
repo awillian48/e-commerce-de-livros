@@ -281,6 +281,40 @@ const avaliacoesFeedback = [
 
 const interacoesChat = [];
 
+// Hidrata feedbacks e preferências persistidas no localStore (sobrevive a reinícios do servidor)
+if (localStore?.dados) {
+  let precisouSalvar = false;
+  if (Array.isArray(localStore.dados.iaFeedbacks) && localStore.dados.iaFeedbacks.length > 0) {
+    avaliacoesFeedback.splice(0, avaliacoesFeedback.length, ...localStore.dados.iaFeedbacks);
+  } else {
+    localStore.dados.iaFeedbacks = [...avaliacoesFeedback];
+    precisouSalvar = true;
+  }
+  if (localStore.dados.iaPreferencias && typeof localStore.dados.iaPreferencias === 'object') {
+    Object.assign(preferenciasClientes, localStore.dados.iaPreferencias);
+  } else {
+    localStore.dados.iaPreferencias = { ...preferenciasClientes };
+    precisouSalvar = true;
+  }
+  if (precisouSalvar && typeof localStore.salvar === 'function') {
+    localStore.salvar();
+  }
+}
+
+function persistirEstadoIANoStore() {
+  try {
+    if (localStore?.dados) {
+      localStore.dados.iaFeedbacks = avaliacoesFeedback.slice(0, 100);
+      localStore.dados.iaPreferencias = { ...preferenciasClientes };
+      if (typeof localStore.salvar === 'function') {
+        localStore.salvar();
+      }
+    }
+  } catch (e) {
+    console.warn('[IA] Aviso ao persistir estado IA no localStore:', e.message);
+  }
+}
+
 // ============================================================================
 // 3. ESTADO DO MODELO TREINADO / AJUSTE FINO (CRITÉRIO 3.c & ITEM 4.e)
 // ============================================================================
@@ -862,6 +896,7 @@ export async function processarMensagemChatbot({
       // Detecta se a resposta foi uma recusa de guardrail
       const isRecusaGuardrail = respostaTexto.includes('meu atendimento é dedicado exclusivamente');
       const isPerguntaSobreLivros = /(livro|obra|autor|leitura|ler|poesia|poema|romance|literatura|filosof|tecnolog|software|cl[aá]ssic|indic|suger|gosto)/i.test(textoLower);
+      const isPerguntaInstitucional = /(endere[cç]o|onde fica|hor[aá]rio|funcionamento|telefone|whatsapp|e-?mail|ouvidoria|frete|entrega|prazo|retirada|pagamento|parcela|cart[aã]o|troca|devolu|lgpd|privacidade|funda[cç][aã]o|sobre a livraria)/i.test(textoLower) && !catDetectada && !/(recomend|indic|suger|qual livro|quais livros)/i.test(textoLower);
 
       if (isRecusaGuardrail && !isPerguntaSobreLivros) {
         intencaoDetectada = 'FORA_DO_ESCOPO_GUARDRAIL';
@@ -872,6 +907,9 @@ export async function processarMensagemChatbot({
         respostaTexto = analise.resposta;
         intencaoDetectada = analise.intencao;
         livrosSugeridos = analise.livrosSugeridos;
+      } else if (isPerguntaInstitucional) {
+        intencaoDetectada = 'INSTITUCIONAL_LIVRARIA';
+        livrosSugeridos = [];
       } else {
         livrosSugeridos = extrairLivrosMencionadosOuRelevantes(respostaTexto, texto, livros, catDetectada, topLivros);
       }
@@ -884,7 +922,7 @@ export async function processarMensagemChatbot({
     respostaTexto = analise.resposta;
     intencaoDetectada = analise.intencao;
     livrosSugeridos = analise.livrosSugeridos;
-  } else if (!livrosSugeridos.length && intencaoDetectada !== 'FORA_DO_ESCOPO_GUARDRAIL') {
+  } else if (!livrosSugeridos.length && intencaoDetectada !== 'FORA_DO_ESCOPO_GUARDRAIL' && intencaoDetectada !== 'INSTITUCIONAL_LIVRARIA') {
     livrosSugeridos = extrairLivrosMencionadosOuRelevantes('', texto, livros, catDetectada, topLivros);
   }
 
@@ -1519,6 +1557,7 @@ export function registrarFeedbackChatbot(
   };
 
   avaliacoesFeedback.unshift(novoFeedback);
+  persistirEstadoIANoStore();
 
   const estadoAtualizado = treinarModeloIA(
     livrosRaw,
@@ -1559,6 +1598,7 @@ export function atualizarPreferenciasCliente(clienteId, dados = {}, livrosRaw = 
     clienteId,
     atualizadoEm: new Date().toISOString()
   };
+  persistirEstadoIANoStore();
 
   treinarModeloIA(livrosRaw, pedidosRaw, `Atualização de Preferências do Cliente ${clienteId}`);
   return preferenciasClientes[clienteId];

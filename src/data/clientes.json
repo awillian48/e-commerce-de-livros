@@ -45,6 +45,36 @@
         "pais": "Brasil",
         "observacoes": "",
         "no_perfil": true
+      },
+      {
+        "id": "end-1796047519093",
+        "frase_identificadora": "Residência de Férias 5410",
+        "tipo_residencia": "CASA",
+        "tipo_logradouro": "RUA",
+        "logradouro": "Rua das Acácias Floridas",
+        "numero": "742",
+        "bairro": "Jardim Primavera",
+        "cep": "04538133",
+        "cidade": "São Paulo",
+        "estado": "SP",
+        "pais": "Brasil",
+        "observacoes": "",
+        "no_perfil": true
+      },
+      {
+        "id": "end-1796047780779",
+        "frase_identificadora": "Residência de Férias 7830",
+        "tipo_residencia": "CASA",
+        "tipo_logradouro": "RUA",
+        "logradouro": "Rua das Acácias Floridas",
+        "numero": "742",
+        "bairro": "Jardim Primavera",
+        "cep": "04538133",
+        "cidade": "São Paulo",
+        "estado": "SP",
+        "pais": "Brasil",
+        "observacoes": "",
+        "no_perfil": true
       }
     ],
     "cartoes": [
@@ -63,6 +93,24 @@
         "bandeira": "MASTERCARD",
         "cvv": "456",
         "preferencial": false
+      },
+      {
+        "id": "card-1796047519106-0",
+        "numero": "4111222233334444",
+        "nome_impresso": "MACHADO DE ASSIS",
+        "bandeira": "VISA",
+        "cvv": "888",
+        "preferencial": false,
+        "no_perfil": true
+      },
+      {
+        "id": "card-1796047780781-0",
+        "numero": "4111222233334444",
+        "nome_impresso": "MACHADO DE ASSIS",
+        "bandeira": "VISA",
+        "cvv": "888",
+        "preferencial": false,
+        "no_perfil": true
       }
     ],
     "transacoes": [

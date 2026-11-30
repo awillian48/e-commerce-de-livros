@@ -1156,474 +1156,6 @@
           "status": "APROVADO"
         }
       ]
-    },
-    {
-      "id": "PED-2026-024",
-      "cliente_id": "CLI-001",
-      "data": "2026-05-22",
-      "valor_subtotal": 150.5,
-      "valor_frete": 15.0,
-      "valor_desconto": 0.0,
-      "valor_total": 165.5,
-      "status": "ENTREGUE",
-      "clientes": {
-        "id": "CLI-001",
-        "codigo": "CLI-001",
-        "nome": "Machado de Assis",
-        "cpf": "123.456.789-00",
-        "email": "machado@alexandria.com.br"
-      },
-      "itens_pedido": [
-        {
-          "id": "it-024-1",
-          "pedido_id": "PED-2026-024",
-          "livro_id": "b1010001-0000-0000-0000-000000000012",
-          "titulo_livro": "O Alienista & Contos Fluminenses",
-          "autor": "Machado de Assis",
-          "categoria": "Literatura Brasileira",
-          "quantidade": 2,
-          "preco_unitario": 54.0,
-          "status_item": "ENTREGUE"
-        },
-        {
-          "id": "it-024-2",
-          "pedido_id": "PED-2026-024",
-          "livro_id": "b1010001-0000-0000-0000-000000000004",
-          "titulo_livro": "A Hora da Estrela (Capa Dura)",
-          "autor": "Clarice Lispector",
-          "categoria": "Literatura Brasileira",
-          "quantidade": 1,
-          "preco_unitario": 42.5,
-          "status_item": "ENTREGUE"
-        }
-      ],
-      "pagamentos_pedido": [
-        {
-          "id": "pag-024-1",
-          "forma_pagamento": "CARTAO_CREDITO",
-          "valor": 165.5,
-          "status": "APROVADO"
-        }
-      ]
-    },
-    {
-      "id": "PED-2026-025",
-      "cliente_id": "CLI-001",
-      "data": "2026-06-15",
-      "valor_subtotal": 450.0,
-      "valor_frete": 0.0,
-      "valor_desconto": 0.0,
-      "valor_total": 450.0,
-      "status": "ENTREGUE",
-      "clientes": {
-        "id": "CLI-001",
-        "codigo": "CLI-001",
-        "nome": "Machado de Assis",
-        "cpf": "123.456.789-00",
-        "email": "machado@alexandria.com.br"
-      },
-      "itens_pedido": [
-        {
-          "id": "it-025-1",
-          "pedido_id": "PED-2026-025",
-          "livro_id": "b1010001-0000-0000-0000-000000000010",
-          "titulo_livro": "Primeira Edição Fac-similar: Os Lusíadas (1572)",
-          "autor": "Luís de Camões",
-          "categoria": "Obras Raras",
-          "quantidade": 1,
-          "preco_unitario": 450.0,
-          "status_item": "ENTREGUE"
-        }
-      ],
-      "pagamentos_pedido": [
-        {
-          "id": "pag-025-1",
-          "forma_pagamento": "CARTAO_CREDITO",
-          "valor": 450.0,
-          "status": "APROVADO"
-        }
-      ]
-    },
-    {
-      "id": "PED-2026-026",
-      "cliente_id": "CLI-001",
-      "data": "2026-07-20",
-      "valor_subtotal": 124.8,
-      "valor_frete": 15.0,
-      "valor_desconto": 0.0,
-      "valor_total": 139.8,
-      "status": "ENTREGUE",
-      "clientes": {
-        "id": "CLI-001",
-        "codigo": "CLI-001",
-        "nome": "Machado de Assis",
-        "cpf": "123.456.789-00",
-        "email": "machado@alexandria.com.br"
-      },
-      "itens_pedido": [
-        {
-          "id": "it-026-1",
-          "pedido_id": "PED-2026-026",
-          "livro_id": "b1010001-0000-0000-0000-000000000001",
-          "titulo_livro": "Dom Casmurro (Edição Luxo)",
-          "autor": "Machado de Assis",
-          "categoria": "Literatura Brasileira",
-          "quantidade": 1,
-          "preco_unitario": 45.9,
-          "status_item": "ENTREGUE"
-        },
-        {
-          "id": "it-026-2",
-          "pedido_id": "PED-2026-026",
-          "livro_id": "b1010001-0000-0000-0000-000000000009",
-          "titulo_livro": "Memórias Póstumas de Brás Cubas",
-          "autor": "Machado de Assis",
-          "categoria": "Literatura Brasileira",
-          "quantidade": 1,
-          "preco_unitario": 78.9,
-          "status_item": "ENTREGUE"
-        }
-      ],
-      "pagamentos_pedido": [
-        {
-          "id": "pag-026-1",
-          "forma_pagamento": "CARTAO_CREDITO",
-          "valor": 139.8,
-          "status": "APROVADO"
-        }
-      ]
-    },
-    {
-      "id": "PED-2026-027",
-      "cliente_id": "CLI-001",
-      "data": "2026-08-11",
-      "valor_subtotal": 76.0,
-      "valor_frete": 15.0,
-      "valor_desconto": 0.0,
-      "valor_total": 91.0,
-      "status": "ENTREGUE",
-      "clientes": {
-        "id": "CLI-001",
-        "codigo": "CLI-001",
-        "nome": "Machado de Assis",
-        "cpf": "123.456.789-00",
-        "email": "machado@alexandria.com.br"
-      },
-      "itens_pedido": [
-        {
-          "id": "it-027-1",
-          "pedido_id": "PED-2026-027",
-          "livro_id": "b1010001-0000-0000-0000-000000000002",
-          "titulo_livro": "O Cortiço",
-          "autor": "Aluísio Azevedo",
-          "categoria": "Literatura Brasileira",
-          "quantidade": 2,
-          "preco_unitario": 38.0,
-          "status_item": "ENTREGUE"
-        }
-      ],
-      "pagamentos_pedido": [
-        {
-          "id": "pag-027-1",
-          "forma_pagamento": "CARTAO_CREDITO",
-          "valor": 91.0,
-          "status": "APROVADO"
-        }
-      ]
-    },
-    {
-      "id": "PED-2026-028",
-      "cliente_id": "CLI-001",
-      "data": "2026-09-04",
-      "valor_subtotal": 352.5,
-      "valor_frete": 0.0,
-      "valor_desconto": 0.0,
-      "valor_total": 352.5,
-      "status": "ENTREGUE",
-      "clientes": {
-        "id": "CLI-001",
-        "codigo": "CLI-001",
-        "nome": "Machado de Assis",
-        "cpf": "123.456.789-00",
-        "email": "machado@alexandria.com.br"
-      },
-      "itens_pedido": [
-        {
-          "id": "it-028-1",
-          "pedido_id": "PED-2026-028",
-          "livro_id": "b1010001-0000-0000-0000-000000000004",
-          "titulo_livro": "A Hora da Estrela (Capa Dura)",
-          "autor": "Clarice Lispector",
-          "categoria": "Literatura Brasileira",
-          "quantidade": 1,
-          "preco_unitario": 42.5,
-          "status_item": "ENTREGUE"
-        },
-        {
-          "id": "it-028-2",
-          "pedido_id": "PED-2026-028",
-          "livro_id": "b1010001-0000-0000-0000-000000000005",
-          "titulo_livro": "Grande Sertão: Veredas (Edição Especial)",
-          "autor": "João Guimarães Rosa",
-          "categoria": "Obras Raras",
-          "quantidade": 1,
-          "preco_unitario": 310.0,
-          "status_item": "ENTREGUE"
-        }
-      ],
-      "pagamentos_pedido": [
-        {
-          "id": "pag-028-1",
-          "forma_pagamento": "CARTAO_CREDITO",
-          "valor": 352.5,
-          "status": "APROVADO"
-        }
-      ]
-    },
-    {
-      "id": "PED-2026-029",
-      "cliente_id": "CLI-002",
-      "data": "2026-02-14",
-      "valor_subtotal": 195.0,
-      "valor_frete": 15.0,
-      "valor_desconto": 0.0,
-      "valor_total": 210.0,
-      "status": "ENTREGUE",
-      "clientes": {
-        "id": "CLI-002",
-        "codigo": "CLI-002",
-        "nome": "Clarice Lispector",
-        "cpf": "987.654.321-99",
-        "email": "clarice@alexandria.com.br"
-      },
-      "itens_pedido": [
-        {
-          "id": "it-029-1",
-          "pedido_id": "PED-2026-029",
-          "livro_id": "b1010001-0000-0000-0000-000000000006",
-          "titulo_livro": "Crítica da Razão Pura",
-          "autor": "Immanuel Kant",
-          "categoria": "Filosofia",
-          "quantidade": 1,
-          "preco_unitario": 110.0,
-          "status_item": "ENTREGUE"
-        },
-        {
-          "id": "it-029-2",
-          "pedido_id": "PED-2026-029",
-          "livro_id": "b1010001-0000-0000-0000-000000000011",
-          "titulo_livro": "Genealogia da Moral",
-          "autor": "Friedrich Nietzsche",
-          "categoria": "Filosofia",
-          "quantidade": 1,
-          "preco_unitario": 85.0,
-          "status_item": "ENTREGUE"
-        }
-      ],
-      "pagamentos_pedido": [
-        {
-          "id": "pag-029-1",
-          "forma_pagamento": "CARTAO_CREDITO",
-          "valor": 210.0,
-          "status": "APROVADO"
-        }
-      ]
-    },
-    {
-      "id": "PED-2026-030",
-      "cliente_id": "CLI-002",
-      "data": "2026-03-25",
-      "valor_subtotal": 238.9,
-      "valor_frete": 0.0,
-      "valor_desconto": 0.0,
-      "valor_total": 238.9,
-      "status": "ENTREGUE",
-      "clientes": {
-        "id": "CLI-002",
-        "codigo": "CLI-002",
-        "nome": "Clarice Lispector",
-        "cpf": "987.654.321-99",
-        "email": "clarice@alexandria.com.br"
-      },
-      "itens_pedido": [
-        {
-          "id": "it-030-1",
-          "pedido_id": "PED-2026-030",
-          "livro_id": "b1010001-0000-0000-0000-000000000007",
-          "titulo_livro": "Clean Architecture: A Craftsman Guide to Software Structure",
-          "autor": "Robert C. Martin",
-          "categoria": "Engenharia de Software",
-          "quantidade": 1,
-          "preco_unitario": 149.0,
-          "status_item": "ENTREGUE"
-        },
-        {
-          "id": "it-030-2",
-          "pedido_id": "PED-2026-030",
-          "livro_id": "b1010001-0000-0000-0000-000000000003",
-          "titulo_livro": "Clean Code: A Handbook of Agile Software Craftsmanship",
-          "autor": "Robert C. Martin",
-          "categoria": "Engenharia de Software",
-          "quantidade": 1,
-          "preco_unitario": 89.9,
-          "status_item": "ENTREGUE"
-        }
-      ],
-      "pagamentos_pedido": [
-        {
-          "id": "pag-030-1",
-          "forma_pagamento": "CARTAO_CREDITO",
-          "valor": 238.9,
-          "status": "APROVADO"
-        }
-      ]
-    },
-    {
-      "id": "PED-2026-034",
-      "cliente_id": "CLI-002",
-      "data": "2026-08-27",
-      "valor_subtotal": 265.4,
-      "valor_frete": 0.0,
-      "valor_desconto": 0.0,
-      "valor_total": 265.4,
-      "status": "ENTREGUE",
-      "clientes": {
-        "id": "CLI-002",
-        "codigo": "CLI-002",
-        "nome": "Clarice Lispector",
-        "cpf": "987.654.321-99",
-        "email": "clarice@alexandria.com.br"
-      },
-      "itens_pedido": [
-        {
-          "id": "it-034-1",
-          "pedido_id": "PED-2026-034",
-          "livro_id": "b1010001-0000-0000-0000-000000000008",
-          "titulo_livro": "Refactoring: Improving the Design of Existing Code",
-          "autor": "Martin Fowler",
-          "categoria": "Engenharia de Software",
-          "quantidade": 1,
-          "preco_unitario": 175.5,
-          "status_item": "ENTREGUE"
-        },
-        {
-          "id": "it-034-2",
-          "pedido_id": "PED-2026-034",
-          "livro_id": "b1010001-0000-0000-0000-000000000003",
-          "titulo_livro": "Clean Code: A Handbook of Agile Software Craftsmanship",
-          "autor": "Robert C. Martin",
-          "categoria": "Engenharia de Software",
-          "quantidade": 1,
-          "preco_unitario": 89.9,
-          "status_item": "ENTREGUE"
-        }
-      ],
-      "pagamentos_pedido": [
-        {
-          "id": "pag-034-1",
-          "forma_pagamento": "CARTAO_CREDITO",
-          "valor": 265.4,
-          "status": "APROVADO"
-        }
-      ]
-    },
-    {
-      "id": "PED-2026-035",
-      "cliente_id": "CLI-003",
-      "data": "2026-05-08",
-      "valor_subtotal": 539.9,
-      "valor_frete": 0.0,
-      "valor_desconto": 0.0,
-      "valor_total": 539.9,
-      "status": "ENTREGUE",
-      "clientes": {
-        "id": "CLI-003",
-        "codigo": "CLI-003",
-        "nome": "Carlos Drummond",
-        "cpf": "111.222.333-44",
-        "email": "drummond@alexandria.com.br"
-      },
-      "itens_pedido": [
-        {
-          "id": "it-035-1",
-          "pedido_id": "PED-2026-035",
-          "livro_id": "b1010001-0000-0000-0000-000000000003",
-          "titulo_livro": "Clean Code: A Handbook of Agile Software Craftsmanship",
-          "autor": "Robert C. Martin",
-          "categoria": "Engenharia de Software",
-          "quantidade": 1,
-          "preco_unitario": 89.9,
-          "status_item": "ENTREGUE"
-        },
-        {
-          "id": "it-035-2",
-          "pedido_id": "PED-2026-035",
-          "livro_id": "b1010001-0000-0000-0000-000000000010",
-          "titulo_livro": "Primeira Edição Fac-similar: Os Lusíadas (1572)",
-          "autor": "Luís de Camões",
-          "categoria": "Obras Raras",
-          "quantidade": 1,
-          "preco_unitario": 450.0,
-          "status_item": "ENTREGUE"
-        }
-      ],
-      "pagamentos_pedido": [
-        {
-          "id": "pag-035-1",
-          "forma_pagamento": "CARTAO_CREDITO",
-          "valor": 539.9,
-          "status": "APROVADO"
-        }
-      ]
-    },
-    {
-      "id": "PED-2026-036",
-      "cliente_id": "CLI-003",
-      "data": "2026-09-18",
-      "valor_subtotal": 324.5,
-      "valor_frete": 0.0,
-      "valor_desconto": 0.0,
-      "valor_total": 324.5,
-      "status": "ENTREGUE",
-      "clientes": {
-        "id": "CLI-003",
-        "codigo": "CLI-003",
-        "nome": "Carlos Drummond",
-        "cpf": "111.222.333-44",
-        "email": "drummond@alexandria.com.br"
-      },
-      "itens_pedido": [
-        {
-          "id": "it-036-1",
-          "pedido_id": "PED-2026-036",
-          "livro_id": "b1010001-0000-0000-0000-000000000007",
-          "titulo_livro": "Clean Architecture: A Craftsman Guide to Software Structure",
-          "autor": "Robert C. Martin",
-          "categoria": "Engenharia de Software",
-          "quantidade": 1,
-          "preco_unitario": 149.0,
-          "status_item": "ENTREGUE"
-        },
-        {
-          "id": "it-036-2",
-          "pedido_id": "PED-2026-036",
-          "livro_id": "b1010001-0000-0000-0000-000000000008",
-          "titulo_livro": "Refactoring: Improving the Design of Existing Code",
-          "autor": "Martin Fowler",
-          "categoria": "Engenharia de Software",
-          "quantidade": 1,
-          "preco_unitario": 175.5,
-          "status_item": "ENTREGUE"
-        }
-      ],
-      "pagamentos_pedido": [
-        {
-          "id": "pag-036-1",
-          "forma_pagamento": "CARTAO_CREDITO",
-          "valor": 324.5,
-          "status": "APROVADO"
-        }
-      ]
     }
   ],
   "trocas": [],
@@ -1658,22 +1190,22 @@
       "tarifasRegionais": [
         {
           "regiao": "Sudeste (SP, RJ, MG, ES)",
-          "valor": 15.0,
+          "valor": 15,
           "prazo": "2 a 4 dias úteis"
         },
         {
           "regiao": "Sul (PR, SC, RS)",
-          "valor": 20.0,
+          "valor": 20,
           "prazo": "3 a 5 dias úteis"
         },
         {
           "regiao": "Centro-Oeste & Nordeste",
-          "valor": 25.0,
+          "valor": 25,
           "prazo": "5 a 8 dias úteis"
         },
         {
           "regiao": "Norte",
-          "valor": 28.0,
+          "valor": 28,
           "prazo": "7 a 10 dias úteis"
         }
       ],
@@ -1690,6 +1222,255 @@
     },
     "politicaPrivacidadeLGPD": {
       "resumo": "A Livraria Alexandria cumpre rigorosamente as diretrizes da LGPD (Lei nº 13.709/2018). Todos os dados cadastrais, senhas com hash seguro e pagamentos com tokenização bancária são protegidos com total sigilo e não são compartilhados com terceiros."
+    }
+  },
+  "iaFeedbacks": [
+    {
+      "id": "FB-001",
+      "interacaoId": "INT-1001",
+      "clienteId": "CLI-001",
+      "pergunta": "Me recomende um livro clássico brasileiro parecido com minhas últimas compras.",
+      "livrosRecomendados": [
+        "LIV-002",
+        "LIV-009"
+      ],
+      "categoriaFoco": "Literatura Brasileira",
+      "avaliacao": "UTIL",
+      "comentario": "Excelente sugestão! O Cortiço e Memórias Póstumas combinam perfeitamente com meu gosto.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-10-05T11:15:00Z"
+    },
+    {
+      "id": "FB-002",
+      "interacaoId": "INT-1002",
+      "clienteId": "CLI-002",
+      "pergunta": "Quero aprofundar meus estudos em filosofia clássica e ética.",
+      "livrosRecomendados": [
+        "LIV-011",
+        "LIV-006"
+      ],
+      "categoriaFoco": "Filosofia",
+      "avaliacao": "UTIL",
+      "comentario": "Genealogia da Moral de Nietzsche foi uma recomendação impecável após Kant.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-10-08T15:40:00Z"
+    },
+    {
+      "id": "FB-003",
+      "interacaoId": "INT-1003",
+      "clienteId": "CLI-002",
+      "pergunta": "Qual livro técnico de arquitetura e refatoração você sugere?",
+      "livrosRecomendados": [
+        "LIV-001"
+      ],
+      "categoriaFoco": "Literatura Brasileira",
+      "avaliacao": "NAO_UTIL",
+      "comentario": "Eu buscava Engenharia de Software ou Filosofia, não romance realista.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-10-09T10:20:00Z"
+    },
+    {
+      "id": "FB-004",
+      "interacaoId": "INT-1004",
+      "clienteId": "CLI-003",
+      "pergunta": "Busco referências práticas sobre código limpo e arquitetura de software.",
+      "livrosRecomendados": [
+        "LIV-003",
+        "LIV-007"
+      ],
+      "categoriaFoco": "Engenharia de Software",
+      "avaliacao": "UTIL",
+      "comentario": "Clean Code e Clean Architecture são exatamente o que eu precisava.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-10-12T18:05:00Z"
+    },
+    {
+      "id": "FB-005",
+      "interacaoId": "INT-1005",
+      "clienteId": "CLI-001",
+      "pergunta": "Tem alguma edição rara ou especial para minha coleção?",
+      "livrosRecomendados": [
+        "LIV-005",
+        "LIV-010"
+      ],
+      "categoriaFoco": "Obras Raras",
+      "avaliacao": "UTIL",
+      "comentario": "Grande Sertão: Veredas e Os Lusíadas (1572) são joias do acervo.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-10-19T14:30:00Z"
+    },
+    {
+      "id": "FB-006",
+      "interacaoId": "INT-1006",
+      "clienteId": "CLI-001",
+      "pergunta": "Gostaria de ler uma narrativa sobre a transição do romantismo para o realismo.",
+      "livrosRecomendados": [
+        "LIV-009",
+        "LIV-001"
+      ],
+      "categoriaFoco": "Literatura Brasileira",
+      "avaliacao": "UTIL",
+      "comentario": "Memórias Póstumas e Dom Casmurro sintetizam o gênio de Machado de Assis.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-10-22T09:20:00Z"
+    },
+    {
+      "id": "FB-007",
+      "interacaoId": "INT-1007",
+      "clienteId": "CLI-002",
+      "pergunta": "Gostaria de uma recomendação sobre refatoração e boas práticas de código.",
+      "livrosRecomendados": [
+        "LIV-008",
+        "LIV-007"
+      ],
+      "categoriaFoco": "Engenharia de Software",
+      "avaliacao": "UTIL",
+      "comentario": "Refactoring de Martin Fowler em conjunto com Clean Architecture acelerou meus estudos técnicos.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-10-25T16:15:00Z"
+    },
+    {
+      "id": "FB-008",
+      "interacaoId": "INT-1008",
+      "clienteId": "CLI-002",
+      "pergunta": "Vocês têm tratados de epistemologia e teoria do conhecimento?",
+      "livrosRecomendados": [
+        "LIV-006"
+      ],
+      "categoriaFoco": "Filosofia",
+      "avaliacao": "UTIL",
+      "comentario": "Crítica da Razão Pura de Kant é exatamente a base que eu procurava.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-10-28T11:45:00Z"
+    },
+    {
+      "id": "FB-009",
+      "interacaoId": "INT-1009",
+      "clienteId": "CLI-001",
+      "pergunta": "Me indique uma leitura com ironia refinada e sátira social.",
+      "livrosRecomendados": [
+        "LIV-012",
+        "LIV-002"
+      ],
+      "categoriaFoco": "Literatura Brasileira",
+      "avaliacao": "UTIL",
+      "comentario": "O Alienista e O Cortiço capturam a crítica social e a sátira com maestria.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-11-02T14:10:00Z"
+    },
+    {
+      "id": "FB-010",
+      "interacaoId": "INT-1010",
+      "clienteId": "CLI-001",
+      "pergunta": "Procuro livros didáticos sobre bancos de dados relacionais e SQL.",
+      "livrosRecomendados": [
+        "LIV-007"
+      ],
+      "categoriaFoco": "Engenharia de Software",
+      "avaliacao": "NAO_UTIL",
+      "comentario": "Minha coleção na Livraria Alexandria é voltada exclusivamente a clássicos e edições raras.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-11-05T17:30:00Z"
+    },
+    {
+      "id": "FB-011",
+      "interacaoId": "INT-1011",
+      "clienteId": "CLI-003",
+      "pergunta": "Quais clássicos da poesia épica e obras raras vocês possuem?",
+      "livrosRecomendados": [
+        "LIV-010",
+        "LIV-005"
+      ],
+      "categoriaFoco": "Obras Raras",
+      "avaliacao": "UTIL",
+      "comentario": "A edição fac-similar de Os Lusíadas de 1572 é uma preciosidade bibliográfica.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-11-10T10:00:00Z"
+    },
+    {
+      "id": "FB-012",
+      "interacaoId": "INT-1012",
+      "clienteId": "CLI-002",
+      "pergunta": "Sugira uma trilha sobre moral, vontade de poder e crítica aos valores tradicionais.",
+      "livrosRecomendados": [
+        "LIV-011",
+        "LIV-006"
+      ],
+      "categoriaFoco": "Filosofia",
+      "avaliacao": "UTIL",
+      "comentario": "Genealogia da Moral associado à Razão Pura compõem uma trilha filosófica sólida.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-11-15T13:25:00Z"
+    }
+  ],
+  "iaPreferencias": {
+    "CLI-001": {
+      "clienteId": "CLI-001",
+      "nome": "Machado de Assis",
+      "metodoCaptacao": "Híbrido (Declaração explícita no perfil/chat + Inferência implícita por histórico de compras)",
+      "categoriasFavoritas": [
+        "Literatura Brasileira",
+        "Obras Raras"
+      ],
+      "autoresFavoritos": [
+        "Machado de Assis",
+        "Aluísio Azevedo",
+        "João Guimarães Rosa",
+        "Luís de Camões"
+      ],
+      "temasInteresse": [
+        "Realismo Psicológico",
+        "Clássicos do Século XIX",
+        "Sátira e Ironia",
+        "Edições Fac-similares"
+      ],
+      "estiloLeitura": "Aprofundado e crítico, com foco em clássicos nacionais do Realismo e obras raras de coleção.",
+      "atualizadoEm": "2026-10-15T14:20:00Z"
+    },
+    "CLI-002": {
+      "clienteId": "CLI-002",
+      "nome": "Clarice Lispector",
+      "metodoCaptacao": "Híbrido (Declaração explícita no perfil/chat + Inferência implícita por histórico de compras)",
+      "categoriasFavoritas": [
+        "Filosofia",
+        "Engenharia de Software"
+      ],
+      "autoresFavoritos": [
+        "Immanuel Kant",
+        "Friedrich Nietzsche",
+        "Martin Fowler",
+        "Robert C. Martin"
+      ],
+      "temasInteresse": [
+        "Filosofia Alemã e Epistemologia",
+        "Refatoração de Código",
+        "Arquitetura Limpa",
+        "Genealogia da Moral"
+      ],
+      "estiloLeitura": "Analítico e conceitual, combinando filosofia crítica com engenharia e design de software.",
+      "atualizadoEm": "2026-10-18T09:45:00Z"
+    },
+    "CLI-003": {
+      "clienteId": "CLI-003",
+      "nome": "Carlos Drummond de Andrade",
+      "metodoCaptacao": "Híbrido (Declaração explícita no perfil/chat + Inferência implícita por histórico de compras)",
+      "categoriasFavoritas": [
+        "Engenharia de Software",
+        "Obras Raras"
+      ],
+      "autoresFavoritos": [
+        "Robert C. Martin",
+        "Martin Fowler",
+        "Luís de Camões"
+      ],
+      "temasInteresse": [
+        "Clean Code",
+        "Arquitetura de Sistemas",
+        "Refatoração Contínua",
+        "Epopeias Clássicas"
+      ],
+      "estiloLeitura": "Prático e estruturado, priorizando manuais de engenharia de software e grandes epopeias.",
+      "atualizadoEm": "2026-10-20T16:10:00Z"
     }
   }
 }

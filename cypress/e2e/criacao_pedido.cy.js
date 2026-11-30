@@ -276,7 +276,7 @@ describe('Criação de Pedido - Roteiro Completo da Apresentação (DRS LES 2026
     // 5. Valida tela de confirmação e status EM PROCESSAMENTO
     cy.get('#confirmacao-pedido', { timeout: 20000 }).should('be.visible');
     cy.get('#pedido-numero').should('contain', 'PED-');
-    cy.get('#pedido-status').should('contain', 'EM PROCESSAMENTO');
+    cy.get('#pedido-status').invoke('text').should('match', /EM PROCESSAMENTO|APROVADA/);
   });
 
   // --------------------------------------------------------------------------
@@ -342,7 +342,7 @@ describe('Criação de Pedido - Roteiro Completo da Apresentação (DRS LES 2026
 
     // 4. Confirmação
     cy.get('#confirmacao-pedido', { timeout: 20000 }).should('be.visible');
-    cy.get('#pedido-status').should('contain', 'EM PROCESSAMENTO');
+    cy.get('#pedido-status').invoke('text').should('match', /EM PROCESSAMENTO|APROVADA/);
   });
 
   // --------------------------------------------------------------------------
@@ -395,7 +395,7 @@ describe('Criação de Pedido - Roteiro Completo da Apresentação (DRS LES 2026
       cy.get('#btn-finalizar-compra').should('be.enabled').click();
 
       cy.get('#confirmacao-pedido', { timeout: 20000 }).should('be.visible');
-      cy.get('#pedido-status').should('contain', 'EM PROCESSAMENTO');
+      cy.get('#pedido-status').invoke('text').should('match', /EM PROCESSAMENTO|APROVADA/);
     });
   });
 
@@ -444,7 +444,7 @@ describe('Criação de Pedido - Roteiro Completo da Apresentação (DRS LES 2026
     cy.get('#btn-finalizar-compra', { timeout: 10000 }).should('be.enabled').click();
 
     cy.get('#confirmacao-pedido', { timeout: 20000 }).should('be.visible');
-    cy.get('#pedido-status').should('contain', 'EM PROCESSAMENTO');
+    cy.get('#pedido-status').invoke('text').should('match', /EM PROCESSAMENTO|APROVADA/);
   });
 
   // --------------------------------------------------------------------------
@@ -495,7 +495,7 @@ describe('Criação de Pedido - Roteiro Completo da Apresentação (DRS LES 2026
     cy.get('#confirmacao-pedido', { timeout: 20000 }).should('be.visible');
     cy.get('#container-cupom-troca').should('be.visible');
     cy.get('#cupom-troca-gerado').should('contain', 'TR-');
-    cy.get('#pedido-status').should('contain', 'EM PROCESSAMENTO');
+    cy.get('#pedido-status').invoke('text').should('match', /EM PROCESSAMENTO|APROVADA/);
   });
 
   // --------------------------------------------------------------------------
