@@ -29,6 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <option value="CLI-001">CLI-001 — Machado de Assis (Lit. Brasileira / Raras)</option>
             <option value="CLI-002">CLI-002 — Clarice Lispector (Filosofia / Eng. Software)</option>
             <option value="CLI-003">CLI-003 — Carlos Drummond (Eng. Software / Raras)</option>
+            <option value="CLI-004">CLI-004 — Cecília Meireles (Filosofia / Lit. Brasileira)</option>
+            <option value="CLI-005">CLI-005 — Graciliano Ramos (Eng. Software Exclusiva)</option>
+            <option value="CLI-006">CLI-006 — Cora Coralina (Obras Raras / Clássicos)</option>
           </select>
         </div>
       </div>
@@ -77,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const selectCliente = document.getElementById('chat-select-cliente');
 
   if (selectCliente) {
-    selectCliente.value = ['CLI-001', 'CLI-002', 'CLI-003'].includes(clienteInicial) ? clienteInicial : 'CLI-001';
+    selectCliente.value = ['CLI-001', 'CLI-002', 'CLI-003', 'CLI-004', 'CLI-005', 'CLI-006'].includes(clienteInicial) ? clienteInicial : 'CLI-001';
     selectCliente.addEventListener('change', () => {
       localStorage.setItem('alexandria:cliente_codigo', selectCliente.value);
       adicionarAvisoSistema(`Perfil alternado para ${selectCliente.options[selectCliente.selectedIndex].text}. As recomendações usarão o histórico de compras e preferências deste cliente.`);

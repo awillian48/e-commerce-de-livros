@@ -126,6 +126,36 @@ const preferenciasClientes = {
     temasInteresse: ['Clean Code', 'Arquitetura de Sistemas', 'Refatoração Contínua', 'Epopeias Clássicas'],
     estiloLeitura: 'Prático e estruturado, priorizando manuais de engenharia de software e grandes epopeias.',
     atualizadoEm: '2026-10-20T16:10:00Z'
+  },
+  'CLI-004': {
+    clienteId: 'CLI-004',
+    nome: 'Cecília Meireles',
+    metodoCaptacao: 'Híbrido (Declaração explícita no perfil/chat + Inferência implícita por histórico de compras)',
+    categoriasFavoritas: ['Filosofia', 'Literatura Brasileira'],
+    autoresFavoritos: ['Immanuel Kant', 'Friedrich Nietzsche', 'Clarice Lispector'],
+    temasInteresse: ['Epistemologia', 'Ética Clássica', 'Prosa Poética', 'Existencialismo'],
+    estiloLeitura: 'Reflexivo e rigoroso, alternando tratados filosóficos sistemáticos com clássicos introspectivos.',
+    atualizadoEm: '2026-11-05T11:30:00Z'
+  },
+  'CLI-005': {
+    clienteId: 'CLI-005',
+    nome: 'Graciliano Ramos',
+    metodoCaptacao: 'Híbrido (Declaração explícita no perfil/chat + Inferência implícita por histórico de compras)',
+    categoriasFavoritas: ['Engenharia de Software'],
+    autoresFavoritos: ['Robert C. Martin', 'Martin Fowler'],
+    temasInteresse: ['Arquitetura Limpa', 'Qualidade de Código', 'Refatoração de Sistemas Legados', 'Design Patterns'],
+    estiloLeitura: 'Direto, objetivo e técnico, voltado exclusivamente a boas práticas de engenharia de software.',
+    atualizadoEm: '2026-11-12T15:20:00Z'
+  },
+  'CLI-006': {
+    clienteId: 'CLI-006',
+    nome: 'Cora Coralina',
+    metodoCaptacao: 'Híbrido (Declaração explícita no perfil/chat + Inferência implícita por histórico de compras)',
+    categoriasFavoritas: ['Obras Raras', 'Literatura Brasileira'],
+    autoresFavoritos: ['Luís de Camões', 'João Guimarães Rosa', 'Machado de Assis'],
+    temasInteresse: ['Edições Fac-similares', 'Poesia Épica', 'Regionalismo Brasileiro', 'Bibliografia de Coleção'],
+    estiloLeitura: 'Curatorial e colecionista, com foco em tiragens especiais e marcos da língua portuguesa.',
+    atualizadoEm: '2026-11-19T10:05:00Z'
   }
 };
 
@@ -276,22 +306,180 @@ const avaliacoesFeedback = [
     comentario: 'Genealogia da Moral associado à Razão Pura compõem uma trilha filosófica sólida.',
     incorporadoAoModelo: true,
     criadoEm: '2026-11-15T13:25:00Z'
+  },
+  {
+    id: 'FB-013',
+    interacaoId: 'INT-1013',
+    clienteId: 'CLI-004',
+    pergunta: 'Quais tratados filosóficos fundamentais vocês recomendam para estudo sistemático?',
+    livrosRecomendados: ['LIV-006', 'LIV-011'],
+    categoriaFoco: 'Filosofia',
+    avaliacao: 'UTIL',
+    comentario: 'A seleção de Kant e Nietzsche atende exatamente ao rigor conceitual que buscava.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-16T09:10:00Z'
+  },
+  {
+    id: 'FB-014',
+    interacaoId: 'INT-1014',
+    clienteId: 'CLI-004',
+    pergunta: 'Indique um livro de engenharia de dados para minha pesquisa em filosofia.',
+    livrosRecomendados: ['LIV-003'],
+    categoriaFoco: 'Engenharia de Software',
+    avaliacao: 'NAO_UTIL',
+    comentario: 'Meu interesse acadêmico é concentrado em Filosofia e Literatura Brasileira, não em programação.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-16T14:30:00Z'
+  },
+  {
+    id: 'FB-015',
+    interacaoId: 'INT-1015',
+    clienteId: 'CLI-004',
+    pergunta: 'Procuro literatura brasileira com densidade psicológica e introspectiva.',
+    livrosRecomendados: ['LIV-004', 'LIV-001'],
+    categoriaFoco: 'Literatura Brasileira',
+    avaliacao: 'UTIL',
+    comentario: 'A Hora da Estrela e Dom Casmurro foram indicações precisas para o meu perfil.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-17T10:45:00Z'
+  },
+  {
+    id: 'FB-016',
+    interacaoId: 'INT-1016',
+    clienteId: 'CLI-005',
+    pergunta: 'Preciso estruturar uma arquitetura desacoplada em sistemas corporativos legados.',
+    livrosRecomendados: ['LIV-007', 'LIV-008'],
+    categoriaFoco: 'Engenharia de Software',
+    avaliacao: 'UTIL',
+    comentario: 'Clean Architecture combinado com Refactoring resolve exatamente o desafio de desacoplamento.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-18T11:20:00Z'
+  },
+  {
+    id: 'FB-017',
+    interacaoId: 'INT-1017',
+    clienteId: 'CLI-005',
+    pergunta: 'Alguma sugestão de leitura técnica para melhorar revisões de código na equipe?',
+    livrosRecomendados: ['LIV-003', 'LIV-008'],
+    categoriaFoco: 'Engenharia de Software',
+    avaliacao: 'UTIL',
+    comentario: 'Clean Code e Refactoring são referências objetivas para padronização em code review.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-18T16:50:00Z'
+  },
+  {
+    id: 'FB-018',
+    interacaoId: 'INT-1018',
+    clienteId: 'CLI-005',
+    pergunta: 'Quais livros recomendados para meu perfil nesta semana?',
+    livrosRecomendados: ['LIV-002'],
+    categoriaFoco: 'Literatura Brasileira',
+    avaliacao: 'NAO_UTIL',
+    comentario: 'Utilizo a conta corporativa exclusivamente para aquisição de literatura técnica de software.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-19T08:40:00Z'
+  },
+  {
+    id: 'FB-019',
+    interacaoId: 'INT-1019',
+    clienteId: 'CLI-006',
+    pergunta: 'Busco edições especiais ou fac-similares para acervo de colecionador.',
+    livrosRecomendados: ['LIV-010', 'LIV-005'],
+    categoriaFoco: 'Obras Raras',
+    avaliacao: 'UTIL',
+    comentario: 'Os Lusíadas de 1572 e a Edição Especial de Grande Sertão são exemplares impecáveis.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-20T15:10:00Z'
+  },
+  {
+    id: 'FB-020',
+    interacaoId: 'INT-1020',
+    clienteId: 'CLI-006',
+    pergunta: 'Quais clássicos nacionais complementam minha coleção de obras raras?',
+    livrosRecomendados: ['LIV-001', 'LIV-009'],
+    categoriaFoco: 'Literatura Brasileira',
+    avaliacao: 'UTIL',
+    comentario: 'A edição de luxo de Dom Casmurro harmoniza com o restante da biblioteca particular.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-21T10:05:00Z'
+  },
+  {
+    id: 'FB-021',
+    interacaoId: 'INT-1021',
+    clienteId: 'CLI-006',
+    pergunta: 'O que há de novo no acervo compatível com meu histórico?',
+    livrosRecomendados: ['LIV-008'],
+    categoriaFoco: 'Engenharia de Software',
+    avaliacao: 'NAO_UTIL',
+    comentario: 'Recomendação desalinhada; busco exclusivamente obras raras e clássicos literários.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-22T12:15:00Z'
+  },
+  {
+    id: 'FB-022',
+    interacaoId: 'INT-1022',
+    clienteId: 'CLI-003',
+    pergunta: 'Quais títulos técnicos de engenharia de software têm estoque imediato?',
+    livrosRecomendados: ['LIV-003', 'LIV-007', 'LIV-008'],
+    categoriaFoco: 'Engenharia de Software',
+    avaliacao: 'UTIL',
+    comentario: 'Resposta objetiva com verificação de disponibilidade física e preços atualizados.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-24T09:50:00Z'
+  },
+  {
+    id: 'FB-023',
+    interacaoId: 'INT-1023',
+    clienteId: 'CLI-001',
+    pergunta: 'Indique um clássico brasileiro de realismo ou naturalismo com valor acessível.',
+    livrosRecomendados: ['LIV-002', 'LIV-012'],
+    categoriaFoco: 'Literatura Brasileira',
+    avaliacao: 'UTIL',
+    comentario: 'O Cortiço e O Alienista cumprem tanto o critério estético quanto a faixa de preço.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-26T17:00:00Z'
+  },
+  {
+    id: 'FB-024',
+    interacaoId: 'INT-1024',
+    clienteId: 'CLI-002',
+    pergunta: 'Como combinar estudos de filosofia crítica com arquitetura de software?',
+    livrosRecomendados: ['LIV-006', 'LIV-007'],
+    categoriaFoco: 'Filosofia',
+    avaliacao: 'UTIL',
+    comentario: 'A correlação entre estruturação conceitual em Kant e fronteiras arquiteturais foi pertinente.',
+    incorporadoAoModelo: true,
+    criadoEm: '2026-11-28T11:35:00Z'
   }
 ];
 
 const interacoesChat = [];
 
-// Hidrata feedbacks e preferências persistidas no localStore (sobrevive a reinícios do servidor)
+// Hidrata feedbacks e preferências persistidas no localStore (mesclando novos registros do corpus sem perder feedbacks do usuário)
 if (localStore?.dados) {
   let precisouSalvar = false;
   if (Array.isArray(localStore.dados.iaFeedbacks) && localStore.dados.iaFeedbacks.length > 0) {
-    avaliacoesFeedback.splice(0, avaliacoesFeedback.length, ...localStore.dados.iaFeedbacks);
+    const idsExistentes = new Set(localStore.dados.iaFeedbacks.map(f => f.id));
+    const faltantes = avaliacoesFeedback.filter(f => !idsExistentes.has(f.id));
+    if (faltantes.length > 0) {
+      const mesclados = [...localStore.dados.iaFeedbacks, ...faltantes];
+      avaliacoesFeedback.splice(0, avaliacoesFeedback.length, ...mesclados);
+      localStore.dados.iaFeedbacks = mesclados;
+      precisouSalvar = true;
+    } else {
+      avaliacoesFeedback.splice(0, avaliacoesFeedback.length, ...localStore.dados.iaFeedbacks);
+    }
   } else {
     localStore.dados.iaFeedbacks = [...avaliacoesFeedback];
     precisouSalvar = true;
   }
   if (localStore.dados.iaPreferencias && typeof localStore.dados.iaPreferencias === 'object') {
-    Object.assign(preferenciasClientes, localStore.dados.iaPreferencias);
+    const mergedPrefs = { ...preferenciasClientes, ...localStore.dados.iaPreferencias };
+    Object.assign(preferenciasClientes, mergedPrefs);
+    if (Object.keys(mergedPrefs).length > Object.keys(localStore.dados.iaPreferencias).length) {
+      localStore.dados.iaPreferencias = mergedPrefs;
+      precisouSalvar = true;
+    }
   } else {
     localStore.dados.iaPreferencias = { ...preferenciasClientes };
     precisouSalvar = true;
@@ -1465,31 +1653,45 @@ function gerarRespostaGenerativaInteligente(texto, textoLower, perfilRec, livros
     intencao: 'RECOMENDACAO_PERSONALIZADA',
     livrosSugeridos: top3,
     resposta:
-      `Olá, **${nomeCliente}**! Com base no seu histórico (*${livrosHistoricoStr}*) e preferências calibradas pelo modelo **${estadoModeloIA.versaoAjusteFino}** (*${catTop}*), selecionei estas recomendações para você:\n\n` +
+      `Prezado(a) **${nomeCliente}**, com base na análise do seu histórico de aquisições (*${livrosHistoricoStr}*) e nos pesos calibrados pelo modelo **${estadoModeloIA.versaoAjusteFino}** (*${catTop}*), seguem as recomendações com maior índice de aderência ao seu perfil:\n\n` +
       `${recomendacoesFormatadas}\n\n` +
-      `Esta seleção atende ao que procura? Avalie abaixo com **Útil** ou **Não útil** para recalibrar o modelo!`
+      `Avalie esta recomendação com **Útil** ou **Não útil** para aprimorar a calibração contínua do modelo.`
   };
 }
 
 function construirPromptFineTunedGemini(perguntaUsuario, perfilRec, livros, categoriaDetectada = null) {
   const resumoCatalogo = livros
-    .map(l => `• [${l.id}] "${l.titulo}", de ${l.autor} | ${l.categoria} | R$ ${l.preco.toFixed(2).replace('.', ',')} | Est: ${l.estoque} un.`)
+    .map(l => `• [${l.id}] "${l.titulo}", de ${l.autor} | ${l.categoria} | R$ ${l.preco.toFixed(2).replace('.', ',')} | Estoque: ${l.estoque} un.`)
     .join('\n');
+
+  const pesosFormatados = Object.entries(perfilRec.pesosCategoriasTreinados || {})
+    .sort((a, b) => b[1] - a[1])
+    .map(([cat, peso]) => `${cat}: ${(peso * 100).toFixed(1)}%`)
+    .join(' | ');
+
+  const rankingTreinado = (perfilRec.recomendacoes || [])
+    .slice(0, 3)
+    .map(l => `"${l.titulo}" (${l.categoria}, R$ ${l.preco.toFixed(2).replace('.', ',')}, afinidade ${l.afinidadePercentual}%, estoque ${l.estoque} un.)`)
+    .join('; ');
 
   let diretivaPrioridade = '';
   if (categoriaDetectada) {
     diretivaPrioridade = `
 ATENÇÃO MANDATÓRIA DE PRIORIDADE:
-- O cliente solicitou ou expressou interesse na categoria "${categoriaDetectada}" (ou em tecnologia/computação/programação).
-- Você DEVE OBRIGATORIAMENTE RECOMENDAR obras desta categoria (${categoriaDetectada}) do acervo oficial acima, MESMO QUE o cliente possua histórico de compras em outras categorias!
+- O cliente solicitou ou expressou interesse explícito na categoria "${categoriaDetectada}" (ou em tecnologia/computação/programação).
+- Você DEVE OBRIGATORIAMENTE RECOMENDAR obras desta categoria (${categoriaDetectada}) do acervo oficial acima, MESMO QUE o cliente possua histórico de compras em outras categorias.
 - Para tecnologia/computação/engenharia de software, recomende: "Clean Code", "Clean Architecture" e "Refactoring".`;
   }
 
-  return `Você é o Livreiro Virtual da Livraria Alexandria (LES 2026 - RNF0044).
-Cliente Ativo: ${perfilRec.nomeCliente} | Histórico: ${perfilRec.historicoResumo.livrosCompradosTitulos.slice(0, 2).join(', ') || 'Sem compras'} | Preferências: ${perfilRec.preferencias.categoriasFavoritas.join(', ')} (${perfilRec.preferencias.temasInteresse.slice(0, 2).join(', ')})
-Modelo: ${estadoModeloIA.versaoAjusteFino} (RLHF)
+  return `Você é o Curador e Livreiro Virtual da Livraria Alexandria (LES 2026 - Requisito RNF0044).
+PERFIL DO CLIENTE ATIVO E PESOS DO MODELO TREINADO:
+- Cliente: ${perfilRec.nomeCliente} (${perfilRec.clienteId})
+- Histórico de compras (${perfilRec.historicoResumo.totalPedidos} pedido(s) faturado(s)): ${perfilRec.historicoResumo.livrosCompradosTitulos.slice(0, 4).join(', ') || 'Sem compras anteriores'}
+- Preferências declaradas: ${perfilRec.preferencias.categoriasFavoritas.join(', ')} (${perfilRec.preferencias.temasInteresse.slice(0, 3).join(', ')})
+- Pesos neurais calibrados (Modelo ${estadoModeloIA.versaoAjusteFino} | ${estadoModeloIA.epocasTotais} épocas | Loss ${estadoModeloIA.lossAtual} | Acurácia ${(estadoModeloIA.acuraciaValidacao * 100).toFixed(1)}%): ${pesosFormatados}
+- Ranking calculado para este perfil: ${rankingTreinado}
 
-Acervo Oficial da Livraria Alexandria (APENAS estas 12 obras existem na loja):
+ACERVO OFICIAL DA LIVRARIA ALEXANDRIA (somente estas 12 obras compõem o catálogo):
 ${resumoCatalogo}
 ${diretivaPrioridade}
 
@@ -1507,14 +1709,16 @@ DIRETRIZES DE ESCOPO E GUARDRAILS MANDATÓRIOS (REQUISITO RNF0044):
 - Seu atendimento é EXCLUSIVAMENTE sobre a Livraria Alexandria, seu acervo de 12 livros, autores, preços, estoque, histórico de compras, recomendações literárias e informações institucionais acima.
 - Compreenda erros de digitação comuns de leitores (ex: "tenologia" refere-se à tecnologia / Engenharia de Software).
 - SE A PERGUNTA FOR FORA DO ESCOPO DA LIVRARIA OU DE LIVROS (por exemplo: receitas de cozinha, esportes, futebol, previsão do tempo, cinema/fofocas, política externa, matemática pura, piadas):
-  RECUSE EDUCADA E ELEGANTEMENTE NO TOM REFINADO DO LIVREIRO, DIZENDO EXATAMENTE:
+  RECUSE COM SOBRIEDADE E CORTESIA, DIZENDO EXATAMENTE:
   "Como assistente da Livraria Alexandria, meu atendimento é dedicado exclusivamente ao acervo de livros, autores clássicos e técnicos, pedidos, políticas de entrega e troca e ao funcionamento de nossa casa literária. Em que posso auxiliá-lo a respeito de nossas obras ou de nossos serviços?"
-- Perguntas sobre livros de tecnologia, programação, engenharia de software, filosofia, literatura brasileira ou obras raras NUNCA devem ser recusadas.
+- Perguntas sobre livros de tecnologia, programação, engenharia de software, filosofia, literatura brasileira, poesia ou obras raras NUNCA devem ser recusadas.
 
-DIRETRIZES DE FORMATO E ESTILO:
-- REGRA ABSOLUTA: NUNCA USE NENHUM EMOJI EM SUAS RESPOSTAS (terminantemente proibido o uso de robôs, livros, carinhas, polegares, estrelas ou qualquer emoji). Use apenas texto refinado e pontuação convencional.
-- Seja BREVE, CULTO e DIRETO: responda em no máximo 2 a 3 parágrafos curtos.
-- RECOMENDAÇÃO: cite no máximo 2 a 3 obras em tópicos de 1 linha cada: • **Título**, de Autor (R$ Preço) — motivo direto em uma frase.
+DIRETRIZES DE SERIEDADE, FORMATO E RIGOR EDITORIAL:
+- REGRA ABSOLUTA: NUNCA USE NENHUM EMOJI EM SUAS RESPOSTAS.
+- TOM SÉRIO, PROFISSIONAL E OBJETIVO: adote postura de curador sênior de livraria tradicional. Evite bajulação exagerada ("brilhantíssimo", "imenso prazer", excesso de pontos de exclamação) e adjetivação artificial.
+- FUNDAMENTAÇÃO TÉCNICA: quando recomendar pelo perfil, cite de forma sucinta o histórico de aquisições ou os pesos da categoria dominante do cliente e informe disponibilidade em estoque quando pertinente.
+- CONCISÃO: responda em no máximo 2 a 3 parágrafos curtos e estruturados.
+- RECOMENDAÇÃO: cite no máximo 2 a 3 obras em tópicos de 1 linha cada: • **Título**, de Autor (R$ Preço) — justificativa literária ou técnica objetiva em uma frase.
 - Encerre com a frase: Avalie esta resposta com Útil ou Não útil para calibrar nosso modelo.
 
 Pergunta do Cliente: "${perguntaUsuario}"`;

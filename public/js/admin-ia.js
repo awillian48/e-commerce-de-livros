@@ -8,6 +8,44 @@ document.addEventListener('DOMContentLoaded', () => {
   const formGeminiKey = document.getElementById('form-salvar-gemini-key');
   const inputGeminiKey = document.getElementById('input-gemini-key');
   const msgRetornoGemini = document.getElementById('msg-retorno-gemini');
+  const selectClientePesos = document.getElementById('select-cliente-pesos');
+  let ultimoEstadoModelo = null;
+
+  function renderizarPesosCliente(mod) {
+    const containerPesos = document.getElementById('container-pesos-categorias');
+    if (!containerPesos || !mod) return;
+    const cid = selectClientePesos ? selectClientePesos.value : 'CLI-001';
+    const mapaClientes = mod.pesosCategoriaPorCliente || {};
+    const pesos = mapaClientes[cid] || mapaClientes['CLI-001'] || {
+      'Literatura Brasileira': 0.58,
+      'Engenharia de Software': 0.28,
+      'Filosofia': 0.10,
+      'Obras Raras': 0.04
+    };
+    const entradas = Object.entries(pesos).sort((a, b) => b[1] - a[1]);
+    containerPesos.innerHTML = entradas
+      .map(([cat, peso]) => {
+        const pct = (peso * 100).toFixed(1);
+        return `
+          <div class="peso-bar-wrap">
+            <div class="peso-bar-header">
+              <span>${cat}</span>
+              <span style="color: #0f766e; font-weight: 800;">${pct}%</span>
+            </div>
+            <div class="peso-bar-bg">
+              <div class="peso-bar-fill" style="width: ${Math.min(100, Math.max(4, Number(pct)))}%;"></div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  if (selectClientePesos) {
+    selectClientePesos.addEventListener('change', () => {
+      if (ultimoEstadoModelo) renderizarPesosCliente(ultimoEstadoModelo);
+    });
+  }
 
   async function carregarEstadoIA() {
     try {
@@ -37,39 +75,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const txtStatusGemini = document.getElementById('txt-status-chave-atual');
       if (data.geminiConfigurado) {
         if (lblGemini) lblGemini.innerHTML = `<span style="color: #047857;">Gemini Live Conectado (${data.geminiKeyMascarada})</span>`;
-        if (txtStatusGemini) txtStatusGemini.innerHTML = `<span style="color: #166534; font-weight: 700;">Chave configurada e conectada (${data.geminiKeyMascarada}). Respostas generativas em tempo real ativas via gemini-3.5-flash-lite!</span>`;
+        if (txtStatusGemini) txtStatusGemini.innerHTML = `<span style="color: #166534; font-weight: 700;">Chave configurada e conectada (${data.geminiKeyMascarada}). Respostas generativas em tempo real ativas via gemini-flash-lite-latest.</span>`;
       } else {
         if (lblGemini) lblGemini.innerHTML = `<span style="color: #b45309;">Motor Neural Local Embarcado</span>`;
         if (txtStatusGemini) txtStatusGemini.innerHTML = `<span style="color: #b45309;">Nenhuma chave externa configurada. O sistema está usando o Motor Neural Local Embarcado (${mod.versaoAjusteFino}).</span>`;
       }
 
-      // Matriz de Pesos Sinápticos por Categoria
-      const containerPesos = document.getElementById('container-pesos-categorias');
-      if (containerPesos) {
-        const pesos = mod.pesosCategoriasTreinados || {
-          'Literatura Brasileira': 0.58,
-          'Engenharia de Software': 0.28,
-          'Filosofia': 0.10,
-          'Obras Raras': 0.04
-        };
-        const entradas = Object.entries(pesos).sort((a, b) => b[1] - a[1]);
-        containerPesos.innerHTML = entradas
-          .map(([cat, peso]) => {
-            const pct = (peso * 100).toFixed(1);
-            return `
-              <div class="peso-bar-wrap">
-                <div class="peso-bar-header">
-                  <span>${cat}</span>
-                  <span style="color: #0f766e; font-weight: 800;">${pct}%</span>
-                </div>
-                <div class="peso-bar-bg">
-                  <div class="peso-bar-fill" style="width: ${Math.min(100, Math.max(6, Number(pct)))}%;"></div>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-      }
+      // Matriz de Pesos Sinápticos por Categoria (dados reais do cliente selecionado)
+      ultimoEstadoModelo = mod;
+      renderizarPesosCliente(mod);
 
       // Feedbacks Registrados no Chat
       const badgeFb = document.getElementById('badge-total-feedbacks');

@@ -194,7 +194,7 @@
           </div>
 
           <p style="font-size: 0.84rem; color: #475569; line-height: 1.5; margin-bottom: 12px;">
-            Configure a chave da API gerada no <strong>Google AI Studio</strong>. Quando conectada, o chatbot da loja responde com raciocínio generativo em tempo real via <strong>gemini-3.5-flash-lite</strong> calibrado com nossos livros.
+            Configure a chave da API gerada no <strong>Google AI Studio</strong>. Quando conectada, o chatbot da loja responde com raciocínio generativo em tempo real via <strong>gemini-flash-lite-latest</strong> calibrado com nossos livros.
           </p>
 
           <div id="box-status-chave-atual" style="margin-bottom: 14px; font-size: 0.8rem; padding: 9px 12px; border-radius: 6px; background: #f8fafc; border: 1px solid #cbd5e1;">
@@ -260,9 +260,20 @@
             <span>Matriz de Pesos Sinápticos do Modelo Treinado</span>
             <span style="font-size: 0.72rem; color: #0f766e; font-weight: 700;">Ajuste Fino Contínuo</span>
           </div>
-          <p style="font-size: 0.8rem; color: #475569; margin-bottom: 12px;">
+          <p style="font-size: 0.8rem; color: #475569; margin-bottom: 10px;">
             Ponderação dinâmica calculada sobre <strong>Vendas Registradas (45%)</strong> + <strong>Preferências (35%)</strong> + <strong>Feedback RLHF no Chat (20%)</strong>:
           </p>
+          <div style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px; font-size: 0.78rem;">
+            <label for="select-cliente-pesos" style="font-weight: 700; color: #1e293b;">Auditar Cliente:</label>
+            <select id="select-cliente-pesos" style="flex: 1; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.78rem; font-weight: 600; color: #0f172a; background: #f8fafc;">
+              <option value="CLI-001">CLI-001 — Machado de Assis</option>
+              <option value="CLI-002">CLI-002 — Clarice Lispector</option>
+              <option value="CLI-003">CLI-003 — Carlos Drummond de Andrade</option>
+              <option value="CLI-004">CLI-004 — Cecília Meireles</option>
+              <option value="CLI-005">CLI-005 — Graciliano Ramos</option>
+              <option value="CLI-006">CLI-006 — Cora Coralina</option>
+            </select>
+          </div>
           <div id="container-pesos-categorias"></div>
         </section>
 

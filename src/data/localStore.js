@@ -667,7 +667,97 @@ function obterPedidosPadrao() {
         { id: 'it-103-1', pedido_id: 'PED-2026-103', livro_id: 'b1010001-0000-0000-0000-000000000003', titulo_livro: 'Clean Code', autor: 'Robert C. Martin', categoria: 'Engenharia de Software', quantidade: 1, preco_unitario: 89.90, status_item: 'ENTREGUE' }
       ],
       pagamentos_pedido: [{ id: 'pag-103-1', forma_pagamento: 'CARTAO_CREDITO', valor: 99.90, status: 'APROVADO' }]
-    }
+    },
+
+    // --- CORPUS AMPLIADO DE VENDAS HISTÓRICAS (CLI-001 A CLI-006 — BI & TREINAMENTO IA RNF0044) ---
+    ...(() => {
+      const clientesMap = {
+        'CLI-001': { id: 'CLI-001', codigo: 'CLI-001', nome: 'Machado de Assis', cpf: '123.456.789-00', email: 'machado@alexandria.com.br' },
+        'CLI-002': { id: 'CLI-002', codigo: 'CLI-002', nome: 'Clarice Lispector', cpf: '987.654.321-11', email: 'clarice@alexandria.com.br' },
+        'CLI-003': { id: 'CLI-003', codigo: 'CLI-003', nome: 'Carlos Drummond de Andrade', cpf: '312.654.890-22', email: 'drummond@alexandria.com.br' },
+        'CLI-004': { id: 'CLI-004', codigo: 'CLI-004', nome: 'Cecília Meireles', cpf: '458.912.334-09', email: 'cecilia.meireles@alexandria.com.br' },
+        'CLI-005': { id: 'CLI-005', codigo: 'CLI-005', nome: 'Graciliano Ramos', cpf: '529.741.883-55', email: 'graciliano.ramos@alexandria.com.br' },
+        'CLI-006': { id: 'CLI-006', codigo: 'CLI-006', nome: 'Cora Coralina', cpf: '674.205.918-40', email: 'cora.coralina@alexandria.com.br' }
+      };
+      const livrosByCod = Object.fromEntries(LIVROS_INICIAIS.map(l => [l.codigo, l]));
+      const defs = [
+        // CLI-001 (Machado de Assis — Literatura Brasileira + Obras Raras)
+        ['PED-2026-104', 'CLI-001', '2026-01-18', [['LIV-009', 1], ['LIV-012', 1]]],
+        ['PED-2026-105', 'CLI-001', '2026-04-11', [['LIV-001', 1], ['LIV-002', 1]]],
+        ['PED-2026-106', 'CLI-001', '2026-07-22', [['LIV-005', 1], ['LIV-009', 1]]],
+        ['PED-2026-107', 'CLI-001', '2026-11-04', [['LIV-004', 1], ['LIV-012', 1]]],
+
+        // CLI-002 (Clarice Lispector — Filosofia + Engenharia de Software)
+        ['PED-2026-108', 'CLI-002', '2026-02-14', [['LIV-006', 1], ['LIV-011', 1]]],
+        ['PED-2026-109', 'CLI-002', '2026-05-09', [['LIV-003', 1], ['LIV-006', 1]]],
+        ['PED-2026-110', 'CLI-002', '2026-08-19', [['LIV-007', 1], ['LIV-011', 1]]],
+        ['PED-2026-125', 'CLI-002', '2026-11-07', [['LIV-008', 1], ['LIV-006', 1]]],
+        ['PED-2026-126', 'CLI-002', '2026-11-16', [['LIV-011', 2]]],
+
+        // CLI-003 (Carlos Drummond de Andrade — Engenharia de Software + Obras Raras)
+        ['PED-2026-111', 'CLI-003', '2026-03-08', [['LIV-003', 1], ['LIV-007', 1]]],
+        ['PED-2026-112', 'CLI-003', '2026-04-26', [['LIV-008', 1], ['LIV-010', 1]]],
+        ['PED-2026-113', 'CLI-003', '2026-06-14', [['LIV-007', 1], ['LIV-005', 1]]],
+        ['PED-2026-127', 'CLI-003', '2026-08-05', [['LIV-003', 2]]],
+        ['PED-2026-128', 'CLI-003', '2026-10-12', [['LIV-008', 1], ['LIV-007', 1]]],
+        ['PED-2026-129', 'CLI-003', '2026-11-09', [['LIV-010', 1], ['LIV-003', 1]]],
+        ['PED-2026-130', 'CLI-003', '2026-11-21', [['LIV-005', 1]]],
+
+        // CLI-004 (Cecília Meireles — Filosofia + Literatura Brasileira)
+        ['PED-2026-114', 'CLI-004', '2026-04-19', [['LIV-006', 1], ['LIV-011', 1]]],
+        ['PED-2026-115', 'CLI-004', '2026-06-03', [['LIV-004', 1], ['LIV-001', 1]]],
+        ['PED-2026-116', 'CLI-004', '2026-07-28', [['LIV-006', 1], ['LIV-009', 1]]],
+        ['PED-2026-131', 'CLI-004', '2026-10-08', [['LIV-011', 1], ['LIV-004', 1]]],
+        ['PED-2026-132', 'CLI-004', '2026-11-11', [['LIV-006', 1], ['LIV-012', 1]]],
+        ['PED-2026-133', 'CLI-004', '2026-11-22', [['LIV-002', 1], ['LIV-011', 1]]],
+
+        // CLI-005 (Graciliano Ramos — Engenharia de Software exclusiva)
+        ['PED-2026-117', 'CLI-005', '2026-05-12', [['LIV-007', 1], ['LIV-008', 1]]],
+        ['PED-2026-118', 'CLI-005', '2026-07-04', [['LIV-003', 2]]],
+        ['PED-2026-119', 'CLI-005', '2026-08-24', [['LIV-007', 1], ['LIV-003', 1]]],
+        ['PED-2026-134', 'CLI-005', '2026-10-17', [['LIV-008', 1], ['LIV-007', 1]]],
+        ['PED-2026-135', 'CLI-005', '2026-11-18', [['LIV-003', 1], ['LIV-008', 1]]],
+
+        // CLI-006 (Cora Coralina — Obras Raras + Clássicos Nacionais)
+        ['PED-2026-120', 'CLI-006', '2026-06-22', [['LIV-010', 1], ['LIV-005', 1]]],
+        ['PED-2026-121', 'CLI-006', '2026-08-14', [['LIV-005', 1], ['LIV-001', 1]]],
+        ['PED-2026-122', 'CLI-006', '2026-10-25', [['LIV-010', 1], ['LIV-004', 1]]],
+        ['PED-2026-123', 'CLI-006', '2026-11-19', [['LIV-005', 1], ['LIV-009', 1]]]
+      ];
+
+      return defs.map(([pedId, cliId, data, itensSpec]) => {
+        const itens_pedido = itensSpec.map(([cod, qtd], idx) => {
+          const liv = livrosByCod[cod];
+          return {
+            id: `it-${pedId.slice(-3)}-${idx + 1}`,
+            pedido_id: pedId,
+            livro_id: liv.id,
+            titulo_livro: liv.titulo,
+            autor: liv.autor,
+            categoria: liv.categoria,
+            quantidade: qtd,
+            preco_unitario: liv.preco_venda,
+            status_item: 'ENTREGUE'
+          };
+        });
+        const subtotal = Number(itens_pedido.reduce((s, i) => s + i.preco_unitario * i.quantidade, 0).toFixed(2));
+        const frete = subtotal >= 200 ? 0.00 : 15.00;
+        const total = Number((subtotal + frete).toFixed(2));
+        return {
+          id: pedId,
+          cliente_id: cliId,
+          data,
+          valor_subtotal: subtotal,
+          valor_frete: frete,
+          valor_desconto: 0.00,
+          valor_total: total,
+          status: 'ENTREGUE',
+          clientes: clientesMap[cliId],
+          itens_pedido,
+          pagamentos_pedido: [{ id: `pag-${pedId.slice(-3)}-1`, forma_pagamento: 'CARTAO_CREDITO', valor: total, status: 'APROVADO' }]
+        };
+      });
+    })()
   ];
 }
 

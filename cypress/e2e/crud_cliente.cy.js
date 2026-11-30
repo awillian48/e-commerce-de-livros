@@ -204,7 +204,7 @@ describe('Suíte de Testes Automatizados — CRUD Completo de Cliente (LES 2026)
   // --------------------------------------------------------------------------
   it('[RF0022] Deve alterar dados cadastrais de um cliente existente', () => {
     cy.wait(600);
-    cy.get('[data-cy="linha-cliente-CLI-003"]').within(() => {
+    cy.contains('tr', 'José de Alencar').within(() => {
       cy.contains('button', 'Editar').click();
     });
 
@@ -225,7 +225,7 @@ describe('Suíte de Testes Automatizados — CRUD Completo de Cliente (LES 2026)
   // --------------------------------------------------------------------------
   it('[RF0028] Deve alterar exclusivamente a senha do cliente sem revalidar demais dados', () => {
     cy.wait(600);
-    cy.get('[data-cy="linha-cliente-CLI-003"]').within(() => {
+    cy.contains('tr', 'José de Alencar').within(() => {
       cy.contains('button', 'Senha').click();
     });
 
@@ -247,18 +247,18 @@ describe('Suíte de Testes Automatizados — CRUD Completo de Cliente (LES 2026)
   it('[RF0023] Deve inativar o cliente (mudança de status para INATIVO) e permitir posterior reativação', () => {
     cy.wait(600);
     // 1. Inativar José de Alencar
-    cy.get('[data-cy="linha-cliente-CLI-003"]').within(() => {
+    cy.contains('tr', 'José de Alencar').within(() => {
       cy.contains('button', 'Inativar').click();
     });
     cy.wait(1000);
-    cy.get('[data-cy="badge-status-CLI-003"]').should('contain', 'INATIVO');
+    cy.contains('tr', 'José de Alencar').should('contain', 'INATIVO');
 
     // 2. Reativar José de Alencar
-    cy.get('[data-cy="linha-cliente-CLI-003"]').within(() => {
+    cy.contains('tr', 'José de Alencar').within(() => {
       cy.contains('button', 'Reativar').click();
     });
     cy.wait(1000);
-    cy.get('[data-cy="badge-status-CLI-003"]').should('contain', 'ATIVO');
+    cy.contains('tr', 'José de Alencar').should('contain', 'ATIVO');
     cy.wait(1000);
   });
 
@@ -308,13 +308,13 @@ describe('Suíte de Testes Automatizados — CRUD Completo de Cliente (LES 2026)
   // --------------------------------------------------------------------------
   it('[EXCLUSÃO PERMITIDA] Deve permitir a exclusão física de cliente que NÃO possui histórico de pedidos', () => {
     cy.wait(800);
-    // José de Alencar (CLI-003) não possui compras registradas
-    cy.get('[data-cy="linha-cliente-CLI-003"]').within(() => {
+    // José de Alencar não possui compras registradas
+    cy.contains('tr', 'José de Alencar').within(() => {
       cy.contains('button', 'Excluir').click();
     });
 
     cy.get('#mensagem-alerta').should('contain', 'excluído fisicamente com sucesso');
-    cy.get('#tabela-clientes-body').should('not.contain', 'CLI-003');
+    cy.get('#tabela-clientes-body').should('not.contain', 'José de Alencar');
     cy.wait(2000); // Pausa final para visualização da remoção
   });
 });
