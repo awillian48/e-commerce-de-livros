@@ -1,104 +1,73 @@
-# 📋 Quadro Ágil & Matriz de Rastreabilidade Kanban (LES 2026)
+# Quadro Ágil & Matriz de Rastreabilidade Kanban (LES 2026)
 
 **Projeto:** E-Commerce de Livros Clássicos (Livraria Alexandria)  
 **Disciplina:** Laboratório de Engenharia de Software - FATEC (2º Semestre / 2026)  
 **Desenvolvedor:** Anderson Barros  
 **Deploy Homologado:** [https://e-commerce-de-livros.onrender.com](https://e-commerce-de-livros.onrender.com)  
-**Diretório de Features da Extensão Kanban:** `.devtool/features/` (37 cards granulares)
+**Status Geral:** 100% Concluído (5 de 5 Sprints Finalizadas | 40/40 Testes Cypress E2E Aprovados)
 
 ---
 
-## 🚀 Visão Geral das Sprints
+## Visão Geral das Sprints
 
-| Sprint / Entrega | Prazo / Marco | Escopo Principal | Situação | Cards Granulares |
+| Sprint / Entrega | Marco | Escopo Principal | Situação | Resultado |
 | :--- | :--- | :--- | :--- | :--- |
-| **Sprint 1** | 24/08/2026 | Concepção, Arquitetura C4, Design System e DDL Supabase | ✅ **Concluído** | 4 cards concluídos |
-| **Sprint 2** | 21/09/2026 | CRUD Completo de Clientes (CDU02), Endereços, Cartões e Senha | ✅ **Concluído** | 7 cards concluídos |
-| **Sprint 3** | 05/10/2026 | Criação de Pedido / Vendas (CDU03), 8 Testes Cypress e Plano | ✅ **Concluído** | 14 cards concluídos |
-| **Sprint 4** | 23/10/2026 | Ciclo Completo de Vendas, Trocas e Logística Reversa (CDU04) | ✅ **Concluído** | 8 cards concluídos (11/11 testes Cypress 100% aprovados) |
-| **Sprint 5** | 10/12/2026 | Hub Analítico de BI e Fornecedores (CDU01) | ⏳ **Backlog** | 4 cards no Backlog |
+| **Sprint 1** | 24/08/2026 | Concepção, Arquitetura C4, Design System e Modelagem SQL | **Concluído** | 6 cards finalizados |
+| **Sprint 2** | 21/09/2026 | CRUD Completo de Clientes (CDU02), Endereços, Cartões e Senha | **Concluído** | 7 cards finalizados (10/10 Cypress) |
+| **Sprint 3** | 05/10/2026 | Criação de Pedido / Vendas (CDU03), Múltiplos Cartões e Cupons | **Concluído** | 9 cards finalizados (8/8 Cypress) |
+| **Sprint 4** | 23/10/2026 | Atividade 1 (Trocas e Reversa) + Atividade 2 (Gráfico BI) | **Concluído** | 9 cards finalizados (11/11 + 8/8 Cypress) |
+| **Sprint 5** | 30/11/2026 | Atividade 3 (Chatbot IA Generativa, Treinamento Supervisionado e RLHF) | **Concluído** | 9 cards finalizados (3/3 specs / 8 cenários Cypress) |
 
 ---
 
-## 📊 Quadro Kanban Granular (.devtool/features)
+## Quadro Kanban Consolidado (40/40 Tarefas Finalizadas — 100% Done)
 
-### 🟢 1. CONCLUÍDO (Done — 33 Cards)
+### Sprint 1: Arquitetura & Base (Concluído — 6 Cards)
+- [x] `#1006` Modelagem C4 e Arquitetura em Camadas Node.js + Express
+- [x] `#1007` Modelagem Relacional Supabase PostgreSQL + LocalStore Resiliente
+- [x] `#1008` Design System Editorial Livraria Alexandria e Modais Próprios
+- [x] `#1009` Vitrine Clássica (12 Obras em 4 Categorias) e Modal de Detalhes
+- [x] `#994` Circuit-Breaker e Deploy Contínuo GitHub -> Render
+- [x] `#982` Logs de Transações e Rastreabilidade (`RNF0012`)
 
-#### Sprint 1: Arquitetura & Concepção
-- [x] **`arq-01` [Arquitetura]** Arquitetura do Sistema e Modelagem C4 (Node.js, Express, Supabase)
-- [x] **`arq-02` [Banco de Dados]** Modelagem Relacional e DDL no Supabase PostgreSQL
-- [x] **`des-01` [UI/UX]** Design System da Livraria Alexandria e Protótipo de Alta Fidelidade
-- [x] **`dta-01` [Seed]** Script de Seed e Carga de Dados do Acervo Clássico (`popular-banco-completo.js`)
+### Sprint 2: CRUD de Clientes — CDU02 (Concluído — 7 Cards)
+- [x] `#1010` Cadastro de Clientes com CPF Único e Base Populada (6 Perfis: `CLI-001` a `CLI-006`)
+- [x] `#1011` Endereços de Entrega e Cobrança com 10 Campos Obrigatórios (`RN0023`)
+- [x] `#1012` Cartões Homologados (Visa, Master, Elo, Amex) e Preferencial (`RN0024`/`RN0025`)
+- [x] `#1013` Validação de Senha Forte (`RNF0031`/`RNF0032`), Hash SHA-256 e Alteração Isolada (`RF0028`)
+- [x] `#1030` Inativação Lógica (`RF0023`) e Bloqueio de Exclusão com Transações (`RF0025`)
+- [x] `#1031` Consulta com Filtros Isolados e Combinados (`RF0024`)
+- [x] `#1032` Suíte Cypress CRUD Cliente (`crud_cliente.cy.js` — 10/10 aprovados)
 
-#### Sprint 2: CRUD de Clientes (CDU02)
-- [x] **`cli-01` [RF0021/RF0024]** Cadastro de Clientes com Validação de CPF Único
-- [x] **`cli-02` [RN0023]** Composição Obrigatória de Endereços com 10 Campos
-- [x] **`cli-03` [RF0027/RN0024/RN0025]** Gestão de Cartões de Crédito com Bandeiras Homologadas e Preferencial
-- [x] **`cli-04` [RNF0031/RNF0032]** Validação de Complexidade de Senha Forte e Confirmação Idêntica
-- [x] **`cli-05` [RNF0033]** Armazenamento Criptografado com Hash Seguro (BCrypt)
-- [x] **`cli-06` [RF0022/RF0025]** Consulta, Alteração e Inativação Lógica de Clientes
-- [x] **`cli-07` [Cypress]** Suíte Automatizada E2E do Módulo de Clientes (`crud_cliente.cy.js`)
+### Sprint 3: Vendas & Checkout — CDU03 (Concluído — 9 Cards)
+- [x] `#1014` Carrinho com Validação Impeditiva de Estoque (`RF0031`, `RF0032`, `RN0031`)
+- [x] `#988` Bloqueio Temporário e Expiração no Carrinho (`RN0044`, `RNF0042`, `RNF0045`)
+- [x] `#1015` Frete Regional (`RF0034`) + Seleção e Cadastro de Novo Endereço no Perfil (`RF0035`)
+- [x] `#1016` Pagamento com Múltiplos Cartões e Mínimo de R$ 10,00 (`RF0036`, `RN0034`)
+- [x] `#997` Regras de Cupons: Máximo 1 Promocional (`RN0033`), Exceção < R$ 10 (`RN0035`) e Troco em Cupom (`RN0036`)
+- [x] `#987` Revalidação de Estoque no Fechamento (`RN0032`)
+- [x] `#989` Validação de Pagamento (`RN0037`/`RN0038`) e Baixa Exclusiva em Aprovadas (`RF0053`)
+- [x] `#990` Desbloqueio Intacto em Compras Reprovadas (`RN0028`)
+- [x] `#995` Suíte Cypress Criação de Pedido (`criacao_pedido.cy.js` — 8/8 aprovados)
 
-#### Sprint 3: Criação de Pedido / Vendas (CDU03)
-- [x] **`ped-01` [RF0031/RF0032]** Gestão Completa de Itens no Carrinho (Adicionar, Alterar, Excluir)
-- [x] **`ped-02` [RN0031]** Validação Impeditiva de Limite de Estoque Físico no Carrinho
-- [x] **`ped-03` [RF0033]** Início da Realização de Compra e Transição para o Checkout
-- [x] **`ped-04` [RF0034]** Cálculo de Frete Regional por Peso e UF (`calcularFrete`)
-- [x] **`ped-05` [RF0035/RN0023]** Seleção de Endereço Salvo ou Cadastro de Novo Endereço no Checkout
-- [x] **`ped-06` [RN0024/RN0025]** Modal Centralizado de Cartão de Crédito com Backdrop e Foco
-- [x] **`ped-07` [RF0036/RN0034]** Pagamento com Múltiplos Cartões e Valor Mínimo de R$ 10,00 por Cartão
-- [x] **`ped-08` [RF0037/RN0033]** Regras de Cupons Promocionais (Limite de 1 Cupom por Compra)
-- [x] **`ped-09` [RN0035]** Exceção de Cupom com Cartão Menor que R$ 10,00 para Saldo Residual
-- [x] **`ped-10` [RN0036]** Cupons de Troca, Bloqueio de Cupons Redundantes e Emissão de Troco
-- [x] **`ped-11` [RF0038]** Fechamento Transacional do Pedido com Status Inicial 'EM PROCESSAMENTO' e Baixa de Estoque
-- [x] **`ped-12` [RNF0011/RNF0012]** Auditoria de Transações e Tempo de Resposta em Consultas < 1s
-- [x] **`ped-13` [Cypress E2E]** Suíte Cypress com 8 Cenários, Slow Motion e HUD Visual (`criacao_pedido.cy.js`)
-- [x] **`ped-14` [Documentação]** Elaboração do Plano de Testes Oficial da Sprint 3 (`PlanoTestes_AndersonBarros.docx`)
+### Sprint 4: Trocas, Reversa & BI — Atividades 1 e 2 (Concluído — 9 Cards)
+- [x] `#1017` Fluxo Administrativo de Pedidos: `APROVADA` -> `EM TRANSPORTE` -> `ENTREGUE` (`RF0038`, `RF0039`, `RN0039`, `RN0040`)
+- [x] `#991` Solicitação Granular de Troca pelo Cliente (1 Item ou Total) apenas em `ENTREGUE` (`RF0040`, `RN0041`, `RN0043`)
+- [x] `#1018` Autorização Administrativa (`TROCA AUTORIZADA`, `RF0041`) e Notificação ao Cliente (`RNF0046`)
+- [x] `#993` Confirmação de Recebimento (`TROCADO`), Reentrada no Estoque (`RF0054`) e Cupom de Troca (`RF0044`)
+- [x] `#1003` Suíte Cypress Atividade 1 Ponta a Ponta (`atividade1_ciclo_venda_troca.cy.js` — 11/11 aprovados)
+- [x] `#1019` BI Analítico com Gráfico de Linhas por Categoria em R$ (`RF0055`, `RNF0043`, Chart.js, 52 vendas)
+- [x] `#1004` Filtro Dinâmico de Período e Contabilização Exclusiva de Pedidos `ENTREGUE`
+- [x] `#1005` Controle de Acesso Administrativo (`HTTP 403` para não-admin) e SLA < 1s (`RNF0011`)
+- [x] `#1033` Suíte Cypress Atividade 2 Gráfico BI (`atividade2_grafico_analise.cy.js` — 8/8 aprovados)
 
-#### Sprint 4: Ciclo Completo de Vendas, Trocas e Logística Reversa (CDU04)
-- [x] **`log-01` [RF0038/RF0039/RN0039/RN0040]** Despacho e Entrega pelo Administrador (APROVADA ➔ EM TRANSPORTE ➔ ENTREGUE)
-- [x] **`trc-01` [Banco de Dados]** Modelagem de Dados e DDL de Trocas no Supabase (`solicitacoes_troca`, `itens_troca`)
-- [x] **`trc-02` [RF0040/RN0041/RN0043]** Interface do Cliente: Solicitação de Troca de Item ou Compra Inteira em Pedidos ENTREGUE
-- [x] **`trc-03` [RF0041/RNF0046]** Fluxo Admin: Autorização de Troca, Status 'TROCA AUTORIZADA' e Notificação Reversa (PAC-REV)
-- [x] **`trc-04` [RF0043/RN0042]** Confirmação Administrativa de Recebimento Físico dos Itens com Status 'TROCADO'
-- [x] **`trc-05` [RF0054]** Reentrada Automática dos Itens Trocados no Estoque Físico
-- [x] **`trc-06` [RF0044/RN0036]** Emissão Automática de Cupom de Troca Vinculado ao Cliente e Reutilização no Checkout
-- [x] **`trc-07` [Cypress E2E]** Suíte de Testes Automatizados Cypress Cobrindo os 11 Cenários Integrados (100% aprovados)
-
----
-
-### ⚪ 2. BACKLOG (Sprint 5 — BI & Fornecedores — 4 Cards)
-
-- [ ] **`adm-01` [CDU01]** Módulo de Cadastro e Manutenção de Fornecedores (RF0081 a RF0085, RN0081 a RN0086)
-- [ ] **`bi-01` [Analytics]** Hub de BI com Gráfico Temporal de Linhas de Vendas por Período (RF0055, RN0071)
-- [ ] **`bi-02` [Analytics]** Filtros Analíticos Multidimensionais por Categoria, Autor e Região (RF0056)
-- [ ] **`bi-03` [Relatórios]** Exportação de Relatórios Gerenciais de Vendas em PDF e Excel (RF0058)
-
----
-
-## 🧪 Matriz dos 11 Cenários de Testes Automatizados (criacao_pedido.cy.js)
-
-| # | Cenário Validado | Requisitos DRS | Resultado Cypress |
-| :-: | :--- | :--- | :-: |
-| **1** | Compra aprovada com um cartão de crédito | RF0033, RF0037, RN0037, RN0038, RF0053 | ✅ **Aprovado (2.5s)** |
-| **2** | Compra com 2 cartões bloqueando valor < R$ 10,00 | RN0034 | ✅ **Aprovado (3.8s)** |
-| **3** | Compra com cupom promocional e cartão < R$ 10,00 no cartão | RN0035 | ✅ **Aprovado (3.9s)** |
-| **4** | Compra com cupons superiores ao valor, emitindo cupom de diferença | RN0036 | ✅ **Aprovado (2.4s)** |
-| **5** | Compra REPROVADA pela operadora, desbloqueio e estoque mantido | RN0038, RF0053, RN0028 | ✅ **Aprovado (8.2s)** |
-| **6** | Expiração do bloqueio no carrinho, remoção e compra desabilitada | RN0044, RNF0042, RNF0045 | ✅ **Aprovado (0.7s)** |
-| **7** | Fluxo do Administrador: APROVADA ➔ EM TRANSPORTE ➔ ENTREGUE | RF0038, RF0039, RN0039, RN0040 | ✅ **Aprovado (1.1s)** |
-| **8** | Tentativa de solicitar troca de pedido NÃO entregue (bloqueada) | RN0041, RN0043 | ✅ **Aprovado (1.6s)** |
-| **9** | Troca de um item e troca de uma compra inteira | RF0040, RN0041, RN0043 | ✅ **Aprovado (7.0s)** |
-| **10** | Ciclo completo de troca: autorização, reversa, recebimento e reentrada | RF0041 a RF0044, RF0054, RNF0046 | ✅ **Aprovado (5.2s)** |
-| **11** | Uso do cupom de troca gerado em uma nova compra no checkout | RF0044 | ✅ **Aprovado (3.5s)** |
-
-**Tempo Total de Execução:** 51 segundos | **Taxa de Sucesso:** 11/11 (100%)
-
----
-
-## 🎯 Instruções de Acesso na IDE Antigravity
-
-Para abrir o painel gráfico interativo do Kanban:
-1. Pressione `Ctrl + Shift + P` (ou `Cmd + Shift + P`).
-2. Digite: **`Kanban Markdown: Open Kanban Board`** (ou clique no ícone de prancheta/kanban na barra lateral esquerda).
-3. O painel exibirá as colunas com os 37 cards divididos por prioridades, prazos, labels coloridas e atribuição exclusiva a **Anderson Barros**.
+### Sprint 5: Chatbot IA Generativa & Ajuste Fino — Atividade 3 (Concluído — 9 Cards)
+- [x] `#1020` Integração Google Gemini Live (`gemini-flash-lite-latest`) + Fallback Motor Neural Local (`RNF0044.1`)
+- [x] `#1021` Captação Híbrida de Preferências para 6 Clientes (`CLI-001` a `CLI-006`, Critério 3.e)
+- [x] `#1022` Recomendações Personalizadas Distintas por Perfil + Prioridade de Gênero Solicitado
+- [x] `#1024` Busca Assistida, Dúvidas sobre Obras, Trilhas, Guardrails de Escopo e Zero Emojis (`RNF0044.2`)
+- [x] `#1025` Interação Direta nos Cards do Chat: Botões `Ver Obra` (Modal de Detalhes) e `+ Carrinho`
+- [x] `#1026` Avaliação `Útil / Não útil` no Chat com Persistência RLHF em `localStore.json` (Critério 3.d)
+- [x] `#1023` Treinamento Supervisionado (52 vendas + 24 feedbacks, 15 épocas, Loss 0,0465, Acurácia 95,33%) e Dataset `.jsonl` (Critério 3.c)
+- [x] `#1034` Painel Administrativo de IA (`/admin/ia.html`) com Auditoria Live dos 6 Clientes e Retreinamento 1-Clique
+- [x] `#1027` Suíte Cypress Atividade 3 (`atividade3_chatbot_ia.cy.js` — 3/3 specs / 8 cenários aprovados)

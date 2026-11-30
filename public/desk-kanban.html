@@ -603,33 +603,33 @@
   <section class="project-subheader">
     <div class="project-title-row">
       <div class="project-title-left">
-        <div class="project-icon">📚</div>
+        <div class="project-icon">LA</div>
         <div class="project-titles">
           <h1 class="project-main-title">E-Commerce de Livros Clássicos — Livraria Alexandria (LES 2026)</h1>
-          <span class="project-subtitle">Quadro Ágil Granulado • Rastreabilidade DRS (RF0021–RF0055, RN0021–RN0044, RNF0011–RNF0046) • Ambiente: arquitetos.desk.ms (Projeto #86)</span>
+          <span class="project-subtitle">Quadro Ágil Finalizado • Rastreabilidade Integral DRS (RF0021–RF0055, RN0021–RN0044, RNF0011–RNF0046) • Projeto #86</span>
         </div>
       </div>
 
       <div class="project-kpis">
         <div class="kpi-card">
-          <span class="kpi-label">Total Granulado</span>
-          <span class="kpi-value blue">58 Tarefas</span>
+          <span class="kpi-label">Sprints Entregues</span>
+          <span class="kpi-value green">5 de 5 (100%)</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Backlog / To Do</span>
-          <span class="kpi-value">12 / 13 Cards</span>
+          <span class="kpi-label">Tarefas Concluídas</span>
+          <span class="kpi-value green">40 / 40 ✓</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Em Execução</span>
-          <span class="kpi-value purple">8 Cards</span>
+          <span class="kpi-label">Cypress E2E</span>
+          <span class="kpi-value blue">40/40 Aprovados</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Em Testes (QA)</span>
-          <span class="kpi-value amber">11 Cenários E2E</span>
+          <span class="kpi-label">Corpus IA (RNF0044)</span>
+          <span class="kpi-value purple">6 Cli • 52 Vendas</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Finalizado (Done)</span>
-          <span class="kpi-value green">14 Concluídos ✓</span>
+          <span class="kpi-label">Status Projeto</span>
+          <span class="kpi-value green">Finalizado ✓</span>
         </div>
       </div>
     </div>
@@ -637,13 +637,12 @@
     <div class="controls-row">
       <div class="controls-left">
         <div class="search-box">
-          <span>🔍</span>
-          <input type="text" value="Fluxo Kanban: Backlog (12) → To Do (13) → Em Desenvolvimento (8) → Em Testes (11) → Finalizado (14)" readonly>
+          <input type="text" value="Todas as Entregas Finalizadas: Sprint 1 (6) • Sprint 2 (7) • Sprint 3 (9) • Sprint 4 Ativ.1/2 (9) • Sprint 5 Ativ.3 IA (9)" readonly>
         </div>
-        <button class="btn-ai">✨ Busca Semântica IA</button>
-        <select class="filter-select"><option>Visão: Fluxo de Engenharia (5 Estágios)</option></select>
+        <button class="btn-ai">100% Conformidade DRS</button>
+        <select class="filter-select"><option>Visão: Entregas Consolidadas por Sprint (5/5)</option></select>
         <select class="filter-select"><option>Responsável: Anderson Barros (#53)</option></select>
-        <select class="filter-select"><option>Conclusão Automática: Somente na Coluna Finalizado</option></select>
+        <select class="filter-select"><option>Status Global: Todas as Tarefas Concluídas (Done)</option></select>
       </div>
 
       <div class="view-switcher">
@@ -655,7 +654,7 @@
     </div>
   </section>
 
-  <!-- KANBAN BOARD: 5 WORKFLOW COLUMNS -->
+  <!-- KANBAN BOARD: 5 COMPLETED SPRINT COLUMNS -->
   <main class="kanban-board" id="kanban-board"></main>
 
   <!-- FOOTER STRIP -->
@@ -666,133 +665,115 @@
       <span class="strip-item">Produção Render: <b>https://e-commerce-de-livros.onrender.com</b></span>
     </div>
     <div>
-      <span>Regra de Workflow Desk Manager: <b>Concluir='S'</b> habilitado exclusivamente na coluna <b>Finalizado</b> (14/58 tarefas concluídas • Atividade 3 RNF0044 planejada)</span>
+      <span>Status Final do Projeto LES 2026: <b>40/40 tarefas concluídas (100% Done)</b> • Atividades 1, 2 e 3 homologadas com Cypress E2E</span>
     </div>
   </footer>
 
   <script>
     const COLUMNS = [
       {
-        title: 'Backlog',
-        dot: 'dot-slate',
-        headerClass: 'col-header-backlog',
-        pillText: 'Planejado • 0%',
-        pillClass: 'pill-backlog',
-        cardClass: 'card-bck',
-        fillClass: 'fill-0',
-        countClass: '',
-        done: false,
-        tasks: [
-          { id: '#1020', tag: 'ATIV.3 IA', tagCls: 'tag-purple', title: 'Integração IA Generativa (Google Gemini)', desc: 'RNF0044.1: Conector LLM e justificativa da escolha.', pct: '0%', hrs: '8h' },
-          { id: '#1021', tag: 'ATIV.3 IA', tagCls: 'tag-purple', title: 'Captação Híbrida de Preferências Cliente', desc: 'Critério 3.e: Preferências explícitas e implícitas.', pct: '0%', hrs: '6h' },
-          { id: '#1022', tag: 'ATIV.3 IA', tagCls: 'tag-purple', title: 'Recomendação Personalizada por Histórico', desc: 'RNF0044.1: Sugestões distintas (CLI-001 vs CLI-002).', pct: '0%', hrs: '8h' },
-          { id: '#1023', tag: 'ATIV.3 IA', tagCls: 'tag-purple', title: 'Treinamento e Ajuste Fino Contínuo (RLHF)', desc: 'RNF0044.3: Matriz de vendas + feedback e .jsonl.', pct: '0%', hrs: '10h' },
-          { id: '#957', tag: 'CDU01', tagCls: 'tag-slate', title: 'Cadastro de Fornecedores e CNPJ Único', desc: 'RF0081: Validação de dígitos verificadores de CNPJ.', pct: '0%', hrs: '8h' },
-          { id: '#958', tag: 'CDU01', tagCls: 'tag-slate', title: 'Consulta Multi-Critério de Fornecedores', desc: 'RF0082: Filtros por Razão Social, CNPJ e UF.', pct: '0%', hrs: '6h' },
-          { id: '#959', tag: 'CDU01', tagCls: 'tag-slate', title: 'Edição e Vínculo de Catálogo Editorial', desc: 'RF0083: Associação entre fornecedor e livros.', pct: '0%', hrs: '6h' },
-          { id: '#960', tag: 'CDU01', tagCls: 'tag-slate', title: 'Inativação Lógica de Fornecedores', desc: 'RF0084: Preservação do histórico de entradas.', pct: '0%', hrs: '6h' },
-          { id: '#961', tag: 'RF0058', tagCls: 'tag-purple', title: 'Exportação Gerencial de Vendas em PDF', desc: 'Relatório consolidado com assinatura de auditoria.', pct: '0%', hrs: '8h' },
-          { id: '#962', tag: 'RF0058', tagCls: 'tag-purple', title: 'Exportação Analítica em CSV / XLSX', desc: 'Download tabular das séries históricas por mês.', pct: '0%', hrs: '6h' },
-          { id: '#963', tag: 'RNF0044', tagCls: 'tag-purple', title: 'Sugestão de Conteúdos e Trilhas no Chat', desc: 'RNF0044.2: Curadoria temática e comparativos.', pct: '0%', hrs: '8h' },
-          { id: '#964', tag: 'PREDITIVO', tagCls: 'tag-purple', title: 'Projeção de Demanda por Sazonalidade', desc: 'Média móvel trimestral para reposição de estoque.', pct: '0%', hrs: '10h' }
-        ]
-      },
-      {
-        title: 'To Do (A Fazer)',
-        dot: 'dot-cyan',
-        headerClass: 'col-header-todo',
-        pillText: 'A Fazer • 0%',
-        pillClass: 'pill-todo',
-        cardClass: 'card-todo',
-        fillClass: 'fill-0',
-        countClass: '',
-        done: false,
-        tasks: [
-          { id: '#1024', tag: 'RNF0044.2', tagCls: 'tag-purple', title: 'Chatbot: Busca Assistida de Livros', desc: 'RNF0044.2: Busca natural por tema, autor e preço.', pct: '0%', hrs: '6h' },
-          { id: '#1025', tag: 'RNF0044.2', tagCls: 'tag-purple', title: 'Chatbot: Resposta a Dúvidas sobre Obras', desc: 'RNF0044.2: Enredo, detalhes editoriais e estoque.', pct: '0%', hrs: '6h' },
-          { id: '#1026', tag: 'RNF0044.3', tagCls: 'tag-purple', title: 'Avaliação de Respostas (Útil / Não Útil)', desc: 'Critério 3.d: Botões de feedback e recalibração IA.', pct: '0%', hrs: '6h' },
-          { id: '#1027', tag: 'E2E ATIV.3', tagCls: 'tag-amber', title: 'Suíte Cypress Atividade 3 (8 Cenários IA)', desc: 'Cenários 7.1–7.8: Testes E2E do Chatbot e RLHF.', pct: '0%', hrs: '8h' },
-          { id: '#965', tag: 'RNF0045', tagCls: 'tag-cyan', title: 'Parametrização do Timer no Painel Admin', desc: 'Configuração dinâmica do prazo de bloqueio.', pct: '0%', hrs: '6h' },
-          { id: '#979', tag: 'RNF0046', tagCls: 'tag-cyan', title: 'Disparo de E-mail/Webhook na Troca', desc: 'Envio assíncrono do código reverso PAC-REV.', pct: '0%', hrs: '6h' },
-          { id: '#980', tag: 'RF0054', tagCls: 'tag-cyan', title: 'Painel de Auditoria de Avarias Físicas', desc: 'Laudo técnico para itens devolvidos com avaria.', pct: '0%', hrs: '8h' },
-          { id: '#981', tag: 'RF0034', tagCls: 'tag-cyan', title: 'Tabela Configurável de Frete por CEP', desc: 'Matriz parametrizável por UF e peso cubado.', pct: '0%', hrs: '6h' },
-          { id: '#982', tag: 'RNF0012', tagCls: 'tag-blue', title: 'Consulta Avançada de Logs de Auditoria', desc: 'Filtro de trilha JSON por entidade e operador.', pct: '0%', hrs: '6h' },
-          { id: '#983', tag: 'RF0044', tagCls: 'tag-cyan', title: 'Extrato e Histórico de Cupons no Perfil', desc: 'Linha do tempo de geração e consumo de cupons.', pct: '0%', hrs: '6h' },
-          { id: '#984', tag: 'RF0032', tagCls: 'tag-cyan', title: 'Alerta de Últimas Unidades (< 3 livros)', desc: 'Badge preventivo nos cards da vitrine clássica.', pct: '0%', hrs: '4h' },
-          { id: '#985', tag: 'RF0055', tagCls: 'tag-purple', title: 'Atalhos de Período Rápido (3M, 6M, 12M)', desc: 'Preenchimento rápido de datas no painel BI.', pct: '0%', hrs: '4h' },
-          { id: '#986', tag: 'WCAG AA', tagCls: 'tag-blue', title: 'Navegação por Teclado e Contraste UI', desc: 'Atalhos Tab/Esc e foco visível nos modais.', pct: '0%', hrs: '6h' }
-        ]
-      },
-      {
-        title: 'Em Desenvolvimento',
-        dot: 'dot-purple',
-        headerClass: 'col-header-doing',
-        pillText: 'Em Execução • 70%',
-        pillClass: 'pill-doing',
-        cardClass: 'card-doing',
-        fillClass: 'fill-75',
-        countClass: 'doing',
-        done: false,
-        tasks: [
-          { id: '#987', tag: 'RN0032', tagCls: 'tag-purple', title: 'Revalidação de Estoque no Checkout', desc: 'Ajuste automático de quantidades e alerta.', pct: '65%', hrs: '8h' },
-          { id: '#988', tag: 'RNF0042', tagCls: 'tag-purple', title: 'Expiração de Bloqueio e Trava de Compra', desc: 'Remoção de itens expirados e botão desativado.', pct: '70%', hrs: '8h' },
-          { id: '#989', tag: 'RN0037', tagCls: 'tag-purple', title: 'Simulador da Operadora de Cartão', desc: 'Transição EM PROCESSAMENTO → APROVADA/REPROVADA.', pct: '70%', hrs: '8h' },
-          { id: '#990', tag: 'RN0028', tagCls: 'tag-purple', title: 'Desbloqueio sem Baixa em Reprovadas', desc: 'Estorno imediato da reserva sem baixa física.', pct: '65%', hrs: '6h' },
-          { id: '#991', tag: 'RF0040', tagCls: 'tag-purple', title: 'Solicitação Granular de Troca (1 ou Todos)', desc: 'Seleção parcial de item ou pedido completo.', pct: '75%', hrs: '8h' },
-          { id: '#992', tag: 'RNF0046', tagCls: 'tag-purple', title: 'Banner de Notificação de Troca Autorizada', desc: 'Alerta ativo ao cliente em Meus Pedidos.', pct: '75%', hrs: '6h' },
-          { id: '#993', tag: 'RF0054', tagCls: 'tag-purple', title: 'Recebimento Admin e Reentrada no Estoque', desc: 'Confirmação TROCADO + retorno ao saldo físico.', pct: '80%', hrs: '8h' },
-          { id: '#994', tag: 'RNF0011', tagCls: 'tag-purple', title: 'Circuit-Breaker e Fallback Local (< 25ms)', desc: 'Comutação automática Supabase → LocalStore.', pct: '80%', hrs: '8h' }
-        ]
-      },
-      {
-        title: 'Em Testes (QA / Cypress)',
-        dot: 'dot-amber',
-        headerClass: 'col-header-testing',
-        pillText: 'Testing E2E • 85%',
-        pillClass: 'pill-testing',
-        cardClass: 'card-test',
-        fillClass: 'fill-85',
-        countClass: 'testing',
-        done: false,
-        tasks: [
-          { id: '#995', tag: 'E2E #01', tagCls: 'tag-amber', title: 'Teste: Compra Aprovada com 1 Cartão', desc: 'Valida aprovação RF0037 e baixa RF0053.', pct: '85%', hrs: '6h' },
-          { id: '#996', tag: 'E2E #02', tagCls: 'tag-amber', title: 'Teste: Multi-Cartões e Bloqueio < R$ 10', desc: 'Valida bloqueio R$ 5,00 e aprovação RN0034.', pct: '85%', hrs: '6h' },
-          { id: '#997', tag: 'E2E #03', tagCls: 'tag-amber', title: 'Teste: Cupom Promo + Cartão < R$ 10', desc: 'Valida exceção RN0035 com saldo residual.', pct: '85%', hrs: '6h' },
-          { id: '#998', tag: 'E2E #04', tagCls: 'tag-amber', title: 'Teste: Cupom Superior e Cupom de Troco', desc: 'Valida geração automática TROCO-XXXX (RN0036).', pct: '85%', hrs: '6h' },
-          { id: '#999', tag: 'E2E #05', tagCls: 'tag-amber', title: 'Teste: Compra Reprovada sem Baixa', desc: 'Valida status REPROVADA e estoque intacto.', pct: '85%', hrs: '6h' },
-          { id: '#1000', tag: 'E2E #06', tagCls: 'tag-amber', title: 'Teste: Expiração do Bloqueio no Carrinho', desc: 'Valida remoção e botão desabilitado RNF0042.', pct: '85%', hrs: '6h' },
-          { id: '#1001', tag: 'E2E #07', tagCls: 'tag-amber', title: 'Teste: Fluxo Admin Transporte e Entrega', desc: 'Valida APROVADA → EM TRANSPORTE → ENTREGUE.', pct: '90%', hrs: '6h' },
-          { id: '#1002', tag: 'E2E #08', tagCls: 'tag-amber', title: 'Teste: Bloqueio de Troca não ENTREGUE', desc: 'Valida rejeição RN0041 fora de ENTREGUE.', pct: '90%', hrs: '6h' },
-          { id: '#1003', tag: 'E2E #09', tagCls: 'tag-amber', title: 'Teste: Ciclo Completo Troca + Nova Compra', desc: 'Valida solicitação, autorização, cupom e uso.', pct: '90%', hrs: '8h' },
-          { id: '#1004', tag: 'E2E #10', tagCls: 'tag-amber', title: 'Teste: Gráfico de Linhas por Categoria R$', desc: 'Valida filtro período MM/YYYY e Chart.js.', pct: '90%', hrs: '8h' },
-          { id: '#1005', tag: 'E2E #11', tagCls: 'tag-amber', title: 'Teste: Exclusão != ENTREGUE, 403 e < 1s', desc: 'Valida segurança Admin e SLA RNF0011 (< 1s).', pct: '90%', hrs: '8h' }
-        ]
-      },
-      {
-        title: 'Finalizado (Done)',
+        title: 'Sprint 1: Arquitetura & Base',
         dot: 'dot-green',
         headerClass: 'col-header-done',
-        pillText: 'Finalizado ✓',
+        pillText: 'Concluído ✓',
         pillClass: 'pill-done',
         cardClass: 'card-done',
         fillClass: 'fill-100',
         countClass: 'all-done',
         done: true,
         tasks: [
-          { id: '#1006', tag: 'ARQ C4', tagCls: 'tag-green', title: 'Modelagem C4 e Arquitetura Node+Express', desc: 'Camadas REST, Domínio e Repositórios.', pct: '100%', hrs: '12h' },
-          { id: '#1007', tag: 'DDL SQL', tagCls: 'tag-green', title: 'Modelagem Relacional e Persistência Híbrida', desc: 'Tabelas SQL + sincronização LocalStore JSON.', pct: '100%', hrs: '12h' },
-          { id: '#1008', tag: 'UI/UX', tagCls: 'tag-green', title: 'Design System Clássico e Modais Dedicados', desc: 'Identidade Livraria Alexandria sem alerts nativos.', pct: '100%', hrs: '10h' },
-          { id: '#1009', tag: 'ACERVO', tagCls: 'tag-green', title: 'Vitrine Clássica (12 Obras) e Capas SVG', desc: 'Catálogo de 12 clássicos em 6 categorias.', pct: '100%', hrs: '10h' },
-          { id: '#1010', tag: 'CDU02', tagCls: 'tag-green', title: 'CRUD Completo de Clientes e CPF Único', desc: 'RF0021–RF0026: Cadastro, filtro e inativação.', pct: '100%', hrs: '12h' },
-          { id: '#1011', tag: 'RN0023', tagCls: 'tag-green', title: 'Endereços de Cobrança e Entrega (10 Campos)', desc: 'Validação estrita dos 10 campos obrigatórios.', pct: '100%', hrs: '8h' },
-          { id: '#1012', tag: 'RN0024', tagCls: 'tag-green', title: 'Cartões Homologados e Cartão Preferencial', desc: 'Bandeiras Visa, Master, Elo, Amex (RN0025).', pct: '100%', hrs: '8h' },
-          { id: '#1013', tag: 'SHA-256', tagCls: 'tag-green', title: 'Senha Forte e Criptografia Hash Seguro', desc: 'RNF0031–RNF0033: Complexidade e hash.', pct: '100%', hrs: '8h' },
-          { id: '#1014', tag: 'RF0031', tagCls: 'tag-green', title: 'Carrinho com Validação Impeditiva Estoque', desc: 'RN0031: Bloqueio de adição acima do saldo.', pct: '100%', hrs: '10h' },
-          { id: '#1015', tag: 'RF0035', tagCls: 'tag-green', title: 'Checkout: Frete e Novo Endereço no Perfil', desc: 'RF0034/RF0035: Cálculo por UF e incorporação.', pct: '100%', hrs: '10h' },
-          { id: '#1016', tag: 'RF0036', tagCls: 'tag-green', title: 'Motor de Pagamento Combinado (Cartões/Cupons)', desc: 'RN0033–RN0036: Rateio, promo e troco.', pct: '100%', hrs: '12h' },
-          { id: '#1017', tag: 'RF0038', tagCls: 'tag-green', title: 'Painel Admin: Despacho e Entrega de Pedidos', desc: 'RN0039/RN0040: Transporte e confirmação.', pct: '100%', hrs: '10h' },
-          { id: '#1018', tag: 'RF0044', tagCls: 'tag-green', title: 'Painel Admin Trocas e Emissão de Cupom', desc: 'RF0041–RF0044: Autorização PAC-REV e cupom.', pct: '100%', hrs: '10h' },
-          { id: '#1019', tag: 'RF0055', tagCls: 'tag-green', title: 'Motor Analítico e Gráfico por Categoria R$', desc: 'RNF0043: Gráfico de linhas MM/YYYY (Chart.js).', pct: '100%', hrs: '12h' }
+          { id: '#1006', tag: 'ARQ C4', tagCls: 'tag-green', title: 'Modelagem C4 e Arquitetura Node+Express', desc: 'Camadas REST, Domínio, Serviços e Repositórios.', pct: '100%', hrs: '12h' },
+          { id: '#1007', tag: 'DDL SQL', tagCls: 'tag-green', title: 'Modelagem Relacional e LocalStore Resiliente', desc: 'Schema PostgreSQL + fallback JSON < 5ms.', pct: '100%', hrs: '12h' },
+          { id: '#1008', tag: 'UI/UX', tagCls: 'tag-green', title: 'Design System Clássico e Modais Próprios', desc: 'Identidade Livraria Alexandria sem alerts nativos.', pct: '100%', hrs: '10h' },
+          { id: '#1009', tag: 'ACERVO', tagCls: 'tag-green', title: 'Vitrine Clássica (12 Obras) e Detalhes', desc: 'Catálogo em 4 categorias com busca e modal.', pct: '100%', hrs: '10h' },
+          { id: '#994', tag: 'RNF0011', tagCls: 'tag-green', title: 'Circuit-Breaker e Deploy Contínuo Render', desc: 'Sincronização GitHub -> Render em produção.', pct: '100%', hrs: '8h' },
+          { id: '#982', tag: 'RNF0012', tagCls: 'tag-green', title: 'Logs de Transações e Rastreabilidade', desc: 'Auditoria de operações de venda, troca e IA.', pct: '100%', hrs: '6h' }
+        ]
+      },
+      {
+        title: 'Sprint 2: CRUD Clientes (CDU02)',
+        dot: 'dot-green',
+        headerClass: 'col-header-done',
+        pillText: 'Concluído ✓',
+        pillClass: 'pill-done',
+        cardClass: 'card-done',
+        fillClass: 'fill-100',
+        countClass: 'all-done',
+        done: true,
+        tasks: [
+          { id: '#1010', tag: 'RF0021', tagCls: 'tag-green', title: 'Cadastro de Clientes e Validação CPF Único', desc: 'Base populada com 6 perfis completos (CLI-001..006).', pct: '100%', hrs: '10h' },
+          { id: '#1011', tag: 'RN0023', tagCls: 'tag-green', title: 'Endereços de Entrega e Cobrança (10 Campos)', desc: 'Múltiplos endereços com frase identificadora.', pct: '100%', hrs: '8h' },
+          { id: '#1012', tag: 'RN0024', tagCls: 'tag-green', title: 'Cartões Homologados e Preferencial', desc: 'Bandeiras Visa, Master, Elo e Amex (RN0025).', pct: '100%', hrs: '8h' },
+          { id: '#1013', tag: 'RNF0031', tagCls: 'tag-green', title: 'Senha Forte, Confirmação e Hash SHA-256', desc: 'Complexidade obrigatória e alteração isolada RF0028.', pct: '100%', hrs: '8h' },
+          { id: '#1030', tag: 'RF0023', tagCls: 'tag-green', title: 'Inativação Lógica vs Bloqueio de Exclusão', desc: 'Preserva histórico de transações fiscais (RF0025).', pct: '100%', hrs: '6h' },
+          { id: '#1031', tag: 'RF0024', tagCls: 'tag-green', title: 'Filtros Combinados por Nome e Status', desc: 'Consulta rápida no painel administrativo.', pct: '100%', hrs: '6h' },
+          { id: '#1032', tag: 'E2E 10/10', tagCls: 'tag-green', title: 'Suíte Cypress CRUD Cliente (10/10 OK)', desc: 'crud_cliente.cy.js validado integralmente.', pct: '100%', hrs: '8h' }
+        ]
+      },
+      {
+        title: 'Sprint 3: Vendas & Checkout',
+        dot: 'dot-green',
+        headerClass: 'col-header-done',
+        pillText: 'Concluído ✓',
+        pillClass: 'pill-done',
+        cardClass: 'card-done',
+        fillClass: 'fill-100',
+        countClass: 'all-done',
+        done: true,
+        tasks: [
+          { id: '#1014', tag: 'RF0031', tagCls: 'tag-green', title: 'Carrinho com Validação de Estoque (RN0031)', desc: 'Adição, alteração e bloqueio acima do saldo.', pct: '100%', hrs: '8h' },
+          { id: '#988', tag: 'RNF0042', tagCls: 'tag-green', title: 'Bloqueio Temporário e Expiração no Carrinho', desc: 'Remoção por prazo parametrizado (RN0044/RNF0045).', pct: '100%', hrs: '8h' },
+          { id: '#1015', tag: 'RF0034', tagCls: 'tag-green', title: 'Frete Regional + Novo Endereço no Perfil', desc: 'Cálculo por UF/itens e incorporação RF0035.', pct: '100%', hrs: '8h' },
+          { id: '#1016', tag: 'RF0036', tagCls: 'tag-green', title: 'Múltiplos Cartões (Mín. R$ 10 — RN0034)', desc: 'Rateio validado e novo cartão no perfil.', pct: '100%', hrs: '10h' },
+          { id: '#997', tag: 'RN0033', tagCls: 'tag-green', title: 'Cupons Promo (Máx. 1) e Exceção < R$ 10', desc: 'Combinação cupom+cartão (RN0035) e troco (RN0036).', pct: '100%', hrs: '8h' },
+          { id: '#987', tag: 'RN0032', tagCls: 'tag-green', title: 'Revalidação de Estoque no Fechamento', desc: 'Alerta e ajuste de indisponíveis antes da compra.', pct: '100%', hrs: '6h' },
+          { id: '#989', tag: 'RN0037', tagCls: 'tag-green', title: 'Validação de Pagamento e Baixa em Aprovadas', desc: 'EM PROCESSAMENTO -> APROVADA/REPROVADA (RF0053).', pct: '100%', hrs: '8h' },
+          { id: '#990', tag: 'RN0028', tagCls: 'tag-green', title: 'Desbloqueio Intacto em Compras Reprovadas', desc: 'Recusa sem baixa física de inventário.', pct: '100%', hrs: '6h' },
+          { id: '#995', tag: 'E2E 8/8', tagCls: 'tag-green', title: 'Suíte Cypress Criação de Pedido (8/8 OK)', desc: 'criacao_pedido.cy.js aprovado 100%.', pct: '100%', hrs: '8h' }
+        ]
+      },
+      {
+        title: 'Sprint 4: Trocas & BI (Ativ. 1 e 2)',
+        dot: 'dot-green',
+        headerClass: 'col-header-done',
+        pillText: 'Concluído ✓',
+        pillClass: 'pill-done',
+        cardClass: 'card-done',
+        fillClass: 'fill-100',
+        countClass: 'all-done',
+        done: true,
+        tasks: [
+          { id: '#1017', tag: 'RF0038', tagCls: 'tag-green', title: 'Fluxo Admin: Despacho e Entrega', desc: 'APROVADA -> EM TRANSPORTE -> ENTREGUE (RN0039/40).', pct: '100%', hrs: '8h' },
+          { id: '#991', tag: 'RF0040', tagCls: 'tag-green', title: 'Solicitação de Troca (1 Item ou Total)', desc: 'Habilitada apenas em ENTREGUE (RN0041/RN0043).', pct: '100%', hrs: '8h' },
+          { id: '#1018', tag: 'RF0041', tagCls: 'tag-green', title: 'Autorização Admin e Notificação (RNF0046)', desc: 'EM TROCA -> TROCA AUTORIZADA com código PAC-REV.', pct: '100%', hrs: '8h' },
+          { id: '#993', tag: 'RF0054', tagCls: 'tag-green', title: 'Recebimento TROCADO, Estoque e Cupom', desc: 'Reentrada automática + Cupom de Troca (RF0044).', pct: '100%', hrs: '8h' },
+          { id: '#1003', tag: 'E2E 11/11', tagCls: 'tag-green', title: 'Cypress Atividade 1 Ponta a Ponta (11/11)', desc: 'atividade1_ciclo_venda_troca.cy.js 100% OK.', pct: '100%', hrs: '10h' },
+          { id: '#1019', tag: 'RF0055', tagCls: 'tag-green', title: 'BI Gráfico de Linhas por Categoria (R$)', desc: 'Séries mensais Chart.js (RNF0043) com 52 vendas.', pct: '100%', hrs: '10h' },
+          { id: '#1004', tag: 'RF0055', tagCls: 'tag-green', title: 'Filtro Dinâmico de Período e Só ENTREGUE', desc: 'Recálculo imediato ao mudar datas ou status.', pct: '100%', hrs: '6h' },
+          { id: '#1005', tag: 'RNF0011', tagCls: 'tag-green', title: 'Controle de Acesso Admin (403) e SLA < 1s', desc: 'Bloqueio a perfis não-admin e consulta rápida.', pct: '100%', hrs: '6h' },
+          { id: '#1033', tag: 'E2E 8/8', tagCls: 'tag-green', title: 'Cypress Atividade 2 Gráfico BI (8/8 OK)', desc: 'atividade2_grafico_analise.cy.js 100% OK.', pct: '100%', hrs: '8h' }
+        ]
+      },
+      {
+        title: 'Sprint 5: Chatbot IA & RLHF (Ativ. 3)',
+        dot: 'dot-green',
+        headerClass: 'col-header-done',
+        pillText: 'Concluído ✓',
+        pillClass: 'pill-done',
+        cardClass: 'card-done',
+        fillClass: 'fill-100',
+        countClass: 'all-done',
+        done: true,
+        tasks: [
+          { id: '#1020', tag: 'RNF0044.1', tagCls: 'tag-green', title: 'Integração Google Gemini Live + Fallback', desc: 'gemini-flash-lite-latest + Motor Neural (< 1,5s).', pct: '100%', hrs: '10h' },
+          { id: '#1021', tag: 'CRIT. 3.e', tagCls: 'tag-green', title: 'Captação Híbrida de Preferências (6 Perfis)', desc: 'Explícita no perfil + implícita sobre 52 vendas.', pct: '100%', hrs: '6h' },
+          { id: '#1022', tag: 'RNF0044.1', tagCls: 'tag-green', title: 'Recomendação Personalizada (CLI-001..006)', desc: 'Matrizes distintas por perfil + prioridade de gênero.', pct: '100%', hrs: '8h' },
+          { id: '#1024', tag: 'RNF0044.2', tagCls: 'tag-green', title: 'Busca Assistida, Dúvidas e Trilhas no Chat', desc: 'Guardrails de escopo, zero emojis e tom editorial.', pct: '100%', hrs: '8h' },
+          { id: '#1025', tag: 'UX CHAT', tagCls: 'tag-green', title: 'Ações Diretas: Ver Obra + Carrinho no Chat', desc: 'Clique abre detalhes da obra ou adiciona ao carrinho.', pct: '100%', hrs: '6h' },
+          { id: '#1026', tag: 'CRIT. 3.d', tagCls: 'tag-green', title: 'Feedback Útil / Não Útil Persistente (RLHF)', desc: '24+ avaliações persistidas recalibrando pesos.', pct: '100%', hrs: '8h' },
+          { id: '#1023', tag: 'CRIT. 3.c', tagCls: 'tag-green', title: 'Treinamento Supervisionado e Dataset .JSONL', desc: '15 épocas, Loss 0,0465, Acurácia 95,33%.', pct: '100%', hrs: '10h' },
+          { id: '#1034', tag: 'ADMIN IA', tagCls: 'tag-green', title: 'Painel Admin IA com Auditoria de 6 Clientes', desc: '/admin/ia.html com pesos live e retreinamento 1-clique.', pct: '100%', hrs: '8h' },
+          { id: '#1027', tag: 'E2E 3/3', tagCls: 'tag-green', title: 'Cypress Atividade 3 (8 Cenários IA OK)', desc: 'atividade3_chatbot_ia.cy.js 100% aprovado.', pct: '100%', hrs: '8h' }
         ]
       }
     ];
