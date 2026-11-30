@@ -2702,6 +2702,22 @@
   },
   "iaFeedbacks": [
     {
+      "id": "FB-026",
+      "interacaoId": "INT-134427-61",
+      "clienteId": "CLI-001",
+      "pergunta": "Me recomende livros personalizados com base no meu histórico de compras e preferências",
+      "livrosRecomendados": [
+        "LIV-002",
+        "LIV-007",
+        "LIV-009"
+      ],
+      "categoriaFoco": "Literatura Brasileira",
+      "avaliacao": "UTIL",
+      "comentario": "Cliente confirmou utilidade da resposta; pesos reforçados via RLHF.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-11-30T16:28:55.199Z"
+    },
+    {
       "id": "FB-025",
       "interacaoId": "INT-016727-54",
       "clienteId": "CLI-001",

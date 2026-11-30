@@ -137,28 +137,38 @@ document.addEventListener('DOMContentLoaded', () => {
       botDiv.className = 'chat-msg-assistente';
       botDiv.style.cssText = 'background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 14px 16px; border-radius: 10px; max-width: 94%; font-size: 0.87rem; line-height: 1.5; box-shadow: 0 2px 5px rgba(0,0,0,0.03);';
 
-      const cardsHTML = (dados.livrosRecomendados || [])
-        .map(
-          liv => `
-          <div class="card-livro-sugerido-chat" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <div>
-              <strong style="color: #1b2a47; font-size: 0.85rem;">${liv.titulo}</strong>
+      const livrosLista = dados.livrosRecomendados || [];
+      const cardsHTML = livrosLista
+        .map((liv, idx) => {
+          const esgotado = Number(liv.estoque ?? 1) <= 0;
+          return `
+          <div class="card-livro-sugerido-chat" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 200px;">
+              <a href="/index.html?livro=${encodeURIComponent(liv.id)}" style="color: #1b2a47; font-size: 0.86rem; font-weight: 700; text-decoration: underline; text-decoration-color: #94a3b8;">
+                ${liv.titulo}
+              </a>
               <span style="color: #475569; font-size: 0.78rem;"> — ${liv.autor} (${liv.categoria})</span>
               <div style="font-size: 0.74rem; color: #64748b; margin-top: 2px;">${liv.motivoPersonalizado || ''}</div>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <span style="background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 800;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span style="background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;">
                 ${liv.afinidadePercentual || 92}% afinidade
               </span>
               <strong style="color: #047857; font-size: 0.85rem;">R$ ${Number(liv.preco || 45.9).toFixed(2).replace('.', ',')}</strong>
+              <a href="/index.html?livro=${encodeURIComponent(liv.id)}" class="btn-chat-ver-obra" style="background: #ffffff; color: #1b2a47; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; text-decoration: none;">
+                Ver Obra
+              </a>
+              <button type="button" class="btn-chat-page-add-carrinho" data-idx="${idx}" ${esgotado ? 'disabled' : ''} style="background: ${esgotado ? '#94a3b8' : '#1b2a47'}; color: #ffffff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: ${esgotado ? 'not-allowed' : 'pointer'};">
+                ${esgotado ? 'Esgotado' : '+ Carrinho'}
+              </button>
             </div>
           </div>
-        `
-        )
+        `;
+        })
         .join('');
 
       const interacaoId = dados.id || `INT-${Date.now()}`;
-      const livrosIdsJson = encodeURIComponent(JSON.stringify((dados.livrosRecomendados || []).map(l => l.id)));
+      const livrosIdsJson = encodeURIComponent(JSON.stringify(livrosLista.map(l => l.id)));
 
       botDiv.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.73rem; color: #64748b; margin-bottom: 6px; border-bottom: 1px solid #f1f5f9; padding-bottom: 4px;">
@@ -182,6 +192,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
       chatLog.appendChild(botDiv);
       chatLog.scrollTop = chatLog.scrollHeight;
+
+      // Botão + Carrinho direto nos cards do chat
+      botDiv.querySelectorAll('.btn-chat-page-add-carrinho').forEach(btnAdd => {
+        btnAdd.addEventListener('click', () => {
+          const liv = livrosLista[Number(btnAdd.getAttribute('data-idx'))];
+          if (!liv) return;
+          if (window.Carrinho && typeof window.Carrinho.adicionar === 'function') {
+            const res = window.Carrinho.adicionar({
+              id: liv.uuid || liv.id,
+              livroId: liv.uuid || liv.id,
+              codigo: liv.id,
+              titulo: liv.titulo,
+              autor: liv.autor || '',
+              preco: Number(liv.preco || 45.9),
+              precoVenda: Number(liv.preco || 45.9),
+              estoque: Number(liv.estoque ?? 10)
+            }, 1);
+            if (res.sucesso) {
+              btnAdd.textContent = 'Adicionado';
+              btnAdd.style.background = '#15803d';
+              setTimeout(() => {
+                btnAdd.textContent = '+ Carrinho';
+                btnAdd.style.background = '#1b2a47';
+              }, 1600);
+            } else {
+              btnAdd.textContent = 'Indisponível';
+              btnAdd.style.background = '#b91c1c';
+              setTimeout(() => {
+                btnAdd.textContent = '+ Carrinho';
+                btnAdd.style.background = '#1b2a47';
+              }, 2000);
+            }
+          } else {
+            window.location.href = `/index.html?livro=${encodeURIComponent(liv.id)}`;
+          }
+        });
+      });
 
       botDiv.querySelectorAll('.btn-avaliar-resposta').forEach(btnFb => {
         btnFb.addEventListener('click', async () => {

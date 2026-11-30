@@ -185,6 +185,7 @@ async function carregarVitrineLivros() {
       if (Array.isArray(livros) && livros.length > 0) {
         livrosVitrineCache = livros;
         renderizarGridLivros(container, livros);
+        verificarLivroNaURL();
         return;
       }
     }
@@ -194,6 +195,18 @@ async function carregarVitrineLivros() {
 
   // Fallback garantido: renderiza o catálogo oficial imediatamente
   renderizarGridLivros(container, CATALOGO_PADRAO_ACERVO);
+  verificarLivroNaURL();
+}
+
+// Auto-abertura de livro via parâmetro ?livro=LIV-003 (ex.: vindo do Chatbot)
+function verificarLivroNaURL() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const livroParam = params.get('livro');
+    if (livroParam && typeof window.abrirLivroNaVitrine === 'function') {
+      setTimeout(() => window.abrirLivroNaVitrine(livroParam), 250);
+    }
+  } catch (e) {}
 }
 
 function renderizarGridLivros(container, livros) {
@@ -231,7 +244,13 @@ function renderizarGridLivros(container, livros) {
     card.dataset.author = livro.autor || '';
     card.dataset.isbn = livro.isbn || '';
     card.dataset.livroId = livro.id || livro.codigo;
+    card.dataset.codigo = livro.codigo || '';
     card.dataset.categoria = categoria;
+    card.dataset.sinopse = livro.sinopse || '';
+    card.dataset.editora = livro.editora || 'Livraria Alexandria';
+    card.dataset.paginas = livro.paginas || '280';
+    card.dataset.preco = String(preco);
+    card.dataset.estoque = String(estoque);
 
     card.innerHTML = `
       <img src="${capa}" alt="${livro.titulo}" class="book-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400';">
