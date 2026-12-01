@@ -1,8 +1,8 @@
 /**
- * Gerenciador unificado de Carrinho de Compras da Livraria Alexandria
+ * Gerenciador  de Carrinho de Compras da Livraria Alexandria
  * Requisitos: RF0031, RF0032, RN0031 (bloqueio de indisponíveis e limite por estoque)
  */
-(function(window) {
+(function (window) {
   const CHAVE_STORAGE = 'alexandria:carrinho';
   const CHAVE_CLIENTE = 'alexandria:cliente_codigo';
   const CHAVE_TIMESTAMP = 'alexandria:carrinho_timestamp';
@@ -23,7 +23,7 @@
     definirClienteAtual(codigo) {
       try {
         localStorage.setItem(CHAVE_CLIENTE, codigo || 'CLI-001');
-      } catch (e) {}
+      } catch (e) { }
     },
 
     obterItens() {
@@ -180,7 +180,7 @@
         localStorage.removeItem(CHAVE_STORAGE);
         this.atualizarBadge();
         window.dispatchEvent(new CustomEvent('carrinho:atualizado', { detail: { itens: [] } }));
-      } catch (err) {}
+      } catch (err) { }
     },
 
     quantidadeTotal() {
