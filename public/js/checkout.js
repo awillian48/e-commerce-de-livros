@@ -17,6 +17,7 @@
   let alvoSelectNovoCartao = 'select-cartao-1';
 
   document.addEventListener('DOMContentLoaded', async () => {
+    await carregarListaClientesAtivos();
     configurarSeletorCliente();
     configurarEventosEndereco();
     configurarEventosCupons();
@@ -31,6 +32,27 @@
   // ==========================================================================
   // 1. CARREGAMENTO DE DADOS INICIAIS
   // ==========================================================================
+  async function carregarListaClientesAtivos() {
+    const sel = document.getElementById('select-cliente');
+    if (!sel) return;
+    try {
+      const res = await fetch('/api/checkout/clientes');
+      if (!res.ok) return;
+      const lista = await res.json();
+      if (Array.isArray(lista) && lista.length > 0) {
+        sel.innerHTML = '';
+        lista.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.codigo || c.id;
+          opt.textContent = `${c.nome} (${c.codigo || c.id})`;
+          sel.appendChild(opt);
+        });
+      }
+    } catch (e) {
+      console.warn('Falha ao carregar lista dinâmica de clientes:', e);
+    }
+  }
+
   function configurarSeletorCliente() {
     const sel = document.getElementById('select-cliente');
     if (!sel) return;
@@ -391,14 +413,17 @@
   function renderizarSelectsCartoes() {
     const sel1 = document.getElementById('select-cartao-1');
     const sel2 = document.getElementById('select-cartao-2');
+    const sel3 = document.getElementById('select-cartao-3');
 
     if (!sel1 || !sel2) return;
 
     const val1 = sel1.value;
     const val2 = sel2.value;
+    const val3 = sel3 ? sel3.value : '';
 
     sel1.innerHTML = '';
     sel2.innerHTML = '<option value="">Nenhum (pagar tudo no Cartão 1)</option>';
+    if (sel3) sel3.innerHTML = '<option value="">Nenhum (opcional — 3º cartão)</option>';
 
     if (cartoesCliente.length === 0) {
       sel1.innerHTML = '<option value="__NOVO__">+ Cadastrar Novo Cartão...</option>';
@@ -418,61 +443,53 @@
         opt2.value = c.id;
         opt2.textContent = `${bandeira} ${numMascarado}`;
         sel2.appendChild(opt2);
+
+        if (sel3) {
+          const opt3 = document.createElement('option');
+          opt3.value = c.id;
+          opt3.textContent = `${bandeira} ${numMascarado}`;
+          sel3.appendChild(opt3);
+        }
       });
 
-      const optNovo1 = document.createElement('option');
-      optNovo1.value = '__NOVO__';
-      optNovo1.textContent = '+ Adicionar novo cartão...';
-      sel1.appendChild(optNovo1);
-
-      const optNovo2 = document.createElement('option');
-      optNovo2.value = '__NOVO__';
-      optNovo2.textContent = '+ Adicionar novo cartão...';
-      sel2.appendChild(optNovo2);
+      [sel1, sel2, sel3].filter(Boolean).forEach(s => {
+        const optNovo = document.createElement('option');
+        optNovo.value = '__NOVO__';
+        optNovo.textContent = '+ Adicionar novo cartão...';
+        s.appendChild(optNovo);
+      });
     }
 
     if (val1 && sel1.querySelector(`option[value="${val1}"]`)) sel1.value = val1;
     if (val2 && sel2.querySelector(`option[value="${val2}"]`)) sel2.value = val2;
+    if (sel3 && val3 && sel3.querySelector(`option[value="${val3}"]`)) sel3.value = val3;
   }
 
   function configurarEventosCartao() {
-    const sel1 = document.getElementById('select-cartao-1');
-    const sel2 = document.getElementById('select-cartao-2');
-    const val1 = document.getElementById('input-valor-cartao1');
-    const val2 = document.getElementById('input-valor-cartao2');
-
-    if (sel1) {
-      sel1.addEventListener('change', (e) => {
-        if (e.target.value === '__NOVO__') {
-          alvoSelectNovoCartao = 'select-cartao-1';
-          abrirModalCartao();
-        }
-        atualizarResumo();
-      });
-    }
-
-    if (sel2) {
-      sel2.addEventListener('change', (e) => {
-        if (e.target.value === '__NOVO__') {
-          alvoSelectNovoCartao = 'select-cartao-2';
-          abrirModalCartao();
-        }
-        atualizarResumo();
-      });
-    }
-
-    if (val1) {
-      val1.addEventListener('input', () => atualizarResumo());
-      val1.addEventListener('change', () => atualizarResumo());
-      val1.addEventListener('blur', () => atualizarResumo());
-      val1.addEventListener('keyup', (e) => { if (e.key === 'Enter') atualizarResumo(); });
-    }
-    if (val2) {
-      val2.addEventListener('input', () => atualizarResumo());
-      val2.addEventListener('change', () => atualizarResumo());
-      val2.addEventListener('blur', () => atualizarResumo());
-      val2.addEventListener('keyup', (e) => { if (e.key === 'Enter') atualizarResumo(); });
-    }
+    const pares = [
+      ['select-cartao-1', 'input-valor-cartao1'],
+      ['select-cartao-2', 'input-valor-cartao2'],
+      ['select-cartao-3', 'input-valor-cartao3']
+    ];
+    pares.forEach(([selId, valId]) => {
+      const sel = document.getElementById(selId);
+      const val = document.getElementById(valId);
+      if (sel) {
+        sel.addEventListener('change', (e) => {
+          if (e.target.value === '__NOVO__') {
+            alvoSelectNovoCartao = selId;
+            abrirModalCartao();
+          }
+          atualizarResumo();
+        });
+      }
+      if (val) {
+        val.addEventListener('input', () => atualizarResumo());
+        val.addEventListener('change', () => atualizarResumo());
+        val.addEventListener('blur', () => atualizarResumo());
+        val.addEventListener('keyup', (e) => { if (e.key === 'Enter') atualizarResumo(); });
+      }
+    });
   }
 
   function configurarEventosModalCartao() {
@@ -630,24 +647,31 @@
     const totalCuponsCentavos = cuponsSelecionados.reduce((acc, c) => acc + c.valorCentavos, 0);
     if (elCupons) elCupons.textContent = `- ${formatarCentavos(totalCuponsCentavos)}`;
 
-    // Distribuição automática no Cartão 1 se valor não preenchido ou cartão único
+    // Distribuição para até 3 cartões de crédito (RN0034 / RN0035)
     const sel1 = document.getElementById('select-cartao-1');
     const sel2 = document.getElementById('select-cartao-2');
+    const sel3 = document.getElementById('select-cartao-3');
     const inputVal1 = document.getElementById('input-valor-cartao1');
     const inputVal2 = document.getElementById('input-valor-cartao2');
+    const inputVal3 = document.getElementById('input-valor-cartao3');
 
-    const temCartao2 = sel2 && sel2.value && sel2.value !== '';
+    const temCartao2 = Boolean(sel2 && sel2.value && sel2.value !== '' && sel2.value !== '__NOVO__');
+    const temCartao3 = Boolean(sel3 && sel3.value && sel3.value !== '' && sel3.value !== '__NOVO__');
     let val1Centavos = parseMoedaCentavos(inputVal1?.value);
     let val2Centavos = temCartao2 ? parseMoedaCentavos(inputVal2?.value) : 0;
+    let val3Centavos = temCartao3 ? parseMoedaCentavos(inputVal3?.value) : 0;
 
-    // Se só tem Cartão 1 ou se valores estão zerados, auto-preenche a diferença no Cartão 1
+    // Se só tem Cartão 1 ativo, auto-preenche a diferença no Cartão 1
     const saldoRestante = Math.max(0, totalCompraCentavos - totalCuponsCentavos);
-    if (!temCartao2 && saldoRestante >= 0) {
+    if (!temCartao2 && !temCartao3 && saldoRestante >= 0) {
       val1Centavos = saldoRestante;
       if (inputVal1) inputVal1.value = formatarCentavos(val1Centavos);
     }
 
-    const totalCartoesCentavos = (sel1 && sel1.value ? val1Centavos : 0) + (temCartao2 ? val2Centavos : 0);
+    const totalCartoesCentavos =
+      (sel1 && sel1.value && sel1.value !== '__NOVO__' ? val1Centavos : 0) +
+      (temCartao2 ? val2Centavos : 0) +
+      (temCartao3 ? val3Centavos : 0);
     if (elCartoes) elCartoes.textContent = formatarCentavos(totalCartoesCentavos);
 
     // RN0036: Troco em cupom se cupons superarem a compra
@@ -659,10 +683,10 @@
       if (linhaTroco) linhaTroco.style.display = 'none';
     }
 
-    validarRegrasEAtivarBotao(totalCompraCentavos, totalCuponsCentavos, val1Centavos, val2Centavos, temCartao2);
+    validarRegrasEAtivarBotao(totalCompraCentavos, totalCuponsCentavos, val1Centavos, val2Centavos, temCartao2, val3Centavos, temCartao3);
   }
 
-  function validarRegrasEAtivarBotao(totalCompraCentavos, totalCuponsCentavos, val1Centavos, val2Centavos, temCartao2) {
+  function validarRegrasEAtivarBotao(totalCompraCentavos, totalCuponsCentavos, val1Centavos, val2Centavos, temCartao2, val3Centavos = 0, temCartao3 = false) {
     const erros = [];
     const itens = window.Carrinho ? window.Carrinho.obterItens() : [];
 
@@ -702,29 +726,37 @@
       }
     }
 
-    // Cartões
+    // Cartões (suporte até 3 cartões de crédito — RN0034 / RN0035)
     const sel1 = document.getElementById('select-cartao-1');
     const sel2 = document.getElementById('select-cartao-2');
+    const sel3 = document.getElementById('select-cartao-3');
     const temCupons = cuponsSelecionados.length > 0;
-    const coberturaTotal = totalCuponsCentavos + (sel1?.value ? val1Centavos : 0) + (temCartao2 ? val2Centavos : 0);
+    const temMultiplos = temCartao2 || temCartao3;
+    const coberturaTotal =
+      totalCuponsCentavos +
+      (sel1?.value && sel1.value !== '__NOVO__' ? val1Centavos : 0) +
+      (temCartao2 ? val2Centavos : 0) +
+      (temCartao3 ? val3Centavos : 0);
 
     // Se os cupons não cobrem a compra toda, cartão é obrigatório
     if (totalCuponsCentavos < totalCompraCentavos) {
-      if (!sel1 || !sel1.value) {
+      if (!sel1 || !sel1.value || sel1.value === '__NOVO__') {
         erros.push('Selecione ou cadastre ao menos um cartão de crédito para pagar o restante.');
       }
 
-      if (temCartao2) {
-        // RN0034: mais de um cartão exige R$ 10,00 por cartão
+      if (temMultiplos) {
+        // RN0034: mais de um cartão exige mínimo de R$ 10,00 em cada cartão selecionado
         if (val1Centavos < 1000) {
-          erros.push('Regra RN0034: Pagamento com mais de um cartão exige valor mínimo de R$ 10,00 no Cartão 1.');
+          erros.push('Regra RN0034: Pagamento com múltiplos cartões exige valor mínimo de R$ 10,00 no Cartão 1.');
         }
-        if (val2Centavos < 1000) {
-          erros.push('Regra RN0034: Pagamento com mais de um cartão exige valor mínimo de R$ 10,00 no Cartão 2.');
+        if (temCartao2 && val2Centavos < 1000) {
+          erros.push('Regra RN0034: Pagamento com múltiplos cartões exige valor mínimo de R$ 10,00 no Cartão 2.');
+        }
+        if (temCartao3 && val3Centavos < 1000) {
+          erros.push('Regra RN0034: Pagamento com múltiplos cartões exige valor mínimo de R$ 10,00 no Cartão 3.');
         }
       } else {
-        // Apenas 1 cartão
-        // RN0035: Se tem cupons, é permitido < R$ 10,00 no cartão. Se NÃO tem cupons, o mínimo é R$ 10,00
+        // Apenas 1 cartão — RN0035 permite < R$ 10,00 somente se combinado com cupom
         if (!temCupons && val1Centavos < 1000 && totalCompraCentavos >= 1000) {
           erros.push('Valor mínimo por cartão é de R$ 10,00.');
         }
@@ -733,6 +765,9 @@
       if (coberturaTotal < totalCompraCentavos) {
         const falta = ((totalCompraCentavos - coberturaTotal) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         erros.push(`Valor insuficiente para cobrir o total da compra. Faltam ${falta}.`);
+      } else if (coberturaTotal > totalCompraCentavos) {
+        const excesso = ((coberturaTotal - totalCompraCentavos) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        erros.push(`A soma dos cartões excede o total do pedido em ${excesso}. Ajuste os valores para fechar exatamente o total.`);
       }
     }
 
@@ -807,8 +842,10 @@
 
     const sel1 = document.getElementById('select-cartao-1');
     const sel2 = document.getElementById('select-cartao-2');
+    const sel3 = document.getElementById('select-cartao-3');
     let val1 = parseMoedaCentavos(document.getElementById('input-valor-cartao1')?.value);
     let val2 = parseMoedaCentavos(document.getElementById('input-valor-cartao2')?.value);
+    let val3 = parseMoedaCentavos(document.getElementById('input-valor-cartao3')?.value);
 
     const pagamentos = [];
 
@@ -826,13 +863,13 @@
     const totalCompraCentavos = subtotalCentavos + valorFreteCentavos;
     const totalCuponsCentavos = cuponsSelecionados.reduce((acc, c) => acc + c.valorCentavos, 0);
 
-    if (sel1 && sel1.value && val1 <= 0 && (!sel2 || !sel2.value || val2 <= 0)) {
+    if (sel1 && sel1.value && val1 <= 0 && (!sel2 || !sel2.value || val2 <= 0) && (!sel3 || !sel3.value || val3 <= 0)) {
       val1 = Math.max(0, totalCompraCentavos - totalCuponsCentavos);
     }
 
-    // Cartão 1
-    if (sel1 && sel1.value && val1 > 0) {
-      const cardObj = cartoesCliente.find(c => c.id === sel1.value);
+    const adicionarPagamentoCartao = (sel, valCent) => {
+      if (!sel || !sel.value || sel.value === '__NOVO__' || valCent <= 0) return;
+      const cardObj = cartoesCliente.find(c => c.id === sel.value);
       if (cardObj && cardObj.isNovo) {
         pagamentos.push({
           tipo: 'CARTAO',
@@ -844,45 +881,22 @@
             preferencial: cardObj.preferencial
           },
           salvarNovoCartaoNoPerfil: cardObj.salvarNoPerfil,
-          valorCentavos: val1,
-          valor: val1 / 100
+          valorCentavos: valCent,
+          valor: valCent / 100
         });
       } else {
         pagamentos.push({
           tipo: 'CARTAO',
-          cartaoId: sel1.value,
-          valorCentavos: val1,
-          valor: val1 / 100
+          cartaoId: sel.value,
+          valorCentavos: valCent,
+          valor: valCent / 100
         });
       }
-    }
+    };
 
-    // Cartão 2
-    if (sel2 && sel2.value && val2 > 0) {
-      const cardObj2 = cartoesCliente.find(c => c.id === sel2.value);
-      if (cardObj2 && cardObj2.isNovo) {
-        pagamentos.push({
-          tipo: 'CARTAO',
-          novoCartao: {
-            numero: cardObj2.numero,
-            nome_impresso: cardObj2.nomeImpresso,
-            bandeira: cardObj2.bandeira,
-            cvv: cardObj2.cvv,
-            preferencial: cardObj2.preferencial
-          },
-          salvarNovoCartaoNoPerfil: cardObj2.salvarNoPerfil,
-          valorCentavos: val2,
-          valor: val2 / 100
-        });
-      } else {
-        pagamentos.push({
-          tipo: 'CARTAO',
-          cartaoId: sel2.value,
-          valorCentavos: val2,
-          valor: val2 / 100
-        });
-      }
-    }
+    adicionarPagamentoCartao(sel1, val1);
+    adicionarPagamentoCartao(sel2, val2);
+    adicionarPagamentoCartao(sel3, val3);
 
     return {
       clienteId: clienteAtual.id || clienteAtual.uuid,

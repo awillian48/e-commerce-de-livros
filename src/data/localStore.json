@@ -231,12 +231,12 @@
   ],
   "estoque": {
     "b1010001-0000-0000-0000-000000000001": {
-      "quantidade": 28,
+      "quantidade": 24,
       "quantidade_bloqueada": 0,
       "status": "DISPONÍVEL"
     },
     "b1010001-0000-0000-0000-000000000002": {
-      "quantidade": 4,
+      "quantidade": 3,
       "quantidade_bloqueada": 0,
       "status": "BAIXO_ESTOQUE"
     },
@@ -345,9 +345,767 @@
       "utilizado": false,
       "data_validade": "2026-12-31",
       "cliente_id": null
+    },
+    {
+      "id": "cup-1796321797568",
+      "codigo": "TR-RN35-797550",
+      "tipo": "TROCA",
+      "valor": 50,
+      "utilizado": true,
+      "data_validade": "2026-12-31",
+      "cliente_id": null,
+      "pedido_origem_id": null
+    },
+    {
+      "id": "cup-1796321810227",
+      "codigo": "TR-ALTO-810214",
+      "tipo": "TROCA",
+      "valor": 150,
+      "utilizado": true,
+      "data_validade": "2026-12-31",
+      "cliente_id": null,
+      "pedido_origem_id": null
+    },
+    {
+      "id": "cup-1796321819434",
+      "codigo": "TR-2026-MX7VMQLM",
+      "tipo": "TROCA",
+      "valor": 92.15,
+      "utilizado": false,
+      "data_validade": "2026-12-31",
+      "cliente_id": "CLI-001",
+      "pedido_origem_id": "PED-2026-819422"
+    },
+    {
+      "id": "cup-1796321862135",
+      "codigo": "TR-2026-MX7VNNJR",
+      "tipo": "TROCA",
+      "valor": 91.8,
+      "utilizado": false,
+      "data_validade": "2026-12-31",
+      "cliente_id": "CLI-001",
+      "pedido_origem_id": "PED-2026-091"
+    },
+    {
+      "id": "cup-1796321868602",
+      "codigo": "TR-USO-MX7VNSJ0",
+      "tipo": "TROCA",
+      "valor": 20,
+      "utilizado": true,
+      "data_validade": "2026-12-31",
+      "cliente_id": "CLI-001",
+      "pedido_origem_id": null
     }
   ],
   "pedidos": [
+    {
+      "id": "PED-2026-878254",
+      "cliente_id": "CLI-001",
+      "clientes": {
+        "id": "CLI-001",
+        "codigo": "CLI-001",
+        "nome": "Machado de Assis",
+        "cpf": "123.456.789-00",
+        "email": "machado@alexandria.com.br"
+      },
+      "endereco_entrega_id": "end-1",
+      "endereco_entrega": {
+        "id": "end-1",
+        "fraseIdentificadora": "Residência Oficial Cosme Velho",
+        "tipoResidencia": "Casa",
+        "tipoLogradouro": "Rua",
+        "logradouro": "Cosme Velho",
+        "numero": "100",
+        "bairro": "Cosme Velho",
+        "cep": "22241-090",
+        "cidade": "Rio de Janeiro",
+        "estado": "RJ",
+        "pais": "Brasil",
+        "observacoes": "Próximo à linha do bonde",
+        "finalidade": "ENTREGA"
+      },
+      "data": "2026-12-03",
+      "valor_subtotal": 45.9,
+      "valor_frete": 11.95,
+      "valor_desconto": 20,
+      "valor_total": 57.85,
+      "status": "APROVADA",
+      "status_inicial": "EM PROCESSAMENTO",
+      "itens_pedido": [
+        {
+          "id": "item-PED-2026-878254-LIV-001",
+          "pedido_id": "PED-2026-878254",
+          "livro_id": "b1010001-0000-0000-0000-000000000001",
+          "titulo_livro": "Dom Casmurro (Edição Luxo)",
+          "autor": "Machado de Assis",
+          "quantidade": 1,
+          "preco_unitario": 45.9,
+          "status_item": "APROVADA"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-PED-2026-878254-TR-USO-MX7VNSJ0",
+          "pedido_id": "PED-2026-878254",
+          "forma_pagamento": "CUPOM_TROCA",
+          "cupom_codigo": "TR-USO-MX7VNSJ0",
+          "valor": 20,
+          "status": "APROVADA"
+        },
+        {
+          "id": "pag-PED-2026-878254-card-0",
+          "pedido_id": "PED-2026-878254",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "cartao_id": "card-1",
+          "valor": 37.85,
+          "status": "APROVADA"
+        }
+      ]
+    },
+    {
+      "id": "PED-2026-822967",
+      "cliente_id": "CLI-001",
+      "clientes": {
+        "id": "CLI-001",
+        "codigo": "CLI-001",
+        "nome": "Machado de Assis",
+        "cpf": "123.456.789-00",
+        "email": "machado@alexandria.com.br"
+      },
+      "endereco_entrega_id": "end-1",
+      "endereco_entrega": {
+        "id": "end-1",
+        "fraseIdentificadora": "Residência Oficial Cosme Velho",
+        "tipoResidencia": "Casa",
+        "tipoLogradouro": "Rua",
+        "logradouro": "Cosme Velho",
+        "numero": "100",
+        "bairro": "Cosme Velho",
+        "cep": "22241-090",
+        "cidade": "Rio de Janeiro",
+        "estado": "RJ",
+        "pais": "Brasil",
+        "observacoes": "Próximo à linha do bonde",
+        "finalidade": "ENTREGA"
+      },
+      "data": "2026-12-03",
+      "valor_subtotal": 45.9,
+      "valor_frete": 11.95,
+      "valor_desconto": 0,
+      "valor_total": 57.85,
+      "status": "REPROVADA",
+      "status_inicial": "EM PROCESSAMENTO",
+      "itens_pedido": [
+        {
+          "id": "item-PED-2026-822967-LIV-001",
+          "pedido_id": "PED-2026-822967",
+          "livro_id": "b1010001-0000-0000-0000-000000000001",
+          "titulo_livro": "Dom Casmurro (Edição Luxo)",
+          "autor": "Machado de Assis",
+          "quantidade": 1,
+          "preco_unitario": 45.9,
+          "status_item": "REPROVADA"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-PED-2026-822967-card-0",
+          "pedido_id": "PED-2026-822967",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "cartao_id": "card-1",
+          "valor": 57.85,
+          "status": "REPROVADA"
+        }
+      ]
+    },
+    {
+      "id": "PED-2026-819422",
+      "cliente_id": "CLI-001",
+      "clientes": {
+        "id": "CLI-001",
+        "codigo": "CLI-001",
+        "nome": "Machado de Assis",
+        "cpf": "123.456.789-00",
+        "email": "machado@alexandria.com.br"
+      },
+      "endereco_entrega_id": "end-1",
+      "endereco_entrega": {
+        "id": "end-1",
+        "fraseIdentificadora": "Residência Oficial Cosme Velho",
+        "tipoResidencia": "Casa",
+        "tipoLogradouro": "Rua",
+        "logradouro": "Cosme Velho",
+        "numero": "100",
+        "bairro": "Cosme Velho",
+        "cep": "22241-090",
+        "cidade": "Rio de Janeiro",
+        "estado": "RJ",
+        "pais": "Brasil",
+        "observacoes": "Próximo à linha do bonde",
+        "finalidade": "ENTREGA"
+      },
+      "data": "2026-12-03",
+      "valor_subtotal": 45.9,
+      "valor_frete": 11.95,
+      "valor_desconto": 57.85,
+      "valor_total": 57.85,
+      "status": "ENTREGUE",
+      "status_inicial": "EM PROCESSAMENTO",
+      "itens_pedido": [
+        {
+          "id": "item-PED-2026-819422-LIV-001",
+          "pedido_id": "PED-2026-819422",
+          "livro_id": "b1010001-0000-0000-0000-000000000001",
+          "titulo_livro": "Dom Casmurro (Edição Luxo)",
+          "autor": "Machado de Assis",
+          "quantidade": 1,
+          "preco_unitario": 45.9,
+          "status_item": "ENTREGUE"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-PED-2026-819422-TR-ALTO-810214",
+          "pedido_id": "PED-2026-819422",
+          "forma_pagamento": "CUPOM_TROCA",
+          "cupom_codigo": "TR-ALTO-810214",
+          "valor": 150,
+          "status": "APROVADA"
+        }
+      ],
+      "updated_at": "2026-12-03T18:17:17.961Z"
+    },
+    {
+      "id": "PED-2026-806744",
+      "cliente_id": "CLI-001",
+      "clientes": {
+        "id": "CLI-001",
+        "codigo": "CLI-001",
+        "nome": "Machado de Assis",
+        "cpf": "123.456.789-00",
+        "email": "machado@alexandria.com.br"
+      },
+      "endereco_entrega_id": "end-1",
+      "endereco_entrega": {
+        "id": "end-1",
+        "fraseIdentificadora": "Residência Oficial Cosme Velho",
+        "tipoResidencia": "Casa",
+        "tipoLogradouro": "Rua",
+        "logradouro": "Cosme Velho",
+        "numero": "100",
+        "bairro": "Cosme Velho",
+        "cep": "22241-090",
+        "cidade": "Rio de Janeiro",
+        "estado": "RJ",
+        "pais": "Brasil",
+        "observacoes": "Próximo à linha do bonde",
+        "finalidade": "ENTREGA"
+      },
+      "data": "2026-12-03",
+      "valor_subtotal": 45.9,
+      "valor_frete": 11.95,
+      "valor_desconto": 50,
+      "valor_total": 57.85,
+      "status": "APROVADA",
+      "status_inicial": "EM PROCESSAMENTO",
+      "itens_pedido": [
+        {
+          "id": "item-PED-2026-806744-LIV-001",
+          "pedido_id": "PED-2026-806744",
+          "livro_id": "b1010001-0000-0000-0000-000000000001",
+          "titulo_livro": "Dom Casmurro (Edição Luxo)",
+          "autor": "Machado de Assis",
+          "quantidade": 1,
+          "preco_unitario": 45.9,
+          "status_item": "APROVADA"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-PED-2026-806744-TR-RN35-797550",
+          "pedido_id": "PED-2026-806744",
+          "forma_pagamento": "CUPOM_TROCA",
+          "cupom_codigo": "TR-RN35-797550",
+          "valor": 50,
+          "status": "APROVADA"
+        },
+        {
+          "id": "pag-PED-2026-806744-card-0",
+          "pedido_id": "PED-2026-806744",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "cartao_id": "card-1",
+          "valor": 7.85,
+          "status": "APROVADA"
+        }
+      ]
+    },
+    {
+      "id": "PED-2026-794053",
+      "cliente_id": "CLI-001",
+      "clientes": {
+        "id": "CLI-001",
+        "codigo": "CLI-001",
+        "nome": "Machado de Assis",
+        "cpf": "123.456.789-00",
+        "email": "machado@alexandria.com.br"
+      },
+      "endereco_entrega_id": "end-1",
+      "endereco_entrega": {
+        "id": "end-1",
+        "fraseIdentificadora": "Residência Oficial Cosme Velho",
+        "tipoResidencia": "Casa",
+        "tipoLogradouro": "Rua",
+        "logradouro": "Cosme Velho",
+        "numero": "100",
+        "bairro": "Cosme Velho",
+        "cep": "22241-090",
+        "cidade": "Rio de Janeiro",
+        "estado": "RJ",
+        "pais": "Brasil",
+        "observacoes": "Próximo à linha do bonde",
+        "finalidade": "ENTREGA"
+      },
+      "data": "2026-12-03",
+      "valor_subtotal": 129.8,
+      "valor_frete": 15.25,
+      "valor_desconto": 0,
+      "valor_total": 145.05,
+      "status": "APROVADA",
+      "status_inicial": "EM PROCESSAMENTO",
+      "itens_pedido": [
+        {
+          "id": "item-PED-2026-794053-LIV-001",
+          "pedido_id": "PED-2026-794053",
+          "livro_id": "b1010001-0000-0000-0000-000000000001",
+          "titulo_livro": "Dom Casmurro (Edição Luxo)",
+          "autor": "Machado de Assis",
+          "quantidade": 2,
+          "preco_unitario": 45.9,
+          "status_item": "APROVADA"
+        },
+        {
+          "id": "item-PED-2026-794053-LIV-002",
+          "pedido_id": "PED-2026-794053",
+          "livro_id": "b1010001-0000-0000-0000-000000000002",
+          "titulo_livro": "O Cortiço",
+          "autor": "Aluísio Azevedo",
+          "quantidade": 1,
+          "preco_unitario": 38,
+          "status_item": "APROVADA"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-PED-2026-794053-card-0",
+          "pedido_id": "PED-2026-794053",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "cartao_id": "card-1",
+          "valor": 115.05,
+          "status": "APROVADA"
+        },
+        {
+          "id": "pag-PED-2026-794053-card-1",
+          "pedido_id": "PED-2026-794053",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "cartao_id": "card-2",
+          "valor": 30,
+          "status": "APROVADA"
+        }
+      ]
+    },
+    {
+      "id": "PED-2026-768897",
+      "cliente_id": "CLI-001",
+      "clientes": {
+        "id": "CLI-001",
+        "codigo": "CLI-001",
+        "nome": "Machado de Assis",
+        "cpf": "123.456.789-00",
+        "email": "machado@alexandria.com.br"
+      },
+      "endereco_entrega_id": "end-1",
+      "endereco_entrega": {
+        "id": "end-1",
+        "fraseIdentificadora": "Residência Oficial Cosme Velho",
+        "tipoResidencia": "Casa",
+        "tipoLogradouro": "Rua",
+        "logradouro": "Cosme Velho",
+        "numero": "100",
+        "bairro": "Cosme Velho",
+        "cep": "22241-090",
+        "cidade": "Rio de Janeiro",
+        "estado": "RJ",
+        "pais": "Brasil",
+        "observacoes": "Próximo à linha do bonde",
+        "finalidade": "ENTREGA"
+      },
+      "data": "2026-12-03",
+      "valor_subtotal": 45.9,
+      "valor_frete": 11.95,
+      "valor_desconto": 0,
+      "valor_total": 57.85,
+      "status": "APROVADA",
+      "status_inicial": "EM PROCESSAMENTO",
+      "itens_pedido": [
+        {
+          "id": "item-PED-2026-768897-LIV-001",
+          "pedido_id": "PED-2026-768897",
+          "livro_id": "b1010001-0000-0000-0000-000000000001",
+          "titulo_livro": "Dom Casmurro (Edição Luxo)",
+          "autor": "Machado de Assis",
+          "quantidade": 1,
+          "preco_unitario": 45.9,
+          "status_item": "APROVADA"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-PED-2026-768897-card-0",
+          "pedido_id": "PED-2026-768897",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "cartao_id": "card-1",
+          "valor": 57.85,
+          "status": "APROVADA"
+        }
+      ]
+    },
+    {
+      "id": "PED-2025-111",
+      "cliente_id": "CLI-001",
+      "data": "2025-11-12",
+      "valor_subtotal": 137.7,
+      "valor_frete": 10,
+      "valor_desconto": 0,
+      "valor_total": 147.7,
+      "status": "ENTREGUE",
+      "clientes": {
+        "id": "CLI-001",
+        "codigo": "CLI-001",
+        "nome": "Machado de Assis",
+        "cpf": "123.456.789-00",
+        "email": "machado@alexandria.com.br"
+      },
+      "itens_pedido": [
+        {
+          "id": "it-25111-1",
+          "pedido_id": "PED-2025-111",
+          "livro_id": "b1010001-0000-0000-0000-000000000001",
+          "titulo_livro": "Dom Casmurro (Edição Luxo)",
+          "autor": "Machado de Assis",
+          "categoria": "Literatura Brasileira",
+          "quantidade": 3,
+          "preco_unitario": 45.9,
+          "status_item": "ENTREGUE"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-25111-1",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "valor": 147.7,
+          "status": "APROVADO"
+        }
+      ]
+    },
+    {
+      "id": "PED-2025-112",
+      "cliente_id": "CLI-003",
+      "data": "2025-11-18",
+      "valor_subtotal": 238.9,
+      "valor_frete": 10,
+      "valor_desconto": 0,
+      "valor_total": 248.9,
+      "status": "ENTREGUE",
+      "clientes": {
+        "id": "CLI-003",
+        "codigo": "CLI-003",
+        "nome": "Carlos Drummond de Andrade",
+        "cpf": "312.654.890-22",
+        "email": "drummond@alexandria.com.br"
+      },
+      "itens_pedido": [
+        {
+          "id": "it-25112-1",
+          "pedido_id": "PED-2025-112",
+          "livro_id": "b1010001-0000-0000-0000-000000000003",
+          "titulo_livro": "Clean Code: A Handbook of Agile Software Craftsmanship",
+          "autor": "Robert C. Martin",
+          "categoria": "Engenharia de Software",
+          "quantidade": 1,
+          "preco_unitario": 89.9,
+          "status_item": "ENTREGUE"
+        },
+        {
+          "id": "it-25112-2",
+          "pedido_id": "PED-2025-112",
+          "livro_id": "b1010001-0000-0000-0000-000000000007",
+          "titulo_livro": "Clean Architecture",
+          "autor": "Robert C. Martin",
+          "categoria": "Engenharia de Software",
+          "quantidade": 1,
+          "preco_unitario": 149,
+          "status_item": "ENTREGUE"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-25112-1",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "valor": 248.9,
+          "status": "APROVADO"
+        }
+      ]
+    },
+    {
+      "id": "PED-2025-113",
+      "cliente_id": "CLI-004",
+      "data": "2025-11-24",
+      "valor_subtotal": 195,
+      "valor_frete": 10,
+      "valor_desconto": 0,
+      "valor_total": 205,
+      "status": "ENTREGUE",
+      "clientes": {
+        "id": "CLI-004",
+        "codigo": "CLI-004",
+        "nome": "Cecília Meireles",
+        "cpf": "456.789.123-33",
+        "email": "cecilia@alexandria.com.br"
+      },
+      "itens_pedido": [
+        {
+          "id": "it-25113-1",
+          "pedido_id": "PED-2025-113",
+          "livro_id": "b1010001-0000-0000-0000-000000000006",
+          "titulo_livro": "Crítica da Razão Pura",
+          "autor": "Immanuel Kant",
+          "categoria": "Filosofia",
+          "quantidade": 1,
+          "preco_unitario": 110,
+          "status_item": "ENTREGUE"
+        },
+        {
+          "id": "it-25113-2",
+          "pedido_id": "PED-2025-113",
+          "livro_id": "b1010001-0000-0000-0000-000000000011",
+          "titulo_livro": "Genealogia da Moral",
+          "autor": "Friedrich Nietzsche",
+          "categoria": "Filosofia",
+          "quantidade": 1,
+          "preco_unitario": 85,
+          "status_item": "ENTREGUE"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-25113-1",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "valor": 205,
+          "status": "APROVADO"
+        }
+      ]
+    },
+    {
+      "id": "PED-2025-114",
+      "cliente_id": "CLI-006",
+      "data": "2025-11-28",
+      "valor_subtotal": 310,
+      "valor_frete": 16,
+      "valor_desconto": 0,
+      "valor_total": 326,
+      "status": "ENTREGUE",
+      "clientes": {
+        "id": "CLI-006",
+        "codigo": "CLI-006",
+        "nome": "Cora Coralina",
+        "cpf": "678.901.234-55",
+        "email": "cora@alexandria.com.br"
+      },
+      "itens_pedido": [
+        {
+          "id": "it-25114-1",
+          "pedido_id": "PED-2025-114",
+          "livro_id": "b1010001-0000-0000-0000-000000000005",
+          "titulo_livro": "Grande Sertão: Veredas (Edição Especial)",
+          "autor": "João Guimarães Rosa",
+          "categoria": "Obras Raras",
+          "quantidade": 1,
+          "preco_unitario": 310,
+          "status_item": "ENTREGUE"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-25114-1",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "valor": 326,
+          "status": "APROVADO"
+        }
+      ]
+    },
+    {
+      "id": "PED-2025-121",
+      "cliente_id": "CLI-001",
+      "data": "2025-12-05",
+      "valor_subtotal": 186.9,
+      "valor_frete": 10,
+      "valor_desconto": 0,
+      "valor_total": 196.9,
+      "status": "ENTREGUE",
+      "clientes": {
+        "id": "CLI-001",
+        "codigo": "CLI-001",
+        "nome": "Machado de Assis",
+        "cpf": "123.456.789-00",
+        "email": "machado@alexandria.com.br"
+      },
+      "itens_pedido": [
+        {
+          "id": "it-25121-1",
+          "pedido_id": "PED-2025-121",
+          "livro_id": "b1010001-0000-0000-0000-000000000009",
+          "titulo_livro": "Memórias Póstumas de Brás Cubas",
+          "autor": "Machado de Assis",
+          "categoria": "Literatura Brasileira",
+          "quantidade": 1,
+          "preco_unitario": 78.9,
+          "status_item": "ENTREGUE"
+        },
+        {
+          "id": "it-25121-2",
+          "pedido_id": "PED-2025-121",
+          "livro_id": "b1010001-0000-0000-0000-000000000012",
+          "titulo_livro": "O Alienista & Contos Fluminenses",
+          "autor": "Machado de Assis",
+          "categoria": "Literatura Brasileira",
+          "quantidade": 2,
+          "preco_unitario": 54,
+          "status_item": "ENTREGUE"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-25121-1",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "valor": 196.9,
+          "status": "APROVADO"
+        }
+      ]
+    },
+    {
+      "id": "PED-2025-122",
+      "cliente_id": "CLI-005",
+      "data": "2025-12-11",
+      "valor_subtotal": 351,
+      "valor_frete": 14,
+      "valor_desconto": 0,
+      "valor_total": 365,
+      "status": "ENTREGUE",
+      "clientes": {
+        "id": "CLI-005",
+        "codigo": "CLI-005",
+        "nome": "Graciliano Ramos",
+        "cpf": "567.890.123-44",
+        "email": "graciliano@alexandria.com.br"
+      },
+      "itens_pedido": [
+        {
+          "id": "it-25122-1",
+          "pedido_id": "PED-2025-122",
+          "livro_id": "b1010001-0000-0000-0000-000000000008",
+          "titulo_livro": "Refactoring: Improving the Design of Existing Code",
+          "autor": "Martin Fowler",
+          "categoria": "Engenharia de Software",
+          "quantidade": 2,
+          "preco_unitario": 175.5,
+          "status_item": "ENTREGUE"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-25122-1",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "valor": 365,
+          "status": "APROVADO"
+        }
+      ]
+    },
+    {
+      "id": "PED-2025-123",
+      "cliente_id": "CLI-004",
+      "data": "2025-12-16",
+      "valor_subtotal": 220,
+      "valor_frete": 10,
+      "valor_desconto": 0,
+      "valor_total": 230,
+      "status": "ENTREGUE",
+      "clientes": {
+        "id": "CLI-004",
+        "codigo": "CLI-004",
+        "nome": "Cecília Meireles",
+        "cpf": "456.789.123-33",
+        "email": "cecilia@alexandria.com.br"
+      },
+      "itens_pedido": [
+        {
+          "id": "it-25123-1",
+          "pedido_id": "PED-2025-123",
+          "livro_id": "b1010001-0000-0000-0000-000000000006",
+          "titulo_livro": "Crítica da Razão Pura",
+          "autor": "Immanuel Kant",
+          "categoria": "Filosofia",
+          "quantidade": 2,
+          "preco_unitario": 110,
+          "status_item": "ENTREGUE"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-25123-1",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "valor": 230,
+          "status": "APROVADO"
+        }
+      ]
+    },
+    {
+      "id": "PED-2025-124",
+      "cliente_id": "CLI-006",
+      "data": "2025-12-22",
+      "valor_subtotal": 450,
+      "valor_frete": 16,
+      "valor_desconto": 0,
+      "valor_total": 466,
+      "status": "ENTREGUE",
+      "clientes": {
+        "id": "CLI-006",
+        "codigo": "CLI-006",
+        "nome": "Cora Coralina",
+        "cpf": "678.901.234-55",
+        "email": "cora@alexandria.com.br"
+      },
+      "itens_pedido": [
+        {
+          "id": "it-25124-1",
+          "pedido_id": "PED-2025-124",
+          "livro_id": "b1010001-0000-0000-0000-000000000010",
+          "titulo_livro": "Primeira Edição Fac-similar: Os Lusíadas (1572)",
+          "autor": "Luís de Camões",
+          "categoria": "Obras Raras",
+          "quantidade": 1,
+          "preco_unitario": 450,
+          "status_item": "ENTREGUE"
+        }
+      ],
+      "pagamentos_pedido": [
+        {
+          "id": "pag-25124-1",
+          "forma_pagamento": "CARTAO_CREDITO",
+          "valor": 466,
+          "status": "APROVADO"
+        }
+      ]
+    },
     {
       "id": "PED-2026-011",
       "cliente_id": "CLI-001",
@@ -850,7 +1608,7 @@
       "valor_frete": 10,
       "valor_desconto": 0,
       "valor_total": 101.8,
-      "status": "ENTREGUE",
+      "status": "TROCADO",
       "clientes": {
         "id": "CLI-001",
         "codigo": "CLI-001",
@@ -868,7 +1626,7 @@
           "categoria": "Literatura Brasileira",
           "quantidade": 2,
           "preco_unitario": 45.9,
-          "status_item": "ENTREGUE"
+          "status_item": "TROCADO"
         }
       ],
       "pagamentos_pedido": [
@@ -878,7 +1636,8 @@
           "valor": 101.8,
           "status": "APROVADO"
         }
-      ]
+      ],
+      "updated_at": "2026-12-03T18:17:42.129Z"
     },
     {
       "id": "PED-2026-092",
@@ -1004,7 +1763,7 @@
           "status": "APROVADO"
         }
       ],
-      "updated_at": "2026-11-30T16:08:56.188Z"
+      "updated_at": "2026-12-03T18:19:38.383Z"
     },
     {
       "id": "PED-2026-095",
@@ -2634,8 +3393,64 @@
       ]
     }
   ],
-  "trocas": [],
-  "notificacoes": [],
+  "trocas": [
+    {
+      "id": "TRC-MX7VNJ21",
+      "pedido_id": "PED-2026-091",
+      "cliente_id": "CLI-001",
+      "tipo": "ITEM",
+      "motivo": "Páginas com defeito na encadernação",
+      "descricao": "Teste automatizado de fluxo de troca",
+      "status": "TROCADO",
+      "created_at": "2026-12-03T18:17:36.313Z",
+      "clientes": {
+        "id": "CLI-001",
+        "codigo": "CLI-001",
+        "nome": "Machado de Assis",
+        "cpf": "123.456.789-00",
+        "email": "machado@alexandria.com.br"
+      },
+      "pedidos": {
+        "id": "PED-2026-091",
+        "data": "2026-09-01",
+        "valor_total": 101.8,
+        "status": "EM TROCA"
+      },
+      "itens_troca": [
+        {
+          "livro_id": "b1010001-0000-0000-0000-000000000001",
+          "titulo_livro": "Dom Casmurro (Edição Luxo)",
+          "quantidade": 2,
+          "preco_unitario": 45.9
+        }
+      ],
+      "codigo_postagem": "PAC-REV-424485246",
+      "updated_at": "2026-12-03T18:17:42.129Z",
+      "cupom_gerado": {
+        "id": "cup-1796321862135",
+        "codigo": "TR-2026-MX7VNNJR",
+        "tipo": "TROCA",
+        "valor": 91.8,
+        "utilizado": false,
+        "data_validade": "2026-12-31",
+        "cliente_id": "CLI-001",
+        "pedido_origem_id": "PED-2026-091"
+      }
+    }
+  ],
+  "notificacoes": [
+    {
+      "id": "notif-1796321859199",
+      "cliente_id": "CLI-001",
+      "pedido_id": "PED-2026-091",
+      "troca_id": "TRC-MX7VNJ21",
+      "titulo": "Troca Autorizada!",
+      "mensagem": "Sua solicitação de troca para o Pedido #PED-2026-091 foi AUTORIZADA! Utilize o código de logística reversa dos Correios: PAC-REV-424485246. Validade para postagem: 10 dias úteis.",
+      "codigo_postagem": "PAC-REV-424485246",
+      "lida": false,
+      "created_at": "2026-12-03T18:17:39.199Z"
+    }
+  ],
   "institucional": {
     "nome": "Livraria Alexandria",
     "slogan": "Acervo Clássico & Obras Históricas",
@@ -2701,6 +3516,38 @@
     }
   },
   "iaFeedbacks": [
+    {
+      "id": "FB-029",
+      "interacaoId": "INT-425543-58",
+      "clienteId": "CLI-001",
+      "pergunta": "Me recomende livros personalizados com base no meu histórico de compras e preferências",
+      "livrosRecomendados": [
+        "LIV-002",
+        "LIV-009",
+        "LIV-012"
+      ],
+      "categoriaFoco": "Literatura Brasileira",
+      "avaliacao": "UTIL",
+      "comentario": "Cliente confirmou utilidade da resposta; pesos reforçados via RLHF.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-12-03T18:27:06.119Z"
+    },
+    {
+      "id": "FB-028",
+      "interacaoId": "INT-036082-59",
+      "clienteId": "CLI-001",
+      "pergunta": "Me recomende livros personalizados com base no meu histórico de compras e preferências",
+      "livrosRecomendados": [
+        "LIV-002",
+        "LIV-009",
+        "LIV-012"
+      ],
+      "categoriaFoco": "Literatura Brasileira",
+      "avaliacao": "UTIL",
+      "comentario": "Cliente confirmou utilidade da resposta; pesos reforçados via RLHF.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-12-03T18:20:36.800Z"
+    },
     {
       "id": "FB-027",
       "interacaoId": "INT-109026-55",

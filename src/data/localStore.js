@@ -341,6 +341,133 @@ function obterCuponsPadrao() {
 
 function obterPedidosPadrao() {
   return [
+    // --- NOVEMBRO / 2025 (Período Oficial Entrega Final: 10/11/2025 a 15/03/2026) ---
+    {
+      id: 'PED-2025-111',
+      cliente_id: 'CLI-001',
+      data: '2025-11-12',
+      valor_subtotal: 137.70,
+      valor_frete: 10.00,
+      valor_desconto: 0.00,
+      valor_total: 147.70,
+      status: 'ENTREGUE',
+      clientes: { id: 'CLI-001', codigo: 'CLI-001', nome: 'Machado de Assis', cpf: '123.456.789-00', email: 'machado@alexandria.com.br' },
+      itens_pedido: [
+        { id: 'it-25111-1', pedido_id: 'PED-2025-111', livro_id: 'b1010001-0000-0000-0000-000000000001', titulo_livro: 'Dom Casmurro (Edição Luxo)', autor: 'Machado de Assis', categoria: 'Literatura Brasileira', quantidade: 3, preco_unitario: 45.90, status_item: 'ENTREGUE' }
+      ],
+      pagamentos_pedido: [{ id: 'pag-25111-1', forma_pagamento: 'CARTAO_CREDITO', valor: 147.70, status: 'APROVADO' }]
+    },
+    {
+      id: 'PED-2025-112',
+      cliente_id: 'CLI-003',
+      data: '2025-11-18',
+      valor_subtotal: 238.90,
+      valor_frete: 10.00,
+      valor_desconto: 0.00,
+      valor_total: 248.90,
+      status: 'ENTREGUE',
+      clientes: { id: 'CLI-003', codigo: 'CLI-003', nome: 'Carlos Drummond de Andrade', cpf: '312.654.890-22', email: 'drummond@alexandria.com.br' },
+      itens_pedido: [
+        { id: 'it-25112-1', pedido_id: 'PED-2025-112', livro_id: 'b1010001-0000-0000-0000-000000000003', titulo_livro: 'Clean Code: A Handbook of Agile Software Craftsmanship', autor: 'Robert C. Martin', categoria: 'Engenharia de Software', quantidade: 1, preco_unitario: 89.90, status_item: 'ENTREGUE' },
+        { id: 'it-25112-2', pedido_id: 'PED-2025-112', livro_id: 'b1010001-0000-0000-0000-000000000007', titulo_livro: 'Clean Architecture', autor: 'Robert C. Martin', categoria: 'Engenharia de Software', quantidade: 1, preco_unitario: 149.00, status_item: 'ENTREGUE' }
+      ],
+      pagamentos_pedido: [{ id: 'pag-25112-1', forma_pagamento: 'CARTAO_CREDITO', valor: 248.90, status: 'APROVADO' }]
+    },
+    {
+      id: 'PED-2025-113',
+      cliente_id: 'CLI-004',
+      data: '2025-11-24',
+      valor_subtotal: 195.00,
+      valor_frete: 10.00,
+      valor_desconto: 0.00,
+      valor_total: 205.00,
+      status: 'ENTREGUE',
+      clientes: { id: 'CLI-004', codigo: 'CLI-004', nome: 'Cecília Meireles', cpf: '456.789.123-33', email: 'cecilia@alexandria.com.br' },
+      itens_pedido: [
+        { id: 'it-25113-1', pedido_id: 'PED-2025-113', livro_id: 'b1010001-0000-0000-0000-000000000006', titulo_livro: 'Crítica da Razão Pura', autor: 'Immanuel Kant', categoria: 'Filosofia', quantidade: 1, preco_unitario: 110.00, status_item: 'ENTREGUE' },
+        { id: 'it-25113-2', pedido_id: 'PED-2025-113', livro_id: 'b1010001-0000-0000-0000-000000000011', titulo_livro: 'Genealogia da Moral', autor: 'Friedrich Nietzsche', categoria: 'Filosofia', quantidade: 1, preco_unitario: 85.00, status_item: 'ENTREGUE' }
+      ],
+      pagamentos_pedido: [{ id: 'pag-25113-1', forma_pagamento: 'CARTAO_CREDITO', valor: 205.00, status: 'APROVADO' }]
+    },
+    {
+      id: 'PED-2025-114',
+      cliente_id: 'CLI-006',
+      data: '2025-11-28',
+      valor_subtotal: 310.00,
+      valor_frete: 16.00,
+      valor_desconto: 0.00,
+      valor_total: 326.00,
+      status: 'ENTREGUE',
+      clientes: { id: 'CLI-006', codigo: 'CLI-006', nome: 'Cora Coralina', cpf: '678.901.234-55', email: 'cora@alexandria.com.br' },
+      itens_pedido: [
+        { id: 'it-25114-1', pedido_id: 'PED-2025-114', livro_id: 'b1010001-0000-0000-0000-000000000005', titulo_livro: 'Grande Sertão: Veredas (Edição Especial)', autor: 'João Guimarães Rosa', categoria: 'Obras Raras', quantidade: 1, preco_unitario: 310.00, status_item: 'ENTREGUE' }
+      ],
+      pagamentos_pedido: [{ id: 'pag-25114-1', forma_pagamento: 'CARTAO_CREDITO', valor: 326.00, status: 'APROVADO' }]
+    },
+
+    // --- DEZEMBRO / 2025 (Período Oficial Entrega Final: 10/11/2025 a 15/03/2026) ---
+    {
+      id: 'PED-2025-121',
+      cliente_id: 'CLI-001',
+      data: '2025-12-05',
+      valor_subtotal: 186.90,
+      valor_frete: 10.00,
+      valor_desconto: 0.00,
+      valor_total: 196.90,
+      status: 'ENTREGUE',
+      clientes: { id: 'CLI-001', codigo: 'CLI-001', nome: 'Machado de Assis', cpf: '123.456.789-00', email: 'machado@alexandria.com.br' },
+      itens_pedido: [
+        { id: 'it-25121-1', pedido_id: 'PED-2025-121', livro_id: 'b1010001-0000-0000-0000-000000000009', titulo_livro: 'Memórias Póstumas de Brás Cubas', autor: 'Machado de Assis', categoria: 'Literatura Brasileira', quantidade: 1, preco_unitario: 78.90, status_item: 'ENTREGUE' },
+        { id: 'it-25121-2', pedido_id: 'PED-2025-121', livro_id: 'b1010001-0000-0000-0000-000000000012', titulo_livro: 'O Alienista & Contos Fluminenses', autor: 'Machado de Assis', categoria: 'Literatura Brasileira', quantidade: 2, preco_unitario: 54.00, status_item: 'ENTREGUE' }
+      ],
+      pagamentos_pedido: [{ id: 'pag-25121-1', forma_pagamento: 'CARTAO_CREDITO', valor: 196.90, status: 'APROVADO' }]
+    },
+    {
+      id: 'PED-2025-122',
+      cliente_id: 'CLI-005',
+      data: '2025-12-11',
+      valor_subtotal: 351.00,
+      valor_frete: 14.00,
+      valor_desconto: 0.00,
+      valor_total: 365.00,
+      status: 'ENTREGUE',
+      clientes: { id: 'CLI-005', codigo: 'CLI-005', nome: 'Graciliano Ramos', cpf: '567.890.123-44', email: 'graciliano@alexandria.com.br' },
+      itens_pedido: [
+        { id: 'it-25122-1', pedido_id: 'PED-2025-122', livro_id: 'b1010001-0000-0000-0000-000000000008', titulo_livro: 'Refactoring: Improving the Design of Existing Code', autor: 'Martin Fowler', categoria: 'Engenharia de Software', quantidade: 2, preco_unitario: 175.50, status_item: 'ENTREGUE' }
+      ],
+      pagamentos_pedido: [{ id: 'pag-25122-1', forma_pagamento: 'CARTAO_CREDITO', valor: 365.00, status: 'APROVADO' }]
+    },
+    {
+      id: 'PED-2025-123',
+      cliente_id: 'CLI-004',
+      data: '2025-12-16',
+      valor_subtotal: 220.00,
+      valor_frete: 10.00,
+      valor_desconto: 0.00,
+      valor_total: 230.00,
+      status: 'ENTREGUE',
+      clientes: { id: 'CLI-004', codigo: 'CLI-004', nome: 'Cecília Meireles', cpf: '456.789.123-33', email: 'cecilia@alexandria.com.br' },
+      itens_pedido: [
+        { id: 'it-25123-1', pedido_id: 'PED-2025-123', livro_id: 'b1010001-0000-0000-0000-000000000006', titulo_livro: 'Crítica da Razão Pura', autor: 'Immanuel Kant', categoria: 'Filosofia', quantidade: 2, preco_unitario: 110.00, status_item: 'ENTREGUE' }
+      ],
+      pagamentos_pedido: [{ id: 'pag-25123-1', forma_pagamento: 'CARTAO_CREDITO', valor: 230.00, status: 'APROVADO' }]
+    },
+    {
+      id: 'PED-2025-124',
+      cliente_id: 'CLI-006',
+      data: '2025-12-22',
+      valor_subtotal: 450.00,
+      valor_frete: 16.00,
+      valor_desconto: 0.00,
+      valor_total: 466.00,
+      status: 'ENTREGUE',
+      clientes: { id: 'CLI-006', codigo: 'CLI-006', nome: 'Cora Coralina', cpf: '678.901.234-55', email: 'cora@alexandria.com.br' },
+      itens_pedido: [
+        { id: 'it-25124-1', pedido_id: 'PED-2025-124', livro_id: 'b1010001-0000-0000-0000-000000000010', titulo_livro: 'Primeira Edição Fac-similar: Os Lusíadas (1572)', autor: 'Luís de Camões', categoria: 'Obras Raras', quantidade: 1, preco_unitario: 450.00, status_item: 'ENTREGUE' }
+      ],
+      pagamentos_pedido: [{ id: 'pag-25124-1', forma_pagamento: 'CARTAO_CREDITO', valor: 466.00, status: 'APROVADO' }]
+    },
+
     // --- JANEIRO / 2026 ---
     {
       id: 'PED-2026-011',
@@ -1002,6 +1129,29 @@ class LocalStore {
     }
 
     const trocaId = 'TRC-' + Date.now().toString(36).toUpperCase();
+    let itensTrocaResolvidos = [];
+    if (tipo === 'ITEM' && Array.isArray(itens) && itens.length > 0) {
+      itensTrocaResolvidos = itens.map(reqItem => {
+        const refId = reqItem.livro_id || reqItem.livroId;
+        const itemPedido = (pedido.itens_pedido || []).find(ip => ip.livro_id === refId || ip.livroId === refId) || {};
+        const maxQtd = Number(itemPedido.quantidade || reqItem.quantidade || 1);
+        const qtdSolicitada = Math.min(maxQtd, Math.max(1, Number(reqItem.quantidade || 1)));
+        return {
+          livro_id: itemPedido.livro_id || refId,
+          titulo_livro: itemPedido.titulo_livro || reqItem.titulo_livro || reqItem.titulo || 'Obra',
+          quantidade: qtdSolicitada,
+          preco_unitario: Number(itemPedido.preco_unitario || reqItem.preco_unitario || reqItem.precoUnitario || 45.90)
+        };
+      });
+    } else {
+      itensTrocaResolvidos = (pedido.itens_pedido || []).map(i => ({
+        livro_id: i.livro_id,
+        titulo_livro: i.titulo_livro,
+        quantidade: Number(i.quantidade || 1),
+        preco_unitario: Number(i.preco_unitario || 0)
+      }));
+    }
+
     const novaTroca = {
       id: trocaId,
       pedido_id: pedidoId,
@@ -1018,12 +1168,7 @@ class LocalStore {
         valor_total: pedido.valor_total,
         status: 'EM TROCA'
       },
-      itens_troca: itens || (pedido.itens_pedido || []).map(i => ({
-        livro_id: i.livro_id,
-        titulo_livro: i.titulo_livro,
-        quantidade: i.quantidade,
-        preco_unitario: i.preco_unitario
-      }))
+      itens_troca: itensTrocaResolvidos
     };
 
     this.dados.trocas.unshift(novaTroca);
@@ -1061,6 +1206,33 @@ class LocalStore {
 
     this.salvar();
     return { troca, notificacao, codigoPostagem };
+  }
+
+  negarTroca(trocaId, motivoNegacao = 'Solicitação fora da política de trocas após análise administrativa.') {
+    const troca = this.buscarTrocaPorId(trocaId);
+    if (!troca) throw new Error('Solicitacao de troca ' + trocaId + ' nao encontrada');
+
+    troca.status = 'TROCA NEGADA';
+    troca.motivo_negacao = motivoNegacao;
+    troca.updated_at = new Date().toISOString();
+
+    // Retorna o pedido para ENTREGUE (não gera cupom nem altera estoque)
+    this.atualizarStatusPedido(troca.pedido_id, 'ENTREGUE');
+
+    const notificacao = {
+      id: 'notif-' + Date.now(),
+      cliente_id: troca.cliente_id,
+      pedido_id: troca.pedido_id,
+      troca_id: trocaId,
+      titulo: 'Solicitação de Troca Negada',
+      mensagem: 'Sua solicitação de troca ' + trocaId + ' referente ao Pedido #' + troca.pedido_id + ' foi NEGADA pela equipe administrativa. Motivo: ' + motivoNegacao,
+      lida: false,
+      created_at: new Date().toISOString()
+    };
+    this.dados.notificacoes.unshift(notificacao);
+
+    this.salvar();
+    return { troca, notificacao };
   }
 
   confirmarRecebimentoTroca(trocaId) {

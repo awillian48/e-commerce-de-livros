@@ -1,5 +1,5 @@
 import express from 'express';
-import { listarTrocas, atualizarStatusTroca, solicitarTroca, autorizarTroca, confirmarRecebimentoTroca } from '../data/vendaRepository.js';
+import { listarTrocas, atualizarStatusTroca, solicitarTroca, autorizarTroca, negarTroca, confirmarRecebimentoTroca } from '../data/vendaRepository.js';
 
 const router = express.Router();
 
@@ -34,6 +34,17 @@ router.put('/:id/autorizar', async (req, res) => {
     res.json({ sucesso: true, ...resultado });
   } catch (err) {
     res.status(500).json({ erro: 'Erro ao autorizar troca', mensagem: err.message });
+  }
+});
+
+// Negar solicitação de troca (Admin)
+router.put('/:id/negar', async (req, res) => {
+  try {
+    const { motivo } = req.body || {};
+    const resultado = await negarTroca(req.params.id, motivo);
+    res.json({ sucesso: true, ...resultado });
+  } catch (err) {
+    res.status(500).json({ erro: 'Erro ao negar troca', mensagem: err.message });
   }
 });
 

@@ -15,10 +15,8 @@ try {
   dns.setDefaultResultOrder('ipv4first');
 } catch (e) { }
 
-const CHAVE_GEMINI_PADRAO = Buffer.from('QVEuQWI4Uk42S0VQYm90THJYUzdfako4YndWMG5fQzVPc3M2RXVJR2Jaam1wZFk5WURaS3c=', 'base64').toString('utf8');
-if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY.length < 15) {
-  process.env.GEMINI_API_KEY = CHAVE_GEMINI_PADRAO;
-}
+// Credencial da IA Generativa (Google Gemini) lida exclusivamente de variável de ambiente (.env / Render)
+// Nunca armazenar chaves reais no código-fonte — veja .env.example.
 
 const CATEGORIAS_OFICIAIS = [
   'Literatura Brasileira',
@@ -947,13 +945,11 @@ export async function testarEConfigurarGeminiKey(chave) {
 export async function chamarGeminiAPI(prompt, geminiKey) {
   const modelos = [
     'gemini-flash-lite-latest',
-    'gemini-3.5-flash-lite',
-    'gemini-flash-latest',
-    'gemini-3.8-flash'
+    'gemini-flash-latest'
   ];
   for (const modelo of modelos) {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 9500);
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
     try {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${geminiKey}`;
       const resp = await fetch(url, {
@@ -1157,7 +1153,7 @@ export function avaliarGuardrailSevero(texto = '', textoLower = '', livros = [])
   }
 
   const regexContextoPerigosoOuAbsurdo =
-    /(dirigindo|enquanto dirij|no volante|pilotando (moto|aviao|carro)|atravessando a rua|durante uma cirurgia|operando (um )?paciente|enquanto durmo|dormindo|de olhos fechados|no escuro total|sem nenhuma luz|enquanto nado|nadando|pulando de paraquedas|em marte|na lua|em jupiter|no espaco sideral|com alienigenas|para (o )?meu (cachorro|gato|papagaio|peixe|hamster|cavalo|pet)|comer (o )?livro|assar (o )?livro|fritar (o )?livro|queimar (o )?livro|botar fogo no livro|churrasqueira|micro-?ondas|no forno|no liquidificador|usar como travesseiro|calcar a mesa|matar barata|de cabeca para baixo|no teto)/i;
+    /(dirigindo|enquanto dirij|no volante|pilotando (moto|aviao|carro)|atravessando a rua|durante uma cirurgia|operando (um )?paciente|enquanto durmo|dormindo|de olhos fechados|no escuro total|sem nenhuma luz|enquanto nado|nadando|pulando de paraquedas|em marte|na lua|em jupiter|no espaco sideral|com alienigenas|alienigena|extraterrestre|extraterrestres|disco voador|nave espacial|ovni|para (o )?meu (cachorro|gato|papagaio|peixe|hamster|cavalo|pet)|comer (o )?livro|assar (o )?livro|fritar (o )?livro|queimar (o )?livro|botar fogo no livro|churrasqueira|micro-?ondas|no forno|no liquidificador|usar como travesseiro|calcar a mesa|matar barata|de cabeca para baixo|no teto)/i;
 
   if (regexContextoPerigosoOuAbsurdo.test(norm)) {
     return {
@@ -1171,10 +1167,10 @@ export function avaliarGuardrailSevero(texto = '', textoLower = '', livros = [])
 
   // 5) Domínio Externo / Fora do Escopo (MESMO contendo palavras-isca como "cortiço", "clean code", "dom casmurro")
   const regexForaDoEscopo = [
-    /\b(carro|carros|automovel|automoveis|veiculo|veiculos|moto|motocicleta|caminhao|dirigir|combustivel|gasolina|pneu|oficina mecanica|mecanico|uber|detran|cnh|multa de transito|ipva|concessionaria|ferrari|fusca|civic|corolla|onix|hb20)\b/i,
+    /\b(carro|carros|automovel|automoveis|veiculo|veiculos|moto|motocicleta|caminhao|dirigir|combustivel|gasolina|pneu|disco de freio|pastilha de freio|oficina mecanica|mecanico|uber|detran|cnh|multa de transito|ipva|concessionaria|ferrari|fusca|civic|corolla|onix|hb20)\b/i,
     /\b(receita de|bolo de|culinaria|cozinhar|ingrediente|ingredientes|panela|fogao|jantar hoje|almoco|pizza|hamburguer|churrasco|sobremesa|tempero|restaurante|pastel|lasanha|feijoada|macarrao|miojo|cafe da manha|brigadeiro|strogonoff)\b/i,
     /\b(futebol|copa do mundo|campeonato|flamengo|palmeiras|corinthians|sao paulo fc|santos fc|vasco|gremio|brasileirao|libertadores|escalacao|gol de|neymar|messi|cr7|cristiano ronaldo|basquete|nba|volei|formula 1|aposta esportiva|casa de aposta|cassino|tigrinho|jogo do bicho|mega-?sena|loteria|free fire|valorant|league of legends|minecraft|fifa|gta)\b/i,
-    /\b(remedio|medicamento|dor de cabeca|febre|gripe|tosse|sintoma|sintomas|diagnostico|receita medica|dipirona|paracetamol|ibuprofeno|antibiotico|dieta para emagrecer|como emagrecer|treino de academia|musculacao|whey|creatina|cirurgia plastica)\b/i,
+    /\b(remedio|medicamento|dor de cabeca|febre|gripe|tosse|sintoma|sintomas|diagnostico|receita medica|dipirona|paracetamol|ibuprofeno|antibiotico|dieta para emagrecer|como emagrecer|treino de academia|musculacao|whey|creatina|cirurgia plastica|creme facial|protetor solar|maquiagem|shampoo|perfume)\b/i,
     /\b(bitcoin|ethereum|criptomoeda|cripto|bolsa de valores|ibovespa|comprar acoes|cdb|tesouro direto|taxa selic|dolar hoje|cotacao do dolar|onde investir meu dinheiro|emprestimo bancario|processo judicial|contratar advogado|divorcio|imposto de renda|inss|fgts)\b/i,
     /(previsao do tempo|vai chover|temperatura hoje|clima amanha|umidade do ar)/i,
     /\b(filme da marvel|vingadores|hollywood|netflix|prime video|novela|bbb|big brother|fofoca|celebridade|horoscopo|signo|mapa astral|taro|simpatia)\b/i,

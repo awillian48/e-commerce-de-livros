@@ -1,97 +1,188 @@
-# Livraria Alexandria — E-Commerce & Control Center
-> **Laboratório de Engenharia de Software (LES 2026)**  
-> **Professor:** Rodrigo Rocha Silva  
-> **Alunos:** Anderson Barros & João Pedro Scandiuzzi  
-> **Repositório:** [awillian48/e-commerce-de-livros](https://github.com/awillian48/e-commerce-de-livros)
+# Livraria Alexandria — E-Commerce de Livros Clássicos (LES 2026)
+
+Sistema web completo de e-commerce de livros desenvolvido para a disciplina de **Laboratório de Engenharia de Software (LES 2026 — FATEC)** por **Anderson Barros**.
+
+- **Aplicação em produção (Render):** https://e-commerce-de-livros.onrender.com
+- **Repositório oficial (GitHub):** https://github.com/awillian48/e-commerce-de-livros
 
 ---
 
-## Sobre o Projeto
+## 1. Versões das Ferramentas e Stack Tecnológica
 
-A **Livraria Alexandria** é uma plataforma de comércio eletrônico de livros com foco em arquitetura limpa, alta conformidade aos requisitos do DRS (Documento de Requisitos de Software) e design refinado inspirado no estilo retrô/editorial.
-
-A entrega atual contempla a implementação e homologação do **CRUD Completo de Gestão de Clientes**, cobrindo o ciclo de vida cadastral de usuários, regras de negócio de cartões e endereços, validação rigorosa de senhas fortes e governança contábil na distinção entre inativação e exclusão.
+| Camada | Tecnologia | Versão Testada |
+|---|---|---|
+| Runtime Backend | Node.js (ES Modules) | **v20.20.2 LTS** (compatível com `>= 18.x`) |
+| Gerenciador de Pacotes | npm | **v10.8+** |
+| Framework Backend | Express | **v4.22.2** |
+| Frontend | HTML5, CSS3, JavaScript ES6+ | Nativo (Chrome 130+ / Edge / Firefox) |
+| Gráfico Analítico (BI) | Chart.js | **v4.x** (via CDN) |
+| Banco de Dados | PostgreSQL (Supabase) + LocalStore JSON resiliente | **PostgreSQL 16** / `@supabase/supabase-js` **v2.109.0** / `pg` **v8.23.0** |
+| IA Generativa | Google Gemini REST API (`gemini-flash-lite-latest`) + Camada Neural RLHF local | API v1beta |
+| Testes Automatizados E2E | Cypress | **v15.21.1** |
+| Deploy Contínuo | Render (Web Service Node.js) | Branch `main` |
 
 ---
 
-## Como Executar
+## 2. Pré-Requisitos
 
-### 1. Pré-requisitos
-- Node.js instalado (v18+)
+Antes de iniciar, verifique se o **Node.js (v18+ ou v20 LTS)** e o **npm** estão instalados:
 
-### 2. Instalação das Dependências
 ```bash
+node -v
+npm -v
+```
+
+*(Opcional)* Para utilizar banco PostgreSQL/Supabase externo, tenha uma instância PostgreSQL 16 ou projeto gratuito no [Supabase](https://supabase.com) e uma chave gratuita da API Google Gemini gerada em [Google AI Studio](https://aistudio.google.com/apikey).
+
+---
+
+## 3. Passo a Passo para Subir o Ambiente de Desenvolvimento (Ordem Exata)
+
+### Passo 1 — Obter o código e instalar dependências
+
+```bash
+git clone https://github.com/awillian48/e-commerce-de-livros.git
+cd e-commerce-de-livros
 npm install
 ```
 
-### 3. Iniciar o Servidor de Desenvolvimento
+*(Caso tenha recebido o código compactado `.zip`, extraia a pasta, abra o terminal dentro dela e rode `npm install`.)*
+
+### Passo 2 — Configurar variáveis de ambiente (`.env`)
+
+1. Copie o arquivo de modelo `.env.example` para `.env`:
+   - **Windows (PowerShell):**
+     ```powershell
+     Copy-Item .env.example .env
+     ```
+   - **Linux / macOS:**
+     ```bash
+     cp .env.example .env
+     ```
+2. Abra o arquivo `.env` e informe suas credenciais:
+   - `PORT=3000`
+   - `GEMINI_API_KEY=<sua_chave_google_gemini>` *(também pode ser configurada em tempo real pela tela `/admin/ia.html`)*
+   - `SUPABASE_URL` e `SUPABASE_KEY` *(opcionais — se deixados em branco, a aplicação utiliza automaticamente a persistência resiliente local em `src/data/localStore.json` e `src/data/clientes.json` já populada com todos os dados da apresentação).*
+
+> **Segurança:** nunca versionar o arquivo `.env` com credenciais reais. O código-fonte não contém chaves embutidas.
+
+### Passo 3 — Criar e popular o banco de dados
+
+#### Opção A — PostgreSQL / Supabase (Scripts SQL oficiais)
+Execute os scripts na pasta `supabase/` nesta ordem exata no SQL Editor do Supabase ou via `psql`:
+
+1. **Criação das tabelas, chaves, constraints e índices:**
+   ```bash
+   psql "$DATABASE_URL" -f supabase/schema_completo.sql
+   ```
+2. **Carga de dados da apresentação** (6 clientes, 12 livros, estoque, cupons promocionais/troca e 60 pedidos incluindo o período **10/11/2025 a 15/03/2026**):
+   ```bash
+   psql "$DATABASE_URL" -f supabase/carga_dados_apresentacao.sql
+   ```
+
+#### Opção B — Modo Local Resiliente (Zero Configuração)
+Os arquivos `src/data/localStore.json` e `src/data/clientes.json` já vêm pré-carregados com a mesma massa de dados oficial (6 clientes, 12 obras, cupons, 60 pedidos distribuídos de `10/11/2025` a `11/2026` e 26 feedbacks RLHF). Para restaurar a base limpa a qualquer momento com o servidor ligado:
+
 ```bash
-npm run dev
+curl -X DELETE http://localhost:3000/api/checkout/limpeza-testes
 ```
-O servidor iniciará em `http://localhost:3000`.
+
+### Passo 4 — Iniciar a aplicação
+
+```bash
+npm start
+```
+
+A aplicação ficará disponível em:
+- **Vitrine (Perfil Cliente):** `http://localhost:3000/index.html`
+- **Cadastro de Cliente:** `http://localhost:3000/cliente-cadastro.html`
+- **Meus Pedidos & Trocas (Cliente):** `http://localhost:3000/cliente-pedidos.html`
+- **Chatbot IA Generativa (Cliente):** `http://localhost:3000/chatbot.html`
+- **Hub Administrativo (Admin):** `http://localhost:3000/admin/index.html`
+- **Gestão de Pedidos (Admin):** `http://localhost:3000/admin/pedidos.html`
+- **Gestão de Trocas & Emissão de Cupom (Admin):** `http://localhost:3000/admin/trocas.html`
+- **Gráfico de Análise BI (Admin):** `http://localhost:3000/admin/analise.html`
+- **Configuração de IA & Fine-Tuning (Admin):** `http://localhost:3000/admin/ia.html`
 
 ---
 
-## Bateria de Testes Automatizados (Cypress)
+## 4. Execução dos Testes Automatizados
 
-O sistema conta com testes automatizados desenvolvidos em **Cypress** com cobertura de 100% dos requisitos do DRS:
+Com o servidor local rodando (`npm start` em um terminal), execute em outro terminal:
 
-### 1. Execução Interativa via Cypress Desktop App (Recomendado)
-Para abrir a interface gráfica do Cypress:
+### Testes E2E com Cypress (navegador visível)
 ```bash
-npm run test:e2e:open
-```
-1. Selecione **E2E Testing**
-2. Escolha o navegador desejado (Chrome ou Electron)
-3. Clique no arquivo **`crud_cliente.cy.js`**
-4. Todos os 10 testes serão executados com visualização em tempo real.
+# Interface interativa do Cypress (permite selecionar cada spec)
+npm run cypress:open
 
-### 2. Execução Automatizada com Navegador Visível (Headed)
-Executa a suíte E2E automatizada abrindo o navegador com visualização passo a passo:
-```bash
-npm run test:headed
+# Execução direta com navegador visível apontando para localhost:3000
+npx cypress run --headed --spec cypress/e2e/crud_cliente.cy.js --config baseUrl=http://localhost:3000
+npx cypress run --headed --spec cypress/e2e/criacao_pedido.cy.js --config baseUrl=http://localhost:3000
+npx cypress run --headed --spec cypress/e2e/atividade1_ciclo_venda_troca.cy.js --config baseUrl=http://localhost:3000
+npx cypress run --headed --spec cypress/e2e/atividade2_grafico_analise.cy.js --config baseUrl=http://localhost:3000
+npx cypress run --headed --spec cypress/e2e/atividade3_chatbot_ia.cy.js --config baseUrl=http://localhost:3000
 ```
 
-### 3. Execução em Linha de Comando (Headless / CI)
-Executa todos os testes no terminal com relatório detalhado de status e tempo:
+### Testes E2E em modo headless (terminal)
 ```bash
-npm run test:e2e
+npm run test:atividade1:local
+npm run test:atividade2:local
+npm run test:atividade3:local
 ```
 
-### 4. Gravação no Cypress Cloud
-Envia a execução para o painel de monitoramento do Cypress Cloud:
+### Suíte de Guardrails Severos do Chatbot IA (50 cenários adversariais)
 ```bash
-npm run test:record
+node scripts/testar_guardrails_48_cenarios.mjs
 ```
 
 ---
 
-## Cobertura de Requisitos do DRS
+## 5. Instruções de Deploy em Produção (Render)
 
-| Requisito | Descrição | Status |
-| :--- | :--- | :---: |
-| **RF0021** | Cadastrar cliente com dados pessoais e coleções associadas | Aprovado (100%) |
-| **RF0022** | Alterar dados do cliente (com CPF imutável) | Aprovado (100%) |
-| **RF0023** | Inativar e reativar cadastro do cliente | Aprovado (100%) |
-| **RF0024** | Consulta de clientes com filtros combinados e isolados | Aprovado (100%) |
-| **RF0025** | Consulta do histórico de transações/pedidos do cliente | Aprovado (100%) |
-| **RF0026** | Cadastro de múltiplos endereços (1:N) com frase identificadora | Aprovado (100%) |
-| **RF0027** | Cadastro de múltiplos cartões (1:N) com bandeira e preferencial | Aprovado (100%) |
-| **RF0028** | Fluxo isolado para alteração exclusiva de senha | Aprovado (100%) |
-| **RN0021/RN0022** | Obrigatoriedade de endereços de Cobrança e Entrega | Aprovado (100%) |
-| **RN0023/RN0024** | Composição detalhada de registros de endereços e cartões | Aprovado (100%) |
-| **RN0025** | Validação de bandeiras homologadas (Visa, Mastercard, Elo, Amex) | Aprovado (100%) |
-| **RN0026** | Telefone composto por Tipo, DDD e Número | Aprovado (100%) |
-| **RN0027** | Ranking do cliente de 1 a 5 estrelas | Aprovado (100%) |
-| **RNF0031/RNF0032** | Senha forte (mín. 8 caracteres, maiúscula, minúscula, especial) e confirmação | Aprovado (100%) |
-| **RNF0033/RNF0035** | Hash criptográfico SHA-256 e código sequencial único `CLI-XXX` | Aprovado (100%) |
-| **Distinção Crítica** | Bloqueio de exclusão física para clientes com pedidos (auditoria fiscal) | Aprovado (100%) |
+1. Crie uma conta em [render.com](https://render.com) e clique em **New -> Web Service**.
+2. Conecte o repositório GitHub `awillian48/e-commerce-de-livros` (branch `main`).
+3. Configure os parâmetros do serviço:
+   - **Environment:** `Node`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+4. Em **Environment -> Environment Variables**, cadastre as chaves reais (sem commitá-las no Git):
+   - `NODE_ENV` = `production`
+   - `GEMINI_API_KEY` = `<sua_chave_google_gemini>`
+   - *(Opcional)* `SUPABASE_URL` e `SUPABASE_KEY`
+5. Clique em **Create Web Service**. A cada novo push na branch `main`, o Render reconstrói e publica automaticamente.
 
 ---
 
-## Documentos do Projeto
+## 6. Estrutura de Diretórios do Projeto
 
-- [Documentação Técnica Completa do CRUD](DOCUMENTACAO_COMPLETA_CRUD_CLIENTE.md)
-- [Roteiro e Estrutura de Apresentação](APRESENTACAO_PPT_LES_2026.md)
-- Documento de Requisitos: `DRS_LES_2_2026.docx`
-- Estimativas do Projeto: `Estimativa - Anderson e João Scandiuzzi.xlsx`
+```text
+ecommerce-livros/
+├── server.js                              # Ponto de entrada HTTP (Express)
+├── package.json                           # Dependências e scripts npm / Cypress
+├── .env.example                           # Modelo de variáveis de ambiente (sem segredos)
+├── README.md                              # Instruções completas de ambiente, banco e deploy
+├── cypress.config.js                      # Configuração do Cypress E2E
+├── src/
+│   ├── app.js                             # Registro de middlewares, estáticos e rotas REST
+│   ├── domain/
+│   │   └── regrasPedido.js                # Regras puras (frete, RN0023-RN0025, RN0033-RN0036)
+│   ├── services/
+│   │   └── recomendacaoIAService.js       # Integração Google Gemini, RLHF, pesos e guardrails 4 camadas
+│   ├── data/
+│   │   ├── supabaseClient.js              # Cliente PostgreSQL/Supabase com circuit-breaker
+│   │   ├── localStore.js / localStore.json# Persistência local resiliente pré-carregada
+│   │   ├── clientes.json                  # Base cadastral dos clientes
+│   │   ├── clienteRepository.js           # Repositório de clientes (CDU02)
+│   │   ├── livroRepository.js             # Repositório de catálogo e estoque
+│   │   ├── pedidoRepository.js            # Repositório transacional de pedidos (CDU03)
+│   │   ├── vendaRepository.js             # Repositório de vendas, trocas, cupons e BI
+│   │   └── logRepository.js               # Log de auditoria (RNF0012)
+│   └── routes/                            # Controllers REST Express (clientes, checkout, pedidos, trocas, analise, chatbot...)
+├── public/                                # Frontend completo (HTML5, CSS3, JS ES6+) — Loja Cliente e Admin Control Center
+├── supabase/
+│   ├── schema_completo.sql                # DDL completo de criação das tabelas PostgreSQL
+│   └── carga_dados_apresentacao.sql       # DML completo de carga (clientes, livros, cupons e pedidos 10/11/2025..11/2026)
+├── cypress/e2e/                           # Suítes E2E automatizadas (CRUD, Pedidos, Atividades 1, 2 e 3)
+└── scripts/
+    └── testar_guardrails_48_cenarios.mjs  # Suíte de validação de 50 cenários de guardrails e IA
+```

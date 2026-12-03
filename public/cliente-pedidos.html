@@ -46,14 +46,22 @@
   </header>
 
   <main class="container" style="max-width: 950px; margin-top: 25px;">
-    <!-- Barra Superior de Navegação por Abas (Tab Pattern) -->
-    <div style="display: flex; gap: 10px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 25px;">
-      <a href="cliente-pedidos.html" style="background: var(--palette-navy-dark); color: white; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.88rem;">
-        Histórico de Pedidos & Trocas
-      </a>
-      <a href="cliente-cadastro.html" style="background: #f1f5f9; color: #475569; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; border: 1px solid #cbd5e1;">
-        Meus Dados Cadastrais
-      </a>
+    <!-- Barra Superior de Navegação por Abas (Tab Pattern) + Seletor de Cliente -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 25px;">
+      <div style="display: flex; gap: 10px;">
+        <a href="cliente-pedidos.html" style="background: var(--palette-navy-dark); color: white; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.88rem;">
+          Histórico de Pedidos & Trocas
+        </a>
+        <a href="cliente-cadastro.html" style="background: #f1f5f9; color: #475569; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; border: 1px solid #cbd5e1;">
+          Meus Dados Cadastrais
+        </a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <label for="select-cliente-pedidos" style="font-size: 0.82rem; font-weight: 700; color: #334155;">Cliente Ativo:</label>
+        <select id="select-cliente-pedidos" style="padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; color: #0f172a; background: #ffffff; max-width: 270px;">
+          <option value="CLI-001">Machado de Assis (CLI-001)</option>
+        </select>
+      </div>
     </div>
 
     <h3 class="section-title" style="margin-bottom: 15px;">Acompanhamento de Pedidos & Solicitação de Troca</h3>
@@ -108,6 +116,11 @@
               <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: #334155; font-weight: 500;">
                 <input type="radio" name="escopoTroca" id="escopo-total" value="TOTAL"> Trocar Compra Inteira
               </label>
+            </div>
+            <div id="box-qtd-troca" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; display: flex; align-items: center; gap: 10px;">
+              <label for="input-qtd-troca" style="font-weight: 600; color: #1e293b;">Quantidade de unidades para troca:</label>
+              <input type="number" id="input-qtd-troca" min="1" max="1" value="1" style="width: 72px; padding: 5px 8px; border: 1px solid #94a3b8; border-radius: 4px; font-weight: 700; text-align: center;">
+              <span id="lbl-qtd-max-troca" style="font-size: 0.8rem; color: #64748b;">(de 1 unidade comprada)</span>
             </div>
           </div>
           <div>

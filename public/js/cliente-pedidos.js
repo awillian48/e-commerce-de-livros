@@ -6,9 +6,54 @@
 let pedidosCache = [];
 let itemEmTrocaContexto = null;
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  await carregarSeletorClientesPedidos();
+  configurarEscopoTrocaRadios();
   carregarDadosCliente();
 });
+
+async function carregarSeletorClientesPedidos() {
+  const sel = document.getElementById('select-cliente-pedidos');
+  if (!sel) return;
+  try {
+    const res = await fetch('/api/checkout/clientes');
+    if (res.ok) {
+      const lista = await res.json();
+      if (Array.isArray(lista) && lista.length > 0) {
+        sel.innerHTML = '';
+        lista.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.codigo || c.id;
+          opt.textContent = `${c.nome} (${c.codigo || c.id})`;
+          sel.appendChild(opt);
+        });
+      }
+    }
+  } catch (e) {
+    console.warn('Erro ao listar clientes no portal de pedidos:', e);
+  }
+
+  const ativo = localStorage.getItem('alexandria:cliente_codigo') || 'CLI-001';
+  if (sel.querySelector(`option[value="${ativo}"]`)) {
+    sel.value = ativo;
+  }
+  sel.addEventListener('change', () => {
+    localStorage.setItem('alexandria:cliente_codigo', sel.value);
+    carregarDadosCliente();
+  });
+}
+
+function configurarEscopoTrocaRadios() {
+  const radioItem = document.getElementById('escopo-item');
+  const radioTotal = document.getElementById('escopo-total');
+  const boxQtd = document.getElementById('box-qtd-troca');
+  const atualizarVisibilidade = () => {
+    if (!boxQtd) return;
+    boxQtd.style.display = (radioItem && radioItem.checked && itemEmTrocaContexto?.idItem !== 'TODOS') ? 'flex' : 'none';
+  };
+  if (radioItem) radioItem.addEventListener('change', atualizarVisibilidade);
+  if (radioTotal) radioTotal.addEventListener('change', atualizarVisibilidade);
+}
 
 async function carregarDadosCliente() {
   const clienteCodigo = localStorage.getItem('alexandria:cliente_codigo') || 'CLI-001';
@@ -154,10 +199,11 @@ function renderizarHistoricoPedidos(pedidos) {
 
       let acaoItemHtml = '';
       if (isEntregue) {
+        const tituloEscapado = String(item.titulo_livro || item.titulo || 'Obra').replace(/'/g, "\\'");
         acaoItemHtml = `
           <button type="button" 
                   class="btn-solicitar-troca btn-tbl btn-tbl-outline" 
-                  onclick="abrirModalTroca('${pedido.id}', '${item.livro_id || item.livroId}', '${item.titulo_livro || item.titulo}')"
+                  onclick="abrirModalTroca('${pedido.id}', '${item.livro_id || item.livroId}', '${tituloEscapado}', ${Number(item.quantidade || 1)}, ${precoUnit})"
                   style="border-color: #d97706; color: #b45309; padding: 4px 10px; border-radius: 4px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">
             Solicitar Troca (RF0040)
           </button>
@@ -251,23 +297,38 @@ function tentarTrocaNaoEntregue(idPedido, statusAtual) {
   console.warn(msg);
 }
 
-function abrirModalTroca(idPedido, idItem, tituloLivro) {
-  itemEmTrocaContexto = { idPedido, idItem, tituloLivro };
+function abrirModalTroca(idPedido, idItem, tituloLivro, qtdComprada = 1, precoUnitario = 0) {
+  const qtdMax = Math.max(1, Number(qtdComprada || 1));
+  itemEmTrocaContexto = { idPedido, idItem, tituloLivro, qtdComprada: qtdMax, precoUnitario: Number(precoUnitario || 0) };
 
   const elNome = document.getElementById('troca-nome-livro');
   const elNum = document.getElementById('troca-num-pedido');
   const modal = document.getElementById('modal-solicitar-troca');
+  const inputQtd = document.getElementById('input-qtd-troca');
+  const lblQtdMax = document.getElementById('lbl-qtd-max-troca');
+  const boxQtd = document.getElementById('box-qtd-troca');
 
   if (elNome) elNome.textContent = tituloLivro;
   if (elNum) elNum.textContent = '#' + idPedido;
 
-  // Se clicou em "Trocar compra inteira", marca o rádio TOTAL
+  if (inputQtd) {
+    inputQtd.min = '1';
+    inputQtd.max = String(qtdMax);
+    inputQtd.value = '1';
+  }
+  if (lblQtdMax) {
+    lblQtdMax.textContent = `(de ${qtdMax} ${qtdMax === 1 ? 'unidade comprada' : 'unidades compradas'})`;
+  }
+
+  // Se clicou em "Trocar compra inteira", marca o rádio TOTAL e oculta seletor unitário
   const radioTotal = document.getElementById('escopo-total');
   const radioItem = document.getElementById('escopo-item');
   if (idItem === 'TODOS') {
     if (radioTotal) radioTotal.checked = true;
+    if (boxQtd) boxQtd.style.display = 'none';
   } else {
     if (radioItem) radioItem.checked = true;
+    if (boxQtd) boxQtd.style.display = 'flex';
   }
 
   if (modal) modal.style.display = 'flex';
@@ -290,6 +351,11 @@ if (formTroca) {
     const descricao = document.getElementById('textarea-descricao-troca').value.trim();
     const escopoEl = document.querySelector('input[name="escopoTroca"]:checked');
     const escopo = escopoEl ? escopoEl.value : 'ITEM';
+    const inputQtd = document.getElementById('input-qtd-troca');
+    const qtdSolicitada = Math.min(
+      itemEmTrocaContexto.qtdComprada || 1,
+      Math.max(1, parseInt(inputQtd?.value || '1', 10) || 1)
+    );
 
     if (!motivo) {
       alert('Por favor, informe o motivo da troca.');
@@ -305,6 +371,17 @@ if (formTroca) {
         descricao,
         tipo: escopo
       };
+
+      if (escopo === 'ITEM' && itemEmTrocaContexto.idItem && itemEmTrocaContexto.idItem !== 'TODOS') {
+        payload.itens = [
+          {
+            livro_id: itemEmTrocaContexto.idItem,
+            titulo_livro: itemEmTrocaContexto.tituloLivro,
+            quantidade: qtdSolicitada,
+            preco_unitario: itemEmTrocaContexto.precoUnitario
+          }
+        ];
+      }
 
       const res = await fetch('/api/trocas/solicitar', {
         method: 'POST',

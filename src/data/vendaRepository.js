@@ -135,6 +135,13 @@ export async function autorizarTroca(trocaId) {
 }
 
 /**
+ * Administrador nega a solicitação de troca com justificativa e notificação ao cliente
+ */
+export async function negarTroca(trocaId, motivo) {
+  return localStore.negarTroca(trocaId, motivo);
+}
+
+/**
  * RF0043, RN0042, RF0044, RF0054: Confirmar recebimento dos itens, reentrar no estoque e emitir cupom de troca
  */
 export async function confirmarRecebimentoTroca(trocaId) {

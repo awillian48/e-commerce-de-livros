@@ -2,7 +2,7 @@
 -- LIVRARIA ALEXANDRIA - SCHEMA COMPLETO RELACIONAL (POSTGRESQL / SUPABASE)
 -- Rastreabilidade Total: DRS_LES_2_2026 & CDU03 - Gestão de Vendas
 -- Disciplina: Laboratório de Engenharia de Software (LES 2026)
--- Autores: Anderson Barros & João Pedro Scandiuzzi
+-- Autor: Anderson Barros
 -- Repositório: awillian48/e-commerce-de-livros
 -- ============================================================================
 
