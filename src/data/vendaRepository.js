@@ -451,7 +451,7 @@ export async function autorizarTroca(trocaId) {
   const troca = await buscarTrocaSupabase(trocaId);
   if (!troca) throw new Error(`Solicitação de troca ${trocaId} não encontrada.`);
 
-  const codigoPostagem = 'POST-REV-' + String(Date.now()).slice(-6);
+  const codigoPostagem = 'PAC-REV-' + String(Date.now()).slice(-6);
   const agora = new Date().toISOString();
 
   const { error: errUpd } = await supabase
@@ -575,8 +575,10 @@ export async function confirmarRecebimentoTroca(trocaId) {
       }));
 
   let totalCentavos = 0;
+  let itensReentrados = 0;
   for (const it of itensTroca) {
-    totalCentavos += Math.round(Number(it.preco_unitario || 0) * 100) * Number(it.quantidade || 1);
+    const qtdItem = Number(it.quantidade || 1);
+    totalCentavos += Math.round(Number(it.preco_unitario || 0) * 100) * qtdItem;
 
     // RF0054: Reentrada exata no estoque real do Supabase
     if (it.retornar_ao_estoque && it.livro_id) {
@@ -587,12 +589,13 @@ export async function confirmarRecebimentoTroca(trocaId) {
         .maybeSingle();
 
       if (estAtual) {
-        const novaQtd = Number(estAtual.quantidade || 0) + Number(it.quantidade || 1);
+        const novaQtd = Number(estAtual.quantidade || 0) + qtdItem;
         const novoSt = calcularStatusEstoque(novaQtd, estAtual.estoque_minimo);
         await supabase
           .from('estoque')
           .update({ quantidade: novaQtd, status: novoSt, updated_at: new Date().toISOString() })
           .eq('livro_id', it.livro_id);
+        itensReentrados += qtdItem;
       }
     }
   }
@@ -658,7 +661,7 @@ export async function confirmarRecebimentoTroca(trocaId) {
   }]);
 
   const atualizada = await buscarTrocaSupabase(troca.id);
-  return { troca: normalizarTrocaSupabase(atualizada), cupomGerado, notificacao };
+  return { troca: normalizarTrocaSupabase(atualizada), cupomGerado, notificacao, itensReentrados };
 }
 
 export async function atualizarStatusTroca(trocaId, novoStatus) {

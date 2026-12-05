@@ -17,14 +17,14 @@
 // ============================================================================
 // CONTROLE DE VELOCIDADE E FOCO VISUAL PARA DEMONSTRAÇÃO (SLOW MOTION + HUD)
 // ============================================================================
-const PAUSA_DEMO = 1500;        // Pausa após cliques, selects, checks e navegação (1.5s)
-const PAUSA_DIGITACAO = 1100;   // Pausa após digitação de cada campo (1.1s)
-const PAUSA_LIMPEZA = 350;      // Pausa após clear()
-const PAUSA_FIM_CENARIO = 1800; // Pausa ao final de cada cenário para leitura do gráfico
+const PAUSA_DEMO = 350;        // Pausa após cliques, selects, checks e navegação (0.35s)
+const PAUSA_DIGITACAO = 250;   // Pausa após digitação de cada campo (0.25s)
+const PAUSA_LIMPEZA = 100;     // Pausa após clear()
+const PAUSA_FIM_CENARIO = 500; // Pausa ao final de cada cenário para leitura do gráfico
 
-// Digitação visível caractere por caractere (90ms entre teclas)
+// Digitação visível caractere por caractere (20ms entre teclas)
 Cypress.Keyboard.defaults({
-  keystrokeDelay: 90
+  keystrokeDelay: 20
 });
 
 let cenarioAtualTitulo = 'Atividade 2';
@@ -312,7 +312,7 @@ describe('Atividade 2: Análise Gráfica por Categoria de Produtos (RF0055, RNF0
     cy.get('#select-perfil-acesso').select('CLIENTE');
     cy.get('#painel-acesso-negado').should('be.visible').and('contain', 'Acesso Negado (403 Forbidden)');
     cy.get('#conteudo-analitico-admin').should('not.be.visible');
-    cy.wait(1200);
+    cy.wait(400);
 
     cy.get('#painel-acesso-negado button').click();
     cy.get('#conteudo-analitico-admin').should('be.visible');

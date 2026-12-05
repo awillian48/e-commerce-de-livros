@@ -19,14 +19,14 @@
 // ============================================================================
 // CONTROLE DE VELOCIDADE E FOCO VISUAL PARA DEMONSTRAÇÃO (SLOW MOTION + HUD)
 // ============================================================================
-const PAUSA_DEMO = 1500;       // Pausa após cliques, selects, checks e navegação (1.5s)
-const PAUSA_DIGITACAO = 1100;  // Pausa após digitação de cada campo (1.1s)
-const PAUSA_LIMPEZA = 350;     // Pausa após clear()
-const PAUSA_FIM_CENARIO = 1800; // Pausa ao final de cada cenário para leitura do resultado
+const PAUSA_DEMO = 350;        // Pausa após cliques, selects, checks e navegação (0.35s)
+const PAUSA_DIGITACAO = 250;   // Pausa após digitação de cada campo (0.25s)
+const PAUSA_LIMPEZA = 100;     // Pausa após clear()
+const PAUSA_FIM_CENARIO = 500; // Pausa ao final de cada cenário para leitura do resultado
 
-// Digitação visível caractere por caractere (90ms entre teclas)
+// Digitação visível caractere por caractere (20ms entre teclas)
 Cypress.Keyboard.defaults({
-  keystrokeDelay: 90
+  keystrokeDelay: 20
 });
 
 let cenarioAtualTitulo = 'Atividade 1';
@@ -229,7 +229,7 @@ describe('Atividade 1: Caso de Uso de Venda Ponta a Ponta (DRS LES 2026)', () =>
     cy.get('#container-erros-pagamento').should('be.visible');
     cy.get('#erros-pagamento').should('contain', 'RN0034');
     cy.get('#btn-finalizar-compra').should('be.disabled');
-    cy.wait(1200);
+    cy.wait(400);
 
     // Corrige para valor válido respeitando o mínimo (R$ 30,00 no Cartão 2)
     cy.get('#input-valor-cartao2').clear().type('30.00').trigger('input').trigger('change').trigger('blur');
@@ -312,40 +312,52 @@ describe('Atividade 1: Caso de Uso de Venda Ponta a Ponta (DRS LES 2026)', () =>
     cy.request('GET', '/api/livros/LIV-001').then((respLivroAntes) => {
       const estoqueAntes = respLivroAntes.body.estoque;
 
-      cy.request({
-        method: 'POST',
-        url: '/api/pedidos',
-        body: {
-          clienteId: 'CLI-001',
-          enderecoId: 'end-1',
-          simularReprovacao: true,
-          itens: [
-            {
-              livroId: 'LIV-001',
-              quantidade: 1,
-              precoUnitario: 45.90
-            }
-          ],
-          cartoes: [
-            {
-              id: 'card-1',
-              valor: 57.85
-            }
-          ]
-        }
-      }).then((resp) => {
-        expect(resp.status).to.eq(201);
-        expect(resp.body.pedido.status).to.eq('REPROVADA');
-        expect(resp.body.aprovado).to.eq(false);
+      cy.request('GET', '/api/checkout/cliente/CLI-001').then((respCli) => {
+        const endId = respCli.body.enderecos[0].id;
+        const cardId = respCli.body.cartoes[0].id;
 
-        // Exibe visualmente o pedido REPROVADO no Painel do Administrador e o Estoque intacto
-        cy.visit('/admin/pedidos.html');
-        cy.get('#tabela-pedidos-body', { timeout: 8000 }).should('contain', 'REPROVADA');
-        cy.wait(1200);
+        cy.request('POST', '/api/checkout/frete', {
+          enderecoId: endId,
+          itens: [{ livroId: 'LIV-001', quantidade: 1 }]
+        }).then((respFrete) => {
+          const valorTotal = Number((45.90 + Number(respFrete.body.valor)).toFixed(2));
 
-        cy.visit('/admin/estoque.html');
-        cy.request('GET', '/api/livros/LIV-001').then((respLivroDepois) => {
-          expect(respLivroDepois.body.estoque).to.deep.equal(estoqueAntes);
+          cy.request({
+            method: 'POST',
+            url: '/api/pedidos',
+            body: {
+              clienteId: 'CLI-001',
+              enderecoId: endId,
+              simularReprovacao: true,
+              itens: [
+                {
+                  livroId: 'LIV-001',
+                  quantidade: 1,
+                  precoUnitario: 45.90
+                }
+              ],
+              cartoes: [
+                {
+                  id: cardId,
+                  valor: valorTotal
+                }
+              ]
+            }
+          }).then((resp) => {
+            expect(resp.status).to.eq(201);
+            expect(resp.body.pedido.status).to.eq('REPROVADA');
+            expect(resp.body.aprovado).to.eq(false);
+
+            // Exibe visualmente o pedido REPROVADO no Painel do Administrador e o Estoque intacto
+            cy.visit('/admin/pedidos.html');
+            cy.get('#tabela-pedidos-body', { timeout: 8000 }).should('contain', 'REPROVADA');
+            cy.wait(400);
+
+            cy.visit('/admin/estoque.html');
+            cy.request('GET', '/api/livros/LIV-001').then((respLivroDepois) => {
+              expect(respLivroDepois.body.estoque).to.deep.equal(estoqueAntes);
+            });
+          });
         });
       });
     });
@@ -382,7 +394,7 @@ describe('Atividade 1: Caso de Uso de Venda Ponta a Ponta (DRS LES 2026)', () =>
       const btnDespachar = $body.find('.btn-despachar-pedido').first();
       if (btnDespachar.length > 0) {
         cy.wrap(btnDespachar).click();
-        cy.wait(1000);
+        cy.wait(350);
       }
     });
 
@@ -391,7 +403,7 @@ describe('Atividade 1: Caso de Uso de Venda Ponta a Ponta (DRS LES 2026)', () =>
       const btnConfirmar = $body.find('.btn-confirmar-entrega').first();
       if (btnConfirmar.length > 0) {
         cy.wrap(btnConfirmar).click();
-        cy.wait(1000);
+        cy.wait(350);
       }
     });
 
@@ -477,7 +489,7 @@ describe('Atividade 1: Caso de Uso de Venda Ponta a Ponta (DRS LES 2026)', () =>
         // Visualiza no Painel de Trocas do Administrador (EM TROCA)
         cy.visit('/admin/trocas.html');
         cy.contains('EM TROCA').should('be.visible');
-        cy.wait(1200);
+        cy.wait(400);
 
         // 2. Administrador autoriza a troca (RF0041, RNF0046)
         cy.request({
@@ -492,7 +504,7 @@ describe('Atividade 1: Caso de Uso de Venda Ponta a Ponta (DRS LES 2026)', () =>
           // Visualiza status TROCA AUTORIZADA no Admin
           cy.visit('/admin/trocas.html');
           cy.contains('TROCA AUTORIZADA').should('be.visible');
-          cy.wait(1200);
+          cy.wait(400);
 
           // 3. Administrador confirma o recebimento dos itens (RF0043, RN0042)
           cy.request({
@@ -507,7 +519,7 @@ describe('Atividade 1: Caso de Uso de Venda Ponta a Ponta (DRS LES 2026)', () =>
             // Visualiza status TROCADO no Admin e notificação/cupom no Portal do Cliente
             cy.visit('/admin/trocas.html');
             cy.contains('TROCADO').should('be.visible');
-            cy.wait(1200);
+            cy.wait(400);
 
             cy.visit('/cliente-pedidos.html', {
               onBeforeLoad(win) {

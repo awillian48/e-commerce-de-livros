@@ -14,9 +14,9 @@
  * ============================================================================
  */
 
-const PAUSA_DEMO = 1500;
-const PAUSA_DIGITACAO = 1100;
-const PAUSA_FIM_CENARIO = 1800;
+const PAUSA_DEMO = 400;
+const PAUSA_DIGITACAO = 250;
+const PAUSA_FIM_CENARIO = 500;
 
 function mostrarBannerPassos(win, titulo, subtitulo) {
   let banner = win.document.getElementById('cypress-demo-hud');
@@ -86,7 +86,7 @@ describe('Atividade 3 — Chatbot de Recomendação Personalizada com IA Generat
 
     // Clica no atalho de Recomendação Personalizada no Chat
     cy.get('#btn-cenario-recomendacao').then(($btn) => destacarElemento($btn));
-    cy.wait(500);
+    cy.wait(200);
     cy.get('#btn-cenario-recomendacao').click();
     cy.wait(PAUSA_DEMO);
 
@@ -131,7 +131,7 @@ describe('Atividade 3 — Chatbot de Recomendação Personalizada com IA Generat
     cy.get('#chat-input')
       .then(($in) => destacarElemento($in))
       .clear()
-      .type('Buscar livros sobre Engenharia de Software e Arquitetura Limpa no acervo', { delay: 40 });
+      .type('Buscar livros sobre Engenharia de Software e Arquitetura Limpa no acervo', { delay: 12 });
     cy.wait(PAUSA_DIGITACAO);
     cy.get('#btn-enviar-chat').click();
     cy.wait(PAUSA_DEMO);
@@ -188,7 +188,7 @@ describe('Atividade 3 — Chatbot de Recomendação Personalizada com IA Generat
 
     // Clica no botão "👍 Útil" da resposta gerada
     cy.get('.btn-feedback-util', { timeout: 15000 }).last().then(($btn) => destacarElemento($btn));
-    cy.wait(500);
+    cy.wait(200);
     cy.get('.btn-feedback-util', { timeout: 15000 }).last().click();
     cy.wait(PAUSA_DEMO);
 
