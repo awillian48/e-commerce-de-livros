@@ -12,13 +12,14 @@ import { getSupabase } from './supabaseClient.js';
  */
 const ARQUIVO_LOG = path.resolve('logs', 'transacoes.log');
 
-function normalizar({ usuario, operacao, entidade, registroId, detalhes }) {
+function normalizar({ usuario, operacao, entidade, registroId, registro_id, detalhes }) {
+  const reg = registroId !== undefined && registroId !== null ? registroId : registro_id;
   return {
     data_hora: new Date().toISOString(),
     usuario: String(usuario || 'sistema'),
     operacao: String(operacao),
     entidade: String(entidade),
-    registro_id: registroId === undefined || registroId === null ? null : String(registroId),
+    registro_id: reg === undefined || reg === null ? null : String(reg),
     detalhes: detalhes ?? null
   };
 }
@@ -37,7 +38,7 @@ export async function registrarLogs(entradas) {
   const supabase = getSupabase();
   if (supabase) {
     const { error } = await supabase.from('logs_transacao').insert(registros);
-    if (error) console.warn('Falha ao gravar log no banco (execute supabase/migracao_pedido.sql):', error.message);
+    if (error) console.warn('[SUPABASE] Falha ao gravar log no banco:', error.message);
   }
 }
 
