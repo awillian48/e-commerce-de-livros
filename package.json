@@ -6,23 +6,12 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test:e2e:open": "cypress open",
     "cypress:open": "cypress open",
-    "test:headed": "cypress run --headed --no-runner-ui",
-    "test:pedido": "cypress run --spec cypress/e2e/criacao_pedido.cy.js",
-    "test:atividade1": "cypress run --spec cypress/e2e/atividade1_ciclo_venda_troca.cy.js",
-    "test:atividade2": "cypress run --spec cypress/e2e/atividade2_grafico_analise.cy.js",
-    "test:atividade3": "cypress run --spec cypress/e2e/atividade3_chatbot_ia.cy.js",
-    "test:atividade1:headed": "cypress run --headed --spec cypress/e2e/atividade1_ciclo_venda_troca.cy.js",
-    "test:atividade2:headed": "cypress run --headed --spec cypress/e2e/atividade2_grafico_analise.cy.js",
-    "test:atividade3:headed": "cypress run --headed --spec cypress/e2e/atividade3_chatbot_ia.cy.js",
-    "test:atividade1:local": "cypress run --spec cypress/e2e/atividade1_ciclo_venda_troca.cy.js --config baseUrl=http://localhost:3000",
-    "test:atividade2:local": "cypress run --spec cypress/e2e/atividade2_grafico_analise.cy.js --config baseUrl=http://localhost:3000",
-    "test:atividade3:local": "cypress run --spec cypress/e2e/atividade3_chatbot_ia.cy.js --config baseUrl=http://localhost:3000",
-    "test:local": "cypress run --config baseUrl=http://localhost:3000",
-    "test:e2e": "cypress run",
-    "test:pedido:render": "cypress run --spec cypress/e2e/criacao_pedido.cy.js --config baseUrl=https://e-commerce-de-livros.onrender.com",
-    "test:pedido:local": "cypress run --spec cypress/e2e/criacao_pedido.cy.js --config baseUrl=http://localhost:3000"
+    "test:e2e": "cypress run --config baseUrl=http://localhost:3000",
+    "test:clientes": "cypress run --headed --spec cypress/e2e/crud_cliente.cy.js --config baseUrl=http://localhost:3000",
+    "test:atividade1": "cypress run --headed --spec cypress/e2e/atividade1_ciclo_venda_troca.cy.js --config baseUrl=http://localhost:3000",
+    "test:atividade2": "cypress run --headed --spec cypress/e2e/atividade2_grafico_analise.cy.js --config baseUrl=http://localhost:3000",
+    "test:atividade3": "cypress run --headed --spec cypress/e2e/atividade3_chatbot_ia.cy.js --config baseUrl=http://localhost:3000"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.109.0",

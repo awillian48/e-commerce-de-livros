@@ -402,9 +402,89 @@
         "bandeira": "VISA",
         "cvv": "111",
         "preferencial": true
+      },
+      {
+        "id": "50390b42-504f-42ac-bec0-b108b7bbd5a5",
+        "numero": "4004400440044005",
+        "nomeImpresso": "Nderson",
+        "bandeira": "VISA",
+        "cvv": "111",
+        "preferencial": false,
+        "no_perfil": true
+      },
+      {
+        "id": "5cefc01a-4f5f-41f9-bcec-24ea3ff400ff",
+        "numero": "4004400440044006",
+        "nomeImpresso": "ANderson",
+        "bandeira": "VISA",
+        "cvv": "111",
+        "preferencial": false,
+        "no_perfil": true
       }
     ],
     "transacoes": [],
     "uuid": "a968965d-b8bd-4f50-9592-7229ae256960"
+  },
+  {
+    "id": "CLI-008",
+    "uuid": "3adbe6ce-3ba7-4efc-bd07-b447e060e072",
+    "codigo": "CLI-008",
+    "nome": "Monteiro Lobato",
+    "cpf": "445.678.901-83",
+    "email": "lobato@alexandria.com.br",
+    "senhaHash": "6e26856b0e136098b9a3e796be0c6cfc92a93e6ad3a030df578517dfc8315c71",
+    "telefone": {
+      "tipo": "CELULAR",
+      "ddd": "11",
+      "numero": "99887-7665"
+    },
+    "dataNascimento": "1882-04-18",
+    "genero": "Masculino",
+    "ranking": 1,
+    "status": "ATIVO",
+    "enderecos": [
+      {
+        "id": "cb5adf6c-e711-4ca9-8077-fefa49d7fa2f",
+        "fraseIdentificadora": "Casa Taubaté",
+        "tipoResidencia": "Casa",
+        "tipoLogradouro": "Rua",
+        "logradouro": "RUa visconde de sabugosa",
+        "numero": "205",
+        "bairro": "Centro",
+        "cep": "12010-000",
+        "cidade": "Taubaté",
+        "estado": "SP",
+        "pais": "Brasil",
+        "observacoes": "",
+        "finalidade": "AMBOS"
+      }
+    ],
+    "cartoes": [
+      {
+        "id": "19c2aacb-2b15-4acc-903f-bfdc2e7e09ed",
+        "numero": "4111 2222 3333 4441",
+        "nomeImpresso": "MONTEIRO LOBATO",
+        "bandeira": "VISA",
+        "cvv": "111",
+        "preferencial": true
+      },
+      {
+        "numero": "5500 1111 2222 3332",
+        "nomeImpresso": "MONTEIRO LOBATO",
+        "bandeira": "MASTERCARD",
+        "cvv": "222",
+        "preferencial": false,
+        "id": "00d8da63-a9ed-46ab-a1c8-68c990f67c15"
+      },
+      {
+        "numero": "6362 9700 1111 2223",
+        "nomeImpresso": "MONTEIRO LOBATO",
+        "bandeira": "ELO",
+        "cvv": "333",
+        "preferencial": false,
+        "id": "9ea2ccda-46b8-4d51-bbaf-b2aeb7069ec3"
+      }
+    ],
+    "transacoes": []
   }
 ]

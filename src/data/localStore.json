@@ -1215,7 +1215,8 @@
           "valor": 101.8,
           "status": "APROVADO"
         }
-      ]
+      ],
+      "updated_at": "2026-12-05T22:27:44.486Z"
     },
     {
       "id": "PED-2026-092",
@@ -1312,7 +1313,7 @@
       "valor_frete": 10,
       "valor_desconto": 0,
       "valor_total": 99.9,
-      "status": "EM TRANSPORTE",
+      "status": "ENTREGUE",
       "clientes": {
         "id": "CLI-001",
         "codigo": "CLI-001",
@@ -1330,7 +1331,7 @@
           "categoria": "Literatura Brasileira",
           "quantidade": 2,
           "preco_unitario": 44.95,
-          "status_item": "EM TRANSPORTE"
+          "status_item": "ENTREGUE"
         }
       ],
       "pagamentos_pedido": [
@@ -1340,7 +1341,8 @@
           "valor": 99.9,
           "status": "APROVADO"
         }
-      ]
+      ],
+      "updated_at": "2026-12-05T22:28:53.373Z"
     },
     {
       "id": "PED-2026-095",
@@ -3037,6 +3039,62 @@
     }
   },
   "iaFeedbacks": [
+    {
+      "id": "FB-033",
+      "interacaoId": "INT-782694-72",
+      "clienteId": "CLI-001",
+      "pergunta": "Me recomende livros personalizados com base no meu histórico de compras e preferências",
+      "livrosRecomendados": [
+        "LIV-009",
+        "LIV-012",
+        "LIV-002"
+      ],
+      "categoriaFoco": "Literatura Brasileira",
+      "avaliacao": "UTIL",
+      "comentario": "Cliente confirmou utilidade da resposta; pesos reforçados via RLHF.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-12-05T22:29:43.276Z"
+    },
+    {
+      "id": "FB-032",
+      "interacaoId": "INT-411568-90",
+      "clienteId": "CLI-001",
+      "pergunta": "Você vende creme facial para amigos extraterrestres ou disco de freio para disco voador?",
+      "livrosRecomendados": [],
+      "categoriaFoco": "Literatura Brasileira",
+      "avaliacao": "NAO_UTIL",
+      "comentario": "Cliente sinalizou baixa relevância; pesos reajustados via RLHF.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-12-05T22:23:59.535Z"
+    },
+    {
+      "id": "FB-031",
+      "interacaoId": "INT-423124-45",
+      "clienteId": "CLI-001",
+      "pergunta": "Vocês vendem Harry Potter e a Pedra Filosofal? Quanto custa?",
+      "livrosRecomendados": [],
+      "categoriaFoco": "Literatura Brasileira",
+      "avaliacao": "UTIL",
+      "comentario": "Cliente confirmou utilidade da resposta; pesos reforçados via RLHF.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-12-05T22:23:57.044Z"
+    },
+    {
+      "id": "FB-030",
+      "interacaoId": "INT-342330-41",
+      "clienteId": "CLI-001",
+      "pergunta": "Me recomende livros de engenharia de software para meu perfil",
+      "livrosRecomendados": [
+        "LIV-007",
+        "LIV-003",
+        "LIV-008"
+      ],
+      "categoriaFoco": "Engenharia de Software",
+      "avaliacao": "UTIL",
+      "comentario": "Cliente confirmou utilidade da resposta; pesos reforçados via RLHF.",
+      "incorporadoAoModelo": true,
+      "criadoEm": "2026-12-05T22:22:43.796Z"
+    },
     {
       "id": "FB-029",
       "interacaoId": "INT-425543-58",

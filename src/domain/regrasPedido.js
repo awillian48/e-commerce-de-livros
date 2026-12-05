@@ -1,9 +1,7 @@
 /**
  * Regras de negócio puras (sem acesso a banco) da CRIAÇÃO DE PEDIDO.
- * Fonte única da verdade: usada pelo cálculo de frete, pela validação de
- * endereço/cartão/pagamento (prévia no checkout) e pela finalização da compra.
- *
- * Referências do DRS_LES_2_2026:
+ * usada pelo cálculo de frete, pela validação de endereço/cartão/pagamento (prévia no checkout) e pela finalização da compra.
+ * Referências do DRS:
  *   RF0034 (frete) · RN0023 (endereço) · RN0024/RN0025 (cartão)
  *   RN0033 · RN0034 · RN0035 · RN0036 (regras de pagamento)
  *
@@ -192,7 +190,7 @@ export function validarPagamento({ totalCentavos, cupons = [], cartoes = [] }) {
       if (somaCupons - c.valorCentavos >= totalCentavos) {
         erros.push(
           `RN0036: o cupom ${c.codigo} (${formatarMoeda(c.valorCentavos)}) é desnecessário — ` +
-            'os demais cupons já cobrem o valor da compra.'
+          'os demais cupons já cobrem o valor da compra.'
         );
       }
     });

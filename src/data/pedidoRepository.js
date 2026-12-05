@@ -398,7 +398,7 @@ async function resolverEndereco(cliente, entrada) {
           cli.enderecos.push(novoEnd);
           salvarTodosClientesLocal(clientes);
         }
-      } catch (_) {}
+      } catch (_) { }
     }
 
     return {
@@ -471,7 +471,7 @@ async function resolverCartoes(cliente, lista) {
               cli.cartoes.push(novoCard);
               salvarTodosClientesLocal(clientes);
             }
-          } catch (_) {}
+          } catch (_) { }
         }
 
         resolvidos.push({
@@ -645,7 +645,7 @@ export async function criarPedido(body) {
   const valorDesconto = R.deCentavos(descontoCentavos);
   const valorTotal = R.deCentavos(avaliacao.totalCentavos);
 
-  // Persistencia REAL no PostgreSQL (Supabase)
+  // Persistencia no PostgreSQL (Supabase)
   if (isSupabaseConfigured() && cliente.uuid) {
     const { error: errPed } = await supabase.from('pedidos').insert({
       id: pedidoId,
