@@ -159,7 +159,7 @@ CREATE TABLE IF NOT EXISTS public.pedidos (
     valor_desconto NUMERIC(10, 2) NOT NULL DEFAULT 0.00 CHECK (valor_desconto >= 0),
     valor_total NUMERIC(10, 2) NOT NULL CHECK (valor_total >= 0),
     status VARCHAR(50) NOT NULL DEFAULT 'EM PROCESSAMENTO' 
-        CHECK (status IN ('EM PROCESSAMENTO', 'APROVADA', 'REPROVADA', 'EM TRANSPORTE', 'ENTREGUE', 'EM TROCA', 'TROCADO', 'CANCELADO')),
+        CHECK (status IN ('EM PROCESSAMENTO', 'APROVADA', 'REPROVADA', 'EM TRANSPORTE', 'ENTREGUE', 'EM TROCA', 'TROCA AUTORIZADA', 'TROCA NEGADA', 'TROCADO', 'CANCELADO')),
     codigo_rastreio VARCHAR(50),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -181,7 +181,7 @@ CREATE TABLE IF NOT EXISTS public.itens_pedido (
     autor VARCHAR(150),
     quantidade INTEGER NOT NULL DEFAULT 1 CHECK (quantidade > 0),
     preco_unitario NUMERIC(10, 2) NOT NULL CHECK (preco_unitario >= 0),
-    status_item VARCHAR(30) NOT NULL DEFAULT 'ENTREGUE' CHECK (status_item IN ('ENTREGUE', 'EM_TRANSPORTE', 'EM_TROCA', 'TROCADO'))
+    status_item VARCHAR(30) NOT NULL DEFAULT 'ENTREGUE' CHECK (status_item IN ('EM PROCESSAMENTO', 'APROVADA', 'REPROVADA', 'EM TRANSPORTE', 'EM_TRANSPORTE', 'ENTREGUE', 'EM TROCA', 'EM_TROCA', 'TROCA AUTORIZADA', 'TROCA NEGADA', 'TROCADO', 'CANCELADO'))
 );
 
 ALTER TABLE public.itens_pedido ADD COLUMN IF NOT EXISTS livro_id UUID REFERENCES public.livros(id) ON DELETE SET NULL;
@@ -208,9 +208,13 @@ CREATE TABLE IF NOT EXISTS public.solicitacoes_troca (
     pedido_id VARCHAR(30) NOT NULL REFERENCES public.pedidos(id) ON DELETE RESTRICT,
     cliente_id UUID NOT NULL REFERENCES public.clientes(id) ON DELETE RESTRICT,
     status VARCHAR(40) NOT NULL DEFAULT 'EM TROCA' 
-        CHECK (status IN ('EM TROCA', 'AUTORIZADA', 'ITENS RECEBIDOS', 'TROCADO', 'RECUSADA')),
+        CHECK (status IN ('EM TROCA', 'AUTORIZADA', 'TROCA AUTORIZADA', 'ITENS RECEBIDOS', 'TROCADO', 'RECUSADA', 'TROCA NEGADA', 'TROCA RECUSADA')),
     trocar_todos BOOLEAN NOT NULL DEFAULT FALSE,
+    tipo VARCHAR(20) DEFAULT 'ITEM',
     motivo TEXT NOT NULL,
+    descricao TEXT,
+    codigo_postagem VARCHAR(60),
+    motivo_negacao TEXT,
     cupom_gerado_id UUID REFERENCES public.cupons(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -221,6 +225,8 @@ CREATE TABLE IF NOT EXISTS public.itens_troca (
     solicitacao_troca_id UUID NOT NULL REFERENCES public.solicitacoes_troca(id) ON DELETE CASCADE,
     item_pedido_id UUID REFERENCES public.itens_pedido(id) ON DELETE SET NULL,
     livro_id UUID REFERENCES public.livros(id) ON DELETE SET NULL,
+    titulo_livro VARCHAR(255),
+    preco_unitario NUMERIC(10, 2),
     quantidade INTEGER NOT NULL DEFAULT 1 CHECK (quantidade > 0),
     retornar_ao_estoque BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -240,9 +246,22 @@ CREATE TABLE IF NOT EXISTS public.bloqueios_carrinho (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS public.notificacoes (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    cliente_id UUID NOT NULL REFERENCES public.clientes(id) ON DELETE CASCADE,
+    titulo VARCHAR(200) NOT NULL,
+    mensagem TEXT NOT NULL,
+    lida BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- ============================================================================
 -- 7. ÍNDICES DE PERFORMANCE
 -- ============================================================================
+
+CREATE INDEX IF NOT EXISTS idx_pedidos_status_data ON public.pedidos(status, data DESC);
+CREATE INDEX IF NOT EXISTS idx_itens_pedido_pedido_id ON public.itens_pedido(pedido_id);
+CREATE INDEX IF NOT EXISTS idx_notificacoes_cliente_created ON public.notificacoes(cliente_id, created_at DESC);
 
 CREATE INDEX IF NOT EXISTS idx_livros_codigo ON public.livros(codigo);
 CREATE INDEX IF NOT EXISTS idx_livros_isbn ON public.livros(isbn);
@@ -273,6 +292,7 @@ ALTER TABLE public.pagamentos_pedido ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.solicitacoes_troca ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.itens_troca ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.bloqueios_carrinho ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.notificacoes ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Acesso público grupos_precificacao" ON public.grupos_precificacao;
 CREATE POLICY "Acesso público grupos_precificacao" ON public.grupos_precificacao FOR ALL USING (true) WITH CHECK (true);
@@ -303,6 +323,9 @@ CREATE POLICY "Acesso público itens_troca" ON public.itens_troca FOR ALL USING 
 
 DROP POLICY IF EXISTS "Acesso público bloqueios_carrinho" ON public.bloqueios_carrinho;
 CREATE POLICY "Acesso público bloqueios_carrinho" ON public.bloqueios_carrinho FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Acesso público notificacoes" ON public.notificacoes;
+CREATE POLICY "Acesso público notificacoes" ON public.notificacoes FOR ALL USING (true) WITH CHECK (true);
 
 -- ============================================================================
 -- 9. CARGA DE DADOS INICIAIS (SEED DATA COMPLETO)

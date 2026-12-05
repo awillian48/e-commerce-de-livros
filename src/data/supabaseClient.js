@@ -10,6 +10,28 @@ const supabaseKey = (process.env.SUPABASE_KEY || '').trim();
 
 let supabaseInstance = null;
 let supabaseOnline = false;
+let probePromise = Promise.resolve(false);
+
+async function executarProbe() {
+  if (!supabaseUrl || !supabaseKey) return false;
+  try {
+    const res = await fetch(`${supabaseUrl}/rest/v1/livros?select=id&limit=1`, {
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
+      signal: AbortSignal.timeout(6000)
+    });
+    supabaseOnline = res.ok;
+    if (supabaseOnline) {
+      console.log('[SUPABASE] Conexao com banco PostgreSQL (Supabase) validada e online.');
+    } else {
+      console.warn(`[SUPABASE] Respondeu HTTP ${res.status}. Operando com fallback localStore.`);
+    }
+    return supabaseOnline;
+  } catch (err) {
+    supabaseOnline = false;
+    console.warn(`[SUPABASE] Host inacessivel/pausado (${err?.cause?.code || err?.message || 'erro'}). Operando via fallback localStore.`);
+    return false;
+  }
+}
 
 if (supabaseUrl && supabaseKey && supabaseUrl.startsWith('http')) {
   try {
@@ -21,29 +43,22 @@ if (supabaseUrl && supabaseKey && supabaseUrl.startsWith('http')) {
         transport: WebSocket
       }
     });
-
-    // Probe assíncrono de conectividade para ativar/desativar circuit-breaker (RNF0011 < 1s)
-    fetch(`${supabaseUrl}/rest/v1/`, {
-      headers: { apikey: supabaseKey },
-      signal: AbortSignal.timeout(1500)
-    })
-      .then((res) => {
-        supabaseOnline = res.ok;
-        if (supabaseOnline) {
-          console.log('✅ Conexão com Supabase validada e online!');
-        } else {
-          console.warn(`⚠️ Supabase respondeu HTTP ${res.status}. Operando com motor localStore de alta velocidade.`);
-        }
-      })
-      .catch(() => {
-        supabaseOnline = false;
-        console.warn('⚠️ Host Supabase inacessível/pausado. Operando 100% via localStore resiliente (< 5ms).');
-      });
+    probePromise = executarProbe();
   } catch (err) {
-    console.error('❌ Falha ao inicializar cliente Supabase:', err.message);
+    console.error('[SUPABASE] Falha ao inicializar cliente Supabase:', err.message);
   }
 } else {
-  console.log('⚠️ Supabase URL/Key não configurados. Operando em modo de persistência local (JSON fallback).');
+  console.log('[SUPABASE] SUPABASE_URL/SUPABASE_KEY nao configurados. Operando via fallback localStore.');
+}
+
+export function aguardarProbeSupabase() {
+  return probePromise;
+}
+
+export async function revalidarConexaoSupabase() {
+  if (!supabaseInstance) return false;
+  probePromise = executarProbe();
+  return probePromise;
 }
 
 export function isSupabaseConfigured() {

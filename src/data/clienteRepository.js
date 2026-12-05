@@ -9,6 +9,156 @@ const DATA_FILE = path.resolve('src/data/clientes.json');
 // Bandeiras de cartão homologadas no sistema (RN0025)
 export const BANDEIRAS_HOMOLOGADAS = ['VISA', 'MASTERCARD', 'ELO', 'AMERICAN EXPRESS'];
 
+const ehUuid = (v) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v ?? ''));
+
+function normalizarPayloadEndereco(e, clienteUUID) {
+  return {
+    cliente_id: clienteUUID,
+    frase_identificadora: String(e.fraseIdentificadora ?? e.frase_identificadora ?? 'Endereco Principal').trim(),
+    tipo_residencia: String(e.tipoResidencia ?? e.tipo_residencia ?? 'Casa').trim(),
+    tipo_logradouro: String(e.tipoLogradouro ?? e.tipo_logradouro ?? 'Rua').trim(),
+    logradouro: String(e.logradouro ?? '').trim(),
+    numero: String(e.numero ?? 'S/N').trim(),
+    bairro: String(e.bairro ?? '').trim(),
+    cep: String(e.cep ?? '').trim(),
+    cidade: String(e.cidade ?? '').trim(),
+    estado: String(e.estado ?? '').trim().toUpperCase(),
+    pais: String(e.pais ?? 'Brasil').trim() || 'Brasil',
+    observacoes: String(e.observacoes ?? '').trim(),
+    finalidade: String(e.finalidade ?? 'ENTREGA').trim().toUpperCase(),
+    no_perfil: e.no_perfil !== false
+  };
+}
+
+function normalizarPayloadCartao(c, clienteUUID) {
+  return {
+    cliente_id: clienteUUID,
+    numero: String(c.numero ?? '').trim(),
+    nome_impresso: String(c.nomeImpresso ?? c.nome_impresso ?? '').trim(),
+    bandeira: String(c.bandeira ?? 'VISA').trim().toUpperCase(),
+    cvv: String(c.cvv ?? '').trim(),
+    preferencial: Boolean(c.preferencial),
+    no_perfil: c.no_perfil !== false
+  };
+}
+
+async function sincronizarEnderecosSupabase(clienteUUID, listaEnderecos) {
+  if (!isSupabaseConfigured() || !clienteUUID || !Array.isArray(listaEnderecos)) return listaEnderecos;
+
+  const { data: existentes } = await supabase
+    .from('enderecos')
+    .select('id, no_perfil')
+    .eq('cliente_id', clienteUUID);
+
+  const idsMantidos = new Set();
+  const atualizados = [];
+
+  for (const e of listaEnderecos) {
+    const payload = normalizarPayloadEndereco(e, clienteUUID);
+    if (ehUuid(e.id)) {
+      const { data: upd, error: errUpd } = await supabase
+        .from('enderecos')
+        .update(payload)
+        .eq('id', e.id)
+        .eq('cliente_id', clienteUUID)
+        .select('id')
+        .maybeSingle();
+      if (errUpd) throw errUpd;
+      if (upd?.id) {
+        idsMantidos.add(upd.id);
+        atualizados.push({ ...e, id: upd.id });
+        continue;
+      }
+    }
+    const { data: ins, error: errIns } = await supabase
+      .from('enderecos')
+      .insert(payload)
+      .select('id')
+      .single();
+    if (errIns) throw errIns;
+    idsMantidos.add(ins.id);
+    atualizados.push({ ...e, id: ins.id });
+  }
+
+  for (const ex of (existentes || [])) {
+    if (ex.no_perfil !== false && !idsMantidos.has(ex.id)) {
+      const { error: errDel } = await supabase
+        .from('enderecos')
+        .delete()
+        .eq('id', ex.id)
+        .eq('cliente_id', clienteUUID);
+      if (errDel) {
+        // Se referenciado por pedido (ON DELETE RESTRICT), apenas oculta do perfil
+        await supabase
+          .from('enderecos')
+          .update({ no_perfil: false })
+          .eq('id', ex.id)
+          .eq('cliente_id', clienteUUID);
+      }
+    }
+  }
+
+  return atualizados;
+}
+
+async function sincronizarCartoesSupabase(clienteUUID, listaCartoes) {
+  if (!isSupabaseConfigured() || !clienteUUID || !Array.isArray(listaCartoes)) return listaCartoes;
+
+  const { data: existentes } = await supabase
+    .from('cartoes')
+    .select('id, no_perfil')
+    .eq('cliente_id', clienteUUID);
+
+  const idsMantidos = new Set();
+  const atualizados = [];
+
+  for (const c of listaCartoes) {
+    const payload = normalizarPayloadCartao(c, clienteUUID);
+    if (ehUuid(c.id)) {
+      const { data: upd, error: errUpd } = await supabase
+        .from('cartoes')
+        .update(payload)
+        .eq('id', c.id)
+        .eq('cliente_id', clienteUUID)
+        .select('id')
+        .maybeSingle();
+      if (errUpd) throw errUpd;
+      if (upd?.id) {
+        idsMantidos.add(upd.id);
+        atualizados.push({ ...c, id: upd.id, nomeImpresso: payload.nome_impresso, bandeira: payload.bandeira });
+        continue;
+      }
+    }
+    const { data: ins, error: errIns } = await supabase
+      .from('cartoes')
+      .insert(payload)
+      .select('id')
+      .single();
+    if (errIns) throw errIns;
+    idsMantidos.add(ins.id);
+    atualizados.push({ ...c, id: ins.id, nomeImpresso: payload.nome_impresso, bandeira: payload.bandeira });
+  }
+
+  for (const ex of (existentes || [])) {
+    if (ex.no_perfil !== false && !idsMantidos.has(ex.id)) {
+      const { error: errDel } = await supabase
+        .from('cartoes')
+        .delete()
+        .eq('id', ex.id)
+        .eq('cliente_id', clienteUUID);
+      if (errDel) {
+        await supabase
+          .from('cartoes')
+          .update({ no_perfil: false })
+          .eq('id', ex.id)
+          .eq('cliente_id', clienteUUID);
+      }
+    }
+  }
+
+  return atualizados;
+}
+
 /**
  * Utilitário para gerar hash seguro de senha (RNF0033)
  */
@@ -133,14 +283,14 @@ export async function listarTodosClientes() {
           ranking,
           status,
           telefones ( tipo, ddd, numero ),
-          enderecos ( id, frase_identificadora, tipo_residencia, tipo_logradouro, logradouro, numero, bairro, cep, cidade, estado, pais, observacoes, finalidade ),
-          cartoes ( id, numero, nome_impresso, bandeira, cvv, preferencial ),
+          enderecos ( id, frase_identificadora, tipo_residencia, tipo_logradouro, logradouro, numero, bairro, cep, cidade, estado, pais, observacoes, finalidade, no_perfil ),
+          cartoes ( id, numero, nome_impresso, bandeira, cvv, preferencial, no_perfil ),
           pedidos ( id, data, valor_total, status, itens_pedido ( titulo_livro, autor, quantidade, preco_unitario ) )
         `)
         .order('codigo', { ascending: true });
 
       if (error) {
-        console.warn('⚠️ Supabase retornou erro na consulta. Utilizando fallback local:', error.message);
+        console.warn('[SUPABASE] Erro na consulta de clientes. Utilizando fallback local:', error.message);
         return listarTodosClientesLocal();
       }
 
@@ -148,7 +298,7 @@ export async function listarTodosClientes() {
         return data.map(mapearClienteSupabase);
       }
     } catch (err) {
-      console.warn('⚠️ Falha de comunicação com Supabase. Utilizando fallback local:', err.message);
+      console.warn('[SUPABASE] Falha de comunicacao ao listar clientes. Utilizando fallback local:', err.message);
       return listarTodosClientesLocal();
     }
   }
@@ -351,49 +501,48 @@ export async function cadastrarCliente(dados) {
       novoCliente.uuid = clienteUUID;
 
       // Inserir telefone
-      await supabase.from('telefones').insert({
+      const { error: errTel } = await supabase.from('telefones').insert({
         cliente_id: clienteUUID,
         tipo: novoCliente.telefone.tipo,
         ddd: novoCliente.telefone.ddd,
         numero: novoCliente.telefone.numero
       });
+      if (errTel) throw errTel;
 
-      // Inserir endereços
+      // Inserir enderecos e capturar UUIDs reais do PostgreSQL
       if (novoCliente.enderecos.length > 0) {
-        await supabase.from('enderecos').insert(
-          novoCliente.enderecos.map(e => ({
-            cliente_id: clienteUUID,
-            frase_identificadora: e.fraseIdentificadora,
-            tipo_residencia: e.tipoResidencia,
-            tipo_logradouro: e.tipoLogradouro,
-            logradouro: e.logradouro,
-            numero: e.numero,
-            bairro: e.bairro,
-            cep: e.cep,
-            cidade: e.cidade,
-            estado: e.estado,
-            pais: e.pais,
-            observacoes: e.observacoes,
-            finalidade: e.finalidade
-          }))
-        );
+        const { data: endsCriados, error: errEnds } = await supabase
+          .from('enderecos')
+          .insert(novoCliente.enderecos.map(e => normalizarPayloadEndereco(e, clienteUUID)))
+          .select('id');
+        if (errEnds) throw errEnds;
+        if (Array.isArray(endsCriados)) {
+          novoCliente.enderecos = novoCliente.enderecos.map((e, i) => ({
+            ...e,
+            id: endsCriados[i]?.id || e.id
+          }));
+        }
       }
 
-      // Inserir cartões
+      // Inserir cartoes e capturar UUIDs reais do PostgreSQL
       if (novoCliente.cartoes.length > 0) {
-        await supabase.from('cartoes').insert(
-          novoCliente.cartoes.map(c => ({
-            cliente_id: clienteUUID,
-            numero: c.numero,
-            nome_impresso: c.nomeImpresso,
-            bandeira: c.bandeira,
-            cvv: c.cvv,
-            preferencial: c.preferencial
-          }))
-        );
+        const { data: cardsCriados, error: errCards } = await supabase
+          .from('cartoes')
+          .insert(novoCliente.cartoes.map(c => normalizarPayloadCartao(c, clienteUUID)))
+          .select('id');
+        if (errCards) throw errCards;
+        if (Array.isArray(cardsCriados)) {
+          novoCliente.cartoes = novoCliente.cartoes.map((c, i) => ({
+            ...c,
+            id: cardsCriados[i]?.id || c.id
+          }));
+        }
       }
     } catch (errSupabase) {
-      console.warn('⚠️ Erro ao persistir no Supabase, salvando em fallback local:', errSupabase.message);
+      console.warn('[SUPABASE] Erro ao persistir cliente no Supabase:', errSupabase.message);
+      const err = new Error('Falha ao persistir cliente no banco de dados Supabase: ' + errSupabase.message);
+      err.statusCode = 500;
+      throw err;
     }
   }
 
@@ -455,10 +604,10 @@ export async function alterarCliente(id, dados) {
     clienteAtualizado.cartoes = dados.cartoes;
   }
 
-  // Persistência no Supabase
+  // Persistência no Supabase (dados cadastrais, telefone, enderecos e cartoes)
   if (isSupabaseConfigured() && clienteAtual.uuid) {
     try {
-      await supabase.from('clientes').update({
+      const { error: errUpdCli } = await supabase.from('clientes').update({
         nome: clienteAtualizado.nome,
         email: clienteAtualizado.email,
         data_nascimento: clienteAtualizado.dataNascimento,
@@ -467,16 +616,44 @@ export async function alterarCliente(id, dados) {
         status: clienteAtualizado.status,
         updated_at: new Date().toISOString()
       }).eq('id', clienteAtual.uuid);
+      if (errUpdCli) throw errUpdCli;
 
-      // Atualizar telefone
-      await supabase.from('telefones').update({
-        tipo: clienteAtualizado.telefone.tipo,
-        ddd: clienteAtualizado.telefone.ddd,
-        numero: clienteAtualizado.telefone.numero
-      }).eq('cliente_id', clienteAtual.uuid);
+      // Atualizar ou inserir telefone
+      const { data: telExistente } = await supabase
+        .from('telefones')
+        .select('id')
+        .eq('cliente_id', clienteAtual.uuid)
+        .limit(1);
 
+      if (telExistente && telExistente.length > 0) {
+        const { error: errTel } = await supabase.from('telefones').update({
+          tipo: clienteAtualizado.telefone.tipo,
+          ddd: clienteAtualizado.telefone.ddd,
+          numero: clienteAtualizado.telefone.numero
+        }).eq('id', telExistente[0].id);
+        if (errTel) throw errTel;
+      } else {
+        const { error: errTelIns } = await supabase.from('telefones').insert({
+          cliente_id: clienteAtual.uuid,
+          tipo: clienteAtualizado.telefone.tipo,
+          ddd: clienteAtualizado.telefone.ddd,
+          numero: clienteAtualizado.telefone.numero
+        });
+        if (errTelIns) throw errTelIns;
+      }
+
+      if (Array.isArray(dados.enderecos)) {
+        clienteAtualizado.enderecos = await sincronizarEnderecosSupabase(clienteAtual.uuid, dados.enderecos);
+      }
+
+      if (Array.isArray(dados.cartoes)) {
+        clienteAtualizado.cartoes = await sincronizarCartoesSupabase(clienteAtual.uuid, dados.cartoes);
+      }
     } catch (errSupabase) {
-      console.warn('⚠️ Erro ao atualizar no Supabase:', errSupabase.message);
+      console.warn('[SUPABASE] Erro ao atualizar cliente no Supabase:', errSupabase.message);
+      const err = new Error('Falha ao atualizar cliente no banco de dados Supabase: ' + errSupabase.message);
+      err.statusCode = 500;
+      throw err;
     }
   }
 
@@ -514,7 +691,7 @@ export async function alternarStatusCliente(id, novoStatus) {
         updated_at: new Date().toISOString()
       }).eq('id', cliente.uuid);
     } catch (errSupabase) {
-      console.warn('⚠️ Erro ao alterar status no Supabase:', errSupabase.message);
+      console.warn('[SUPABASE] Erro ao alterar status no Supabase:', errSupabase.message);
     }
   }
 
@@ -566,7 +743,7 @@ export async function alterarApenasSenha(id, { senhaNova, confirmacaoSenhaNova }
         updated_at: new Date().toISOString()
       }).eq('id', cliente.uuid);
     } catch (errSupabase) {
-      console.warn('⚠️ Erro ao atualizar senha no Supabase:', errSupabase.message);
+      console.warn('[SUPABASE] Erro ao atualizar senha no Supabase:', errSupabase.message);
     }
   }
 
@@ -598,6 +775,17 @@ export async function alterarEnderecosIsolados(id, listaEnderecos) {
     const error = new Error('É obrigatório manter ao menos um endereço de entrega e um de cobrança (RN0021 e RN0022).');
     error.statusCode = 400;
     throw error;
+  }
+
+  if (isSupabaseConfigured() && clientes[index].uuid) {
+    try {
+      listaEnderecos = await sincronizarEnderecosSupabase(clientes[index].uuid, listaEnderecos);
+    } catch (errSupabase) {
+      console.warn('[SUPABASE] Erro ao atualizar enderecos isolados:', errSupabase.message);
+      const err = new Error('Falha ao atualizar enderecos no Supabase: ' + errSupabase.message);
+      err.statusCode = 500;
+      throw err;
+    }
   }
 
   clientes[index].enderecos = listaEnderecos;
@@ -646,7 +834,7 @@ export async function excluirCliente(id) {
       const { error: errDel } = await supabase.from('clientes').delete().eq('id', cliente.uuid);
       if (errDel) throw errDel;
     } catch (errSupabase) {
-      console.warn('⚠️ Erro ao excluir no Supabase:', errSupabase.message);
+      console.warn('[SUPABASE] Erro ao excluir no Supabase:', errSupabase.message);
     }
   }
 

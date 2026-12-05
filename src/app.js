@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'path';
+import { aguardarProbeSupabase } from './data/supabaseClient.js';
 import clientesRoutes from './routes/clientesRoutes.js';
 import livrosRoutes from './routes/livrosRoutes.js';
 import pedidosRoutes from './routes/pedidosRoutes.js';
@@ -14,6 +15,12 @@ import chatbotRoutes from './routes/chatbotRoutes.js';
 const app = express();
 
 app.use(express.json());
+
+// Garante que a verificacao inicial de conectividade com o Supabase finalize antes da primeira requisicao API
+app.use('/api', async (_req, _res, next) => {
+  await aguardarProbeSupabase();
+  next();
+});
 
 // Rotas da API REST
 app.use('/api/clientes', clientesRoutes);

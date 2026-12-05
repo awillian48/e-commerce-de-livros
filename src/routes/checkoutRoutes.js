@@ -58,18 +58,30 @@ router.post('/cartao/validar', (req, res) => {
 /** Limpeza automática pós/pré-testes para manter o banco limpo e sem poluição. */
 router.delete('/limpeza-testes', async (req, res) => {
   try {
-    const idCosmeVelho = '60f85ba2-8c61-4a32-b4e1-bb41c20bdd2b';
     const client = getSupabase();
 
     if (client) {
       try {
-        await client.from('pedidos').update({ endereco_entrega_id: idCosmeVelho }).neq('endereco_entrega_id', idCosmeVelho);
-        await client.from('enderecos').delete().ilike('frase_identificadora', '%Férias%');
+        const { data: endsTemp } = await client
+          .from('enderecos')
+          .select('id')
+          .ilike('frase_identificadora', '%Férias%');
+        if (endsTemp && endsTemp.length > 0) {
+          const ids = endsTemp.map(e => e.id);
+          await client.from('pedidos').update({ endereco_entrega_id: null }).in('endereco_entrega_id', ids);
+          await client.from('enderecos').delete().in('id', ids);
+        }
         await client.from('cartoes').delete().eq('numero', '4111 2222 3333 4444');
-        await client.from('cupons').delete().or('codigo.ilike.TR-TEST-%,codigo.ilike.TR-SUPER-%,codigo.ilike.PROMO-A-%,codigo.ilike.PROMO-B-%,codigo.ilike.TR-2026-%');
-        await client.from('cupons').update({ utilizado: false }).in('codigo', ['PROMO10', 'PROMO20', 'TR-TROCA20', 'TR-TROCA50']);
+        await client
+          .from('cupons')
+          .delete()
+          .or('codigo.ilike.TR-TEST-%,codigo.ilike.TR-SUPER-%,codigo.ilike.PROMO-A-%,codigo.ilike.PROMO-B-%');
+        await client
+          .from('cupons')
+          .update({ utilizado: false })
+          .in('codigo', ['PROMO10', 'PROMO20', 'TR-TROCA20', 'TR-TROCA50', 'TR-2026-88', 'TR-2026-99']);
       } catch (supaErr) {
-        console.warn('⚠️ Limpeza Supabase ignorada (modo localStore ativo):', supaErr.message);
+        console.warn('[SUPABASE] Aviso na limpeza de testes:', supaErr.message);
       }
     }
 

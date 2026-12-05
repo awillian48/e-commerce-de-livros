@@ -4,7 +4,7 @@
  */
 
 import express from 'express';
-import { listarPedidos } from '../data/vendaRepository.js';
+import { listarPedidos, listarPedidosParaAnalise } from '../data/vendaRepository.js';
 import localStore from '../data/localStore.js';
 
 const router = express.Router();
@@ -72,20 +72,9 @@ async function processarHistoricoCategorias(req, res) {
       ];
     }
 
-    // Busca todos os pedidos da base
-    const pedidosTodos = await listarPedidos();
-
-    // Critério 3.d & Roteiro Cenário 5: Somente compras com status ENTREGUE entram no cálculo!
-    const pedidosEntregues = pedidosTodos.filter(p => {
-      const st = (p.status || '').toUpperCase().trim();
-      return st === 'ENTREGUE';
-    });
-
-    // Filtra pelo intervalo de datas [dataInicio, dataFim]
-    const pedidosNoPeriodo = pedidosEntregues.filter(p => {
-      const dt = String(p.data || '');
-      return dt >= dataInicio && dt <= dataFim;
-    });
+    // Busca otimizada direto no PostgreSQL/Supabase (RNF0011 <= 1s) — somente ENTREGUE no periodo!
+    const { pedidosEntregues: pedidosNoPeriodo, pedidosIgnoradosNaoEntregues, fonte } =
+      await listarPedidosParaAnalise(dataInicio, dataFim);
 
     // Mapeamento mês a mês (formato mês/ano: MM/YYYY)
     // Agrupa todos os meses dentro do período informado
@@ -176,7 +165,8 @@ async function processarHistoricoCategorias(req, res) {
       totaisPorMes,
       totalGeral: Number(totalGeral.toFixed(2)),
       totalPedidosEntreguesContabilizados: pedidosNoPeriodo.length,
-      pedidosIgnoradosNaoEntregues: pedidosTodos.filter(p => (p.status || '').toUpperCase() !== 'ENTREGUE').length,
+      pedidosIgnoradosNaoEntregues,
+      fonteDados: fonte,
       tempoRespostaMs,
       tempoRespostaConformeRNF0011: tempoRespostaMs <= 1000
     });
