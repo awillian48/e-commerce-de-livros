@@ -43,8 +43,92 @@ function escaparAttr(v) {
     .replace(/>/g, '&gt;');
 }
 
+// Mascaras de entrada (o backend tambem valida e padroniza antes de gravar)
+const apenasDigitos = (v) => String(v ?? '').replace(/\D/g, '');
+
+function mascaraCpf(v) {
+  const d = apenasDigitos(v).slice(0, 11);
+  return d
+    .replace(/^(\d{3})(\d)/, '$1.$2')
+    .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+    .replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
+}
+
+function mascaraTelefone(v) {
+  const d = apenasDigitos(v).slice(0, 11);
+  if (d.length <= 2) return d.length ? `(${d}` : '';
+  const ddd = d.slice(0, 2);
+  const num = d.slice(2);
+  if (num.length <= 4) return `(${ddd}) ${num}`;
+  if (num.length <= 8) return `(${ddd}) ${num.slice(0, 4)}-${num.slice(4)}`;
+  return `(${ddd}) ${num.slice(0, 5)}-${num.slice(5)}`;
+}
+
+function mascaraCep(v) {
+  const d = apenasDigitos(v).slice(0, 8);
+  return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
+}
+
+function mascaraCartao(v) {
+  return apenasDigitos(v).slice(0, 19).replace(/(\d{4})(?=\d)/g, '$1 ');
+}
+
+function mascaraCvv(v) {
+  return apenasDigitos(v).slice(0, 4);
+}
+
+function cpfValidoFront(cpf) {
+  const d = apenasDigitos(cpf);
+  if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  for (let t = 9; t < 11; t++) {
+    let soma = 0;
+    for (let i = 0; i < t; i++) soma += Number(d[i]) * (t + 1 - i);
+    if (((soma * 10) % 11) % 10 !== Number(d[t])) return false;
+  }
+  return true;
+}
+
+function validarFormatoFront() {
+  const erros = [];
+  const cpfEl = document.getElementById('cli-cpf');
+  if (!clienteEditandoCodigo && !cpfValidoFront(cpfEl.value)) {
+    erros.push('CPF inválido: confira os 11 dígitos (000.000.000-00).');
+  }
+  const email = document.getElementById('cli-email').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    erros.push('E-mail inválido: use o formato nome@dominio.com.');
+  }
+  const tel = apenasDigitos(document.getElementById('cli-telefone').value);
+  const tipoTel = document.getElementById('cli-tel-tipo').value;
+  if (tipoTel === 'CELULAR' ? !/^[1-9]\d9\d{8}$/.test(tel) : !/^[1-9]\d\d{8,9}$/.test(tel)) {
+    erros.push(tipoTel === 'CELULAR'
+      ? 'Celular inválido: informe DDD + 9 dígitos iniciando com 9, ex: (11) 99999-0000.'
+      : 'Telefone inválido: informe DDD + 8 ou 9 dígitos, ex: (11) 3333-0000.');
+  }
+  enderecosTemporarios.forEach((end, i) => {
+    const cep = apenasDigitos(end.cep);
+    if (cep.length !== 8 || cep === '00000000') erros.push(`Endereço #${i + 1}: CEP inválido (00000-000).`);
+  });
+  cartoesTemporarios.forEach((card, i) => {
+    const preenchido = (card.numero || '').trim() || (card.nomeImpresso || '').trim() || (card.cvv || '').trim();
+    if (!preenchido) return;
+    if (!/^\d{13,19}$/.test(apenasDigitos(card.numero))) erros.push(`Cartão #${i + 1}: número inválido (13 a 19 dígitos).`);
+    if (!/^\d{3,4}$/.test(apenasDigitos(card.cvv))) erros.push(`Cartão #${i + 1}: CVV inválido (3 ou 4 dígitos).`);
+  });
+  return erros;
+}
+
+function aplicarMascarasCamposFixos() {
+  const pares = [['cli-cpf', mascaraCpf], ['cli-telefone', mascaraTelefone]];
+  pares.forEach(([id, fn]) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => { el.value = fn(el.value); });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   atualizarBadgeCarrinho();
+  aplicarMascarasCamposFixos();
   await carregarSeletorClientes();
 
   const sel = document.getElementById('select-cliente-conta');
@@ -239,7 +323,7 @@ async function carregarPerfilCliente(codigo) {
 
     if (cliente.telefone && typeof cliente.telefone === 'object') {
       document.getElementById('cli-tel-tipo').value = cliente.telefone.tipo || 'CELULAR';
-      document.getElementById('cli-telefone').value = `(${cliente.telefone.ddd || ''}) ${cliente.telefone.numero || ''}`.trim();
+      document.getElementById('cli-telefone').value = mascaraTelefone(`${cliente.telefone.ddd || ''}${cliente.telefone.numero || ''}`);
     } else {
       document.getElementById('cli-tel-tipo').value = 'CELULAR';
       document.getElementById('cli-telefone').value = cliente.telefone || '';
@@ -329,7 +413,7 @@ function renderizarEnderecosPublicos() {
         <input type="text" placeholder="Logradouro *" value="${escaparAttr(end.logradouro)}" oninput="enderecosTemporarios[${idx}].logradouro = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
         <input type="text" placeholder="Número *" value="${escaparAttr(end.numero)}" oninput="enderecosTemporarios[${idx}].numero = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
         <input type="text" placeholder="Bairro *" value="${escaparAttr(end.bairro)}" oninput="enderecosTemporarios[${idx}].bairro = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
-        <input type="text" placeholder="CEP *" value="${escaparAttr(end.cep)}" oninput="enderecosTemporarios[${idx}].cep = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
+        <input type="text" placeholder="CEP * (00000-000)" maxlength="9" inputmode="numeric" value="${escaparAttr(end.cep)}" oninput="this.value = mascaraCep(this.value); enderecosTemporarios[${idx}].cep = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
       </div>
       <div style="display: grid; grid-template-columns: 1.5fr 0.7fr 1fr 2fr; gap: 8px;">
         <input type="text" placeholder="Cidade *" value="${escaparAttr(end.cidade)}" oninput="enderecosTemporarios[${idx}].cidade = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
@@ -386,7 +470,7 @@ function renderizarCartoesPublicos() {
         <button type="button" onclick="removerCartaoPublico(${idx})" style="color: #b91c1c; border: none; background: none; cursor: pointer; font-weight: bold; font-size: 0.8rem;">Remover</button>
       </div>
       <div style="display: grid; grid-template-columns: 2fr 2fr 1.2fr 0.7fr; gap: 8px;">
-        <input type="text" placeholder="Número do Cartão *" value="${escaparAttr(card.numero)}" oninput="cartoesTemporarios[${idx}].numero = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
+        <input type="text" placeholder="Número do Cartão *" maxlength="23" inputmode="numeric" value="${escaparAttr(card.numero)}" oninput="this.value = mascaraCartao(this.value); cartoesTemporarios[${idx}].numero = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
         <input type="text" placeholder="Nome Impresso *" value="${escaparAttr(card.nomeImpresso)}" oninput="cartoesTemporarios[${idx}].nomeImpresso = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
         <select onchange="cartoesTemporarios[${idx}].bandeira = this.value" style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
           <option value="VISA" ${(card.bandeira || 'VISA').toUpperCase() === 'VISA' ? 'selected' : ''}>VISA</option>
@@ -394,7 +478,7 @@ function renderizarCartoesPublicos() {
           <option value="ELO" ${(card.bandeira || '').toUpperCase() === 'ELO' ? 'selected' : ''}>ELO</option>
           <option value="AMERICAN EXPRESS" ${(card.bandeira || '').toUpperCase() === 'AMERICAN EXPRESS' ? 'selected' : ''}>AMERICAN EXPRESS</option>
         </select>
-        <input type="text" placeholder="CVV *" maxlength="4" value="${escaparAttr(card.cvv)}" oninput="cartoesTemporarios[${idx}].cvv = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
+        <input type="text" placeholder="CVV *" maxlength="4" inputmode="numeric" value="${escaparAttr(card.cvv)}" oninput="this.value = mascaraCvv(this.value); cartoesTemporarios[${idx}].cvv = this.value" required style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px;">
       </div>
     `;
     container.appendChild(div);
@@ -404,6 +488,12 @@ function renderizarCartoesPublicos() {
 async function salvarFormularioCliente(e) {
   e.preventDefault();
   limparMensagens();
+
+  const errosFormato = validarFormatoFront();
+  if (errosFormato.length > 0) {
+    mostrarErro('Corrija os campos abaixo antes de salvar:', errosFormato);
+    return;
+  }
 
   const telRaw = document.getElementById('cli-telefone').value.trim();
   const telNums = telRaw.replace(/\D/g, '');
@@ -475,6 +565,9 @@ async function salvarFormularioCliente(e) {
 }
 
 window.iniciarNovoCadastro = iniciarNovoCadastro;
+window.mascaraCep = mascaraCep;
+window.mascaraCartao = mascaraCartao;
+window.mascaraCvv = mascaraCvv;
 window.adicionarEnderecoPublico = adicionarEnderecoPublico;
 window.removerEnderecoPublico = removerEnderecoPublico;
 window.adicionarCartaoPublico = adicionarCartaoPublico;

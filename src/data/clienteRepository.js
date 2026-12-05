@@ -2,6 +2,18 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import supabase, { isSupabaseConfigured } from './supabaseClient.js';
+import {
+  somenteDigitos,
+  cpfValido,
+  formatarCpf,
+  emailValido,
+  validarTelefone,
+  formatarTelefone,
+  formatarCep,
+  formatarNumeroCartao,
+  validarFormatoEnderecos,
+  validarFormatoCartoes
+} from '../services/formatoCliente.js';
 
 // Caminho do arquivo JSON de persistência local / fallback
 const DATA_FILE = path.resolve('src/data/clientes.json');
@@ -20,7 +32,7 @@ function normalizarPayloadEndereco(e, clienteUUID) {
     logradouro: String(e.logradouro ?? '').trim(),
     numero: String(e.numero ?? 'S/N').trim(),
     bairro: String(e.bairro ?? '').trim(),
-    cep: String(e.cep ?? '').trim(),
+    cep: formatarCep(e.cep),
     cidade: String(e.cidade ?? '').trim(),
     estado: String(e.estado ?? '').trim().toUpperCase(),
     pais: String(e.pais ?? 'Brasil').trim() || 'Brasil',
@@ -33,10 +45,10 @@ function normalizarPayloadEndereco(e, clienteUUID) {
 function normalizarPayloadCartao(c, clienteUUID) {
   return {
     cliente_id: clienteUUID,
-    numero: String(c.numero ?? '').trim(),
-    nome_impresso: String(c.nomeImpresso ?? c.nome_impresso ?? '').trim(),
+    numero: formatarNumeroCartao(c.numero),
+    nome_impresso: String(c.nomeImpresso ?? c.nome_impresso ?? '').trim().toUpperCase(),
     bandeira: String(c.bandeira ?? 'VISA').trim().toUpperCase(),
-    cvv: String(c.cvv ?? '').trim(),
+    cvv: somenteDigitos(c.cvv) || String(c.cvv ?? '').trim(),
     preferencial: Boolean(c.preferencial),
     no_perfil: c.no_perfil !== false
   };
@@ -418,11 +430,28 @@ export async function cadastrarCliente(dados) {
     }
   }
 
-  // Validação de CPF duplicado
+  // Validacao de formato (CPF, e-mail, telefone, CEP/UF e cartoes) antes de gravar no banco
+  if (dados.cpf?.trim() && !cpfValido(dados.cpf)) {
+    erros.push('CPF inválido: informe 11 dígitos com dígitos verificadores válidos (000.000.000-00) (RN0026).');
+  }
+  if (dados.email?.trim() && !emailValido(dados.email)) {
+    erros.push('E-mail inválido: informe no formato nome@dominio.com (RN0026).');
+  }
+  if (dados.telefone && dados.telefone.ddd && dados.telefone.numero) {
+    erros.push(...validarTelefone(dados.telefone));
+  }
+  erros.push(...validarFormatoEnderecos(enderecos));
+  erros.push(...validarFormatoCartoes(cartoes));
+
+  // Validação de CPF e e-mail duplicados
   const clientesExistentes = await listarTodosClientes();
-  const cpfLimpo = dados.cpf.replace(/\D/g, '');
-  const jaExisteCpf = clientesExistentes.some(c => c.cpf.replace(/\D/g, '') === cpfLimpo);
+  const cpfLimpo = somenteDigitos(dados.cpf);
+  const jaExisteCpf = clientesExistentes.some(c => somenteDigitos(c.cpf) === cpfLimpo);
   if (jaExisteCpf) erros.push('Já existe um cliente cadastrado com este CPF.');
+  const emailLimpo = String(dados.email ?? '').trim().toLowerCase();
+  if (emailLimpo && clientesExistentes.some(c => String(c.email ?? '').toLowerCase() === emailLimpo)) {
+    erros.push('Já existe um cliente cadastrado com este e-mail.');
+  }
 
   if (erros.length > 0) {
     const error = new Error('Falha de validação nas regras de negócio de cliente');
@@ -438,14 +467,10 @@ export async function cadastrarCliente(dados) {
     id: novoCodigo,
     codigo: novoCodigo,
     nome: dados.nome.trim(),
-    cpf: dados.cpf.trim(),
-    email: dados.email.trim(),
+    cpf: formatarCpf(dados.cpf),
+    email: dados.email.trim().toLowerCase(),
     senhaHash: gerarHashSenha(dados.senha),
-    telefone: {
-      tipo: dados.telefone.tipo.toUpperCase(),
-      ddd: dados.telefone.ddd.trim(),
-      numero: dados.telefone.numero.trim()
-    },
+    telefone: formatarTelefone(dados.telefone),
     dataNascimento: dados.dataNascimento,
     genero: dados.genero,
     ranking: Number(dados.ranking) || 1, // RN0027: Ranking inicial
@@ -458,19 +483,19 @@ export async function cadastrarCliente(dados) {
       logradouro: end.logradouro.trim(),
       numero: end.numero.trim(),
       bairro: end.bairro.trim(),
-      cep: end.cep.trim(),
+      cep: formatarCep(end.cep),
       cidade: end.cidade.trim(),
-      estado: end.estado.trim(),
+      estado: end.estado.trim().toUpperCase(),
       pais: end.pais ? end.pais.trim() : 'Brasil',
       observacoes: end.observacoes ? end.observacoes.trim() : '',
       finalidade: end.finalidade || 'ENTREGA'
     })),
     cartoes: cartoes.map((card, i) => ({
       id: card.id || `card-${Date.now()}-${i}`,
-      numero: card.numero.trim(),
-      nomeImpresso: card.nomeImpresso.trim(),
+      numero: formatarNumeroCartao(card.numero),
+      nomeImpresso: card.nomeImpresso.trim().toUpperCase(),
       bandeira: card.bandeira.toUpperCase(),
-      cvv: card.cvv.trim(),
+      cvv: somenteDigitos(card.cvv),
       preferencial: Boolean(card.preferencial)
     })),
     transacoes: []
@@ -478,6 +503,7 @@ export async function cadastrarCliente(dados) {
 
   // Se Supabase estiver conectado, persiste nas tabelas relacionais
   if (isSupabaseConfigured()) {
+    let clienteUUIDCriado = null;
     try {
       const { data: clienteCriado, error: errCli } = await supabase
         .from('clientes')
@@ -498,6 +524,7 @@ export async function cadastrarCliente(dados) {
       if (errCli) throw errCli;
 
       const clienteUUID = clienteCriado.id;
+      clienteUUIDCriado = clienteUUID;
       novoCliente.uuid = clienteUUID;
 
       // Inserir telefone
@@ -540,6 +567,13 @@ export async function cadastrarCliente(dados) {
       }
     } catch (errSupabase) {
       console.warn('[SUPABASE] Erro ao persistir cliente no Supabase:', errSupabase.message);
+      // Desfaz a gravacao parcial para nao deixar cliente sem telefone/endereco no banco
+      if (clienteUUIDCriado) {
+        await supabase.from('cartoes').delete().eq('cliente_id', clienteUUIDCriado);
+        await supabase.from('enderecos').delete().eq('cliente_id', clienteUUIDCriado);
+        await supabase.from('telefones').delete().eq('cliente_id', clienteUUIDCriado);
+        await supabase.from('clientes').delete().eq('id', clienteUUIDCriado);
+      }
       const err = new Error('Falha ao persistir cliente no banco de dados Supabase: ' + errSupabase.message);
       err.statusCode = 500;
       throw err;
@@ -571,7 +605,14 @@ export async function alterarCliente(id, dados) {
   if (!dados.email?.trim()) erros.push('E-mail é obrigatório (RN0026).');
   if (!dados.telefone || !dados.telefone.tipo || !dados.telefone.ddd || !dados.telefone.numero) {
     erros.push('Telefone deve ser composto por tipo, DDD e número (RN0026).');
+  } else {
+    erros.push(...validarTelefone(dados.telefone));
   }
+  if (dados.email?.trim() && !emailValido(dados.email)) {
+    erros.push('E-mail inválido: informe no formato nome@dominio.com (RN0026).');
+  }
+  if (Array.isArray(dados.enderecos)) erros.push(...validarFormatoEnderecos(dados.enderecos));
+  if (Array.isArray(dados.cartoes)) erros.push(...validarFormatoCartoes(dados.cartoes));
 
   if (erros.length > 0) {
     const error = new Error('Falha na validação de alteração cadastral');
@@ -584,12 +625,8 @@ export async function alterarCliente(id, dados) {
   const clienteAtualizado = {
     ...clienteAtual,
     nome: dados.nome.trim(),
-    email: dados.email.trim(),
-    telefone: {
-      tipo: dados.telefone.tipo.toUpperCase(),
-      ddd: dados.telefone.ddd.trim(),
-      numero: dados.telefone.numero.trim()
-    },
+    email: dados.email.trim().toLowerCase(),
+    telefone: formatarTelefone(dados.telefone),
     dataNascimento: dados.dataNascimento || clienteAtual.dataNascimento,
     genero: dados.genero || clienteAtual.genero,
     ranking: dados.ranking !== undefined ? Number(dados.ranking) : clienteAtual.ranking,

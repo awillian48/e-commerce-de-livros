@@ -360,5 +360,51 @@
         ]
       }
     ]
+  },
+  {
+    "id": "CLI-007",
+    "codigo": "CLI-007",
+    "nome": "Teste",
+    "cpf": "445.678.901-23",
+    "email": "awilli8@gmail.com",
+    "senhaHash": "6e26856b0e136098b9a3e796be0c6cfc92a93e6ad3a030df578517dfc8315c71",
+    "telefone": {
+      "tipo": "CELULAR",
+      "ddd": "11",
+      "numero": "943700000"
+    },
+    "dataNascimento": "2018-01-01",
+    "genero": "Masculino",
+    "ranking": 1,
+    "status": "ATIVO",
+    "enderecos": [
+      {
+        "id": "96928452-d794-497c-8caf-595ec37f92f3",
+        "fraseIdentificadora": "Casa",
+        "tipoResidencia": "Casa",
+        "tipoLogradouro": "Rua",
+        "logradouro": "Rua 31 de arroz",
+        "numero": "108",
+        "bairro": "Jardim",
+        "cep": "00000000",
+        "cidade": "Biritiba Mirim",
+        "estado": "SP",
+        "pais": "Brasil",
+        "observacoes": "",
+        "finalidade": "AMBOS"
+      }
+    ],
+    "cartoes": [
+      {
+        "id": "ac578435-69d6-4fa7-a577-fc8f865b150b",
+        "numero": "Teste",
+        "nomeImpresso": "Anderson",
+        "bandeira": "VISA",
+        "cvv": "111",
+        "preferencial": true
+      }
+    ],
+    "transacoes": [],
+    "uuid": "a968965d-b8bd-4f50-9592-7229ae256960"
   }
 ]

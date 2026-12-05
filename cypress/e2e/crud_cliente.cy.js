@@ -85,7 +85,7 @@ describe('Suíte de Testes Automatizados — CRUD Completo de Cliente (LES 2026)
     cy.get('#secao-dados-pessoais').scrollIntoView({ duration: 500 });
     cy.wait(150);
     cy.get('#field-nome').type('José de Alencar');
-    cy.get('#field-cpf').type('333.444.555-66');
+    cy.get('#field-cpf').type('333.444.555-08');
     cy.get('#field-email').type('alencar@alexandria.com.br');
     cy.get('#field-nascimento').type('1929-05-01');
     cy.get('#field-genero').select('Masculino');
