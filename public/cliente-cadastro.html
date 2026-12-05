@@ -26,7 +26,7 @@
     <a href="/index.html" class="logo" style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: #ffffff; text-decoration: none; white-space: nowrap; letter-spacing: -0.02em;">
       Livraria Alexandria
     </a>
-    
+
     <form class="header-search" onsubmit="return false;" style="display: flex; flex: 1; max-width: 440px; background: white; border-radius: 6px; overflow: hidden; border: 1px solid #cbd5e1;">
       <select style="border: none; padding: 8px 12px; background: #f8fafc; font-size: 0.8rem; color: #334155; outline: none; border-right: 1px solid #e2e8f0;">
         <option>Título ou Autor</option>
@@ -39,33 +39,51 @@
     <nav class="user-nav" style="display: flex; gap: 10px; align-items: center;">
       <a href="/cliente-pedidos.html" class="btn-tbl btn-tbl-outline" style="border-color: rgba(255,255,255,0.3); background: transparent; color: #cbd5e1; text-decoration: none;">Meus Pedidos</a>
       <a href="/cliente-cadastro.html" class="btn-tbl btn-tbl-primary" style="background: var(--palette-sand); color: var(--palette-navy-dark); font-weight: 700; text-decoration: none;">Minha Conta</a>
-      <a href="/carrinho.html" class="btn-tbl btn-tbl-outline" style="border-color: rgba(255,255,255,0.3); background: transparent; color: #cbd5e1; text-decoration: none;">Carrinho (1)</a>
+      <a href="/carrinho.html" id="nav-carrinho-link" class="btn-tbl btn-tbl-outline" style="border-color: rgba(255,255,255,0.3); background: transparent; color: #cbd5e1; text-decoration: none;">Carrinho (0)</a>
       <a href="/admin/index.html" class="btn-tbl btn-tbl-outline" style="border-color: var(--palette-teal-dark); background: var(--palette-teal-dark); color: #ffffff; font-weight: 700; text-decoration: none;">Painel Admin</a>
     </nav>
   </header>
 
-  <main class="container" style="max-width: 900px; margin-top: 25px;">
-    <!-- Navegação por Abas (Tab Pattern) -->
-    <div style="display: flex; gap: 10px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 25px;">
-      <a href="/cliente-pedidos.html" style="background: #f1f5f9; color: #475569; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; border: 1px solid #cbd5e1;">
-        Histórico de Pedidos & Trocas
-      </a>
-      <a href="/cliente-cadastro.html" style="background: var(--palette-navy-dark); color: white; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.88rem;">
-        Meus Dados Cadastrais
-      </a>
+  <main class="container" style="max-width: 960px; margin-top: 25px; margin-bottom: 40px;">
+    <!-- Navegação por Abas + Seletor Novo Cadastro / Cliente Existente -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid var(--border-color); padding-bottom: 12px; margin-bottom: 22px;">
+      <div style="display: flex; gap: 10px;">
+        <a href="/cliente-pedidos.html" style="background: #f1f5f9; color: #475569; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; border: 1px solid #cbd5e1;">
+          Histórico de Pedidos & Trocas
+        </a>
+        <a href="/cliente-cadastro.html" style="background: var(--palette-navy-dark); color: white; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.88rem;">
+          Cadastro & Dados Pessoais
+        </a>
+      </div>
+
+      <div style="display: flex; gap: 8px; align-items: center; font-size: 0.84rem;">
+        <label for="select-cliente-conta" style="font-weight: 600; color: #334155;">Conta:</label>
+        <select id="select-cliente-conta" style="padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; min-width: 230px; background: white;">
+          <option value="">-- Novo cadastro de cliente --</option>
+        </select>
+        <button type="button" id="btn-limpar-novo-cadastro" onclick="iniciarNovoCadastro()" style="background: #0f766e; color: white; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.8rem;">
+          + Novo
+        </button>
+      </div>
     </div>
 
-    <h3 class="section-title" style="margin-bottom: 15px;">Perfil do Leitor</h3>
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px;">
+      <h3 id="titulo-form-conta" class="section-title" style="margin: 0;">Novo Cadastro de Cliente (RF0021)</h3>
+      <span id="badge-codigo-cliente" style="display: none; font-family: monospace; background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 4px; font-weight: 700; font-size: 0.85rem;"></span>
+    </div>
 
-    <form id="form-cliente-publico" style="display: flex; flex-direction: column; gap: 20px; font-size: 0.85rem;">
-      
+    <div id="erro-cadastro-publico" style="display: none; background: #fee2e2; border-left: 4px solid #b91c1c; color: #991b1b; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 0.86rem;"></div>
+    <div id="sucesso-cadastro-publico" style="display: none; background: #dcfce7; border-left: 4px solid #15803d; color: #166534; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 0.86rem;"></div>
+
+    <form id="form-cliente-publico" autocomplete="off" style="display: flex; flex-direction: column; gap: 20px; font-size: 0.85rem;">
+
       <!-- Bloco 1: Dados Pessoais e Acesso -->
       <fieldset style="border: 1px solid #cbd5e1; padding: 20px; border-radius: 8px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
-        <legend style="font-weight: bold; color: var(--palette-navy-dark); font-family: var(--font-heading); padding: 0 8px; font-size: 1rem;">1. Dados Pessoais & Credenciais</legend>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+        <legend style="font-weight: bold; color: var(--palette-navy-dark); font-family: var(--font-heading); padding: 0 8px; font-size: 1rem;">1. Dados Pessoais & Credenciais (RN0026)</legend>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
           <div>
             <label style="font-weight: bold; display: block; margin-bottom: 4px;">Nome Completo *</label>
-            <input type="text" id="cli-nome" required placeholder="Ex: Machado de Assis" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+            <input type="text" id="cli-nome" required placeholder="Digite o nome completo" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
           </div>
           <div>
             <label style="font-weight: bold; display: block; margin-bottom: 4px;">CPF *</label>
@@ -73,64 +91,76 @@
           </div>
           <div>
             <label style="font-weight: bold; display: block; margin-bottom: 4px;">E-mail *</label>
-            <input type="email" id="cli-email" required placeholder="leitor@alexandria.com" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+            <input type="email" id="cli-email" required placeholder="nome@exemplo.com.br" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
           </div>
           <div>
-            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Senha de Acesso *</label>
-            <input type="password" id="cli-senha" required placeholder="••••••••" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Data de Nascimento *</label>
+            <input type="date" id="cli-nascimento" required style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
           </div>
           <div>
-            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Telefone *</label>
-            <input type="text" id="cli-telefone" required placeholder="(11) 99999-0000" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
-          </div>
-          <div>
-            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Data de Nascimento</label>
-            <input type="date" id="cli-nascimento" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
-          </div>
-          <div>
-            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Gênero</label>
-            <select id="cli-genero" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Gênero *</label>
+            <select id="cli-genero" required style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+              <option value="">Selecione...</option>
               <option value="Masculino">Masculino</option>
               <option value="Feminino">Feminino</option>
               <option value="Outro">Outro</option>
             </select>
+          </div>
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Tipo de Telefone *</label>
+            <select id="cli-tel-tipo" required style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+              <option value="CELULAR">Celular</option>
+              <option value="RESIDENCIAL">Residencial</option>
+              <option value="COMERCIAL">Comercial</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Telefone (com DDD) *</label>
+            <input type="text" id="cli-telefone" required placeholder="(11) 99999-0000" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+          </div>
+          <div id="grupo-senha-cadastro">
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Senha de Acesso * (RNF0031)</label>
+            <input type="password" id="cli-senha" placeholder="Mín. 8 chars, Aa e símbolo" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+          </div>
+          <div id="grupo-senha-confirma">
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Confirmar Senha * (RNF0032)</label>
+            <input type="password" id="cli-senha-confirma" placeholder="Repita a senha" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
           </div>
         </div>
       </fieldset>
 
       <!-- Bloco 2: Múltiplos Endereços Granulados (1:N) -->
       <fieldset style="border: 1px solid #cbd5e1; padding: 20px; border-radius: 8px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
-        <legend style="font-weight: bold; color: var(--palette-navy-dark); font-family: var(--font-heading); padding: 0 8px; font-size: 1rem;">2. Meus Endereços (Entrega & Cobrança)</legend>
-        <div id="container-enderecos-cliente" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;">
-          <!-- Renderizado dinamicamente via cliente-cadastro.js -->
-        </div>
+        <legend style="font-weight: bold; color: var(--palette-navy-dark); font-family: var(--font-heading); padding: 0 8px; font-size: 1rem;">2. Endereços de Entrega e Cobrança (RN0021–RN0023)</legend>
+        <div id="container-enderecos-cliente" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;"></div>
         <button type="button" onclick="adicionarEnderecoPublico()" style="background: var(--palette-teal-dark); color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.8rem;">
-          + Cadastrar Outro Endereço
+          + Adicionar Outro Endereço
         </button>
       </fieldset>
 
       <!-- Bloco 3: Múltiplos Cartões de Crédito (1:N) -->
       <fieldset style="border: 1px solid #cbd5e1; padding: 20px; border-radius: 8px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
-        <legend style="font-weight: bold; color: var(--palette-navy-dark); font-family: var(--font-heading); padding: 0 8px; font-size: 1rem;">3. Meus Cartões de Crédito</legend>
-        <div id="container-cartoes-cliente" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;">
-          <!-- Renderizado dinamicamente via cliente-cadastro.js -->
-        </div>
+        <legend style="font-weight: bold; color: var(--palette-navy-dark); font-family: var(--font-heading); padding: 0 8px; font-size: 1rem;">3. Cartões de Crédito (RN0024–RN0025)</legend>
+        <div id="container-cartoes-cliente" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;"></div>
         <button type="button" onclick="adicionarCartaoPublico()" style="background: var(--palette-navy-dark); color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.8rem;">
-          + Cadastrar Outro Cartão
+          + Adicionar Cartão de Crédito
         </button>
       </fieldset>
 
       <!-- Ação de Submissão -->
-      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
-        <button type="submit" class="btn-buy" style="background: var(--palette-teal-dark); padding: 12px 28px; font-size: 0.95rem;">
-          Salvar Meu Perfil Completo
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+        <button type="button" onclick="iniciarNovoCadastro()" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.9rem;">
+          Limpar Formulário
+        </button>
+        <button type="submit" id="btn-submit-conta" class="btn-buy" style="background: var(--palette-teal-dark); padding: 12px 28px; font-size: 0.95rem;">
+          Salvar Cadastro
         </button>
       </div>
     </form>
   </main>
 
+  <script src="/js/carrinho-store.js"></script>
   <script src="/js/cliente-cadastro.js"></script>
-  <!-- Rodapé Institucional -->
   <footer>
     <div class="footer-grid">
       <div class="footer-col">
